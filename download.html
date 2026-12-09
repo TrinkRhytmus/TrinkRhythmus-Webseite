@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download – TrinkRhythmus</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root{
+    --accent:#0d6e6e; 
+    --accent-light:#e6f4f4;
+    --text:#1c1c1c; 
+    --muted:#5a5a5a; 
+    --border:#e0e0e0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--text);line-height:1.7;background:#fafbfc;
+    display:flex;flex-direction:column;min-height:100vh;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.95);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{
+    max-width:900px;margin:0 auto;padding:14px 20px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .logo{
+    font-size:18px;font-weight:700;color:var(--accent);
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo img{height:28px;width:auto;}
+  .logo span{color:var(--text);}
+  nav a{color:var(--muted);font-weight:500;font-size:14px;margin-left:24px;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+  
+  /* Main Content */
+  main{flex:1;max-width:600px;margin:0 auto;padding:60px 20px;text-align:center;}
+  
+  /* Großes Icon */
+  .icon-large{
+    width:160px;
+    height:160px;
+    border-radius:36px;
+    box-shadow:0 12px 40px rgba(0,0,0,0.15);
+    margin-bottom:24px;
+    object-fit:cover;
+    background:#fff;
+  }
+  
+  /* Versions-Badge */
+  .version-badge{
+    display:inline-block;
+    background:var(--accent-light);
+    color:var(--accent);
+    padding:6px 16px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:16px;
+    letter-spacing:0.5px;
+  }
+  
+  h1{font-size:32px;color:var(--accent);margin-bottom:16px;line-height:1.2;}
+  .subtitle{color:var(--muted);font-size:16px;margin-bottom:32px;}
+  
+  /* Status Box */
+  .status-box{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:32px;
+    margin-top:24px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.03);
+    text-align:left;
+  }
+  .status-box h2{
+    font-size:18px;
+    margin-bottom:12px;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .status-box p{font-size:15px;margin-bottom:16px;}
+  .status-box ul{list-style-type:none;margin-bottom:0;}
+  .status-box li{
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:8px;
+    padding-left:20px;
+    position:relative;
+  }
+  .status-box li::before{
+    content:'✓';
+    position:absolute;left:0;
+    color:var(--accent);
+    font-weight:bold;
+  }
+  
+  /* Footer */
+  footer{background:#0a2f2f;color:#9fb8b8;padding:32px 20px;text-align:center;font-size:13px;}
+  footer a{color:#9fb8b8;}
+  footer a:hover{color:#fff;}
+  
+  @media (max-width:600px){
+    .icon-large{width:130px;height:130px;border-radius:30px;}
+    h1{font-size:26px;}
+    .status-box{padding:24px;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <img src="icon.png" alt="Icon" onerror="this.style.display='none'">
+      Trink<span>Rhythmus</span>
+    </a>
+    <nav>
+      <a href="index.html">Startseite</a>
+      <a href="historie.html">Historie</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Großes Icon mit Fallback, falls Bild noch nicht hochgeladen -->
+  <img src="icon.png" alt="TrinkRhythmus App Icon" class="icon-large" onerror="this.style.display='none'">
+  
+  <!-- Version Badge -->
+  <div class="version-badge">Version 1.0 (MVP) · Geplant für Januar 2027</div>
+
+  <h1>Bald verfügbar!</h1>
+  <p class="subtitle">Die App <strong>TrinkRhythmus</strong> wird aktuell noch fertiggestellt und getestet. Wir arbeiten mit Hochdruck an der ersten Veröffentlichung.</p>
+  
+  <div class="status-box">
+    <h2>🚀 Das erwartet dich in Revision 1.0:</h2>
+    <ul>
+      <li>Gemeinsame Timeline für Trinken und Urin</li>
+      <li>Ein-Tap-Erfassung für deine Lieblingsgetränke</li>
+      <li>Detaillierte Urin-Erfassung (Menge & Farbe)</li>
+      <li>PDF-Bericht für den Arztbesuch</li>
+      <li>100 % lokale Datenspeicherung (keine Cloud)</li>
+    </ul>
+  </div>
+  
+  <div style="margin-top:32px; font-size:14px; color:var(--muted);">
+    Schau in der Zwischenzeit gerne auf unserer <a href="historie.html">Historie</a> vorbei, um zu sehen, welche Features als Nächstes kommen.
+  </div>
+</main>
+
+<footer>
+  © 2027 TrinkRhythmus · Oleg Borodin · <a href="index.html">Startseite</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>
+</footer>
+<!-- b1: 09.12.2026 13:33 -->
+</body>
+</html>

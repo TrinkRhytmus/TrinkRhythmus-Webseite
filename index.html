@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrinkRhythmus – Dein Trinkrhythmus im Blick</title>
+<meta name="description" content="TrinkRhythmus ist die lokale Android-App zur einfachen Erfassung von Trinkverhalten und Urinausscheidung. 100 % offline, kein Konto, keine Cloud.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root{
+    --accent:#0d6e6e; --accent-dark:#0a4f4f; --accent-light:#e6f4f4;
+    --orange:#d97706; --text:#1c1c1c; --muted:#5a5a5a;
+    --border:#e0e0e0; --bg:#fafbfc; --water:#1e6091; --coffee:#7c4a1e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--text); line-height:1.6; background:#fff;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(255,255,255,0.95); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{
+    max-width:1100px; margin:0 auto; padding:14px 20px;
+    display:flex; justify-content:space-between; align-items:center; gap:20px;
+  }
+  .logo{
+    font-size:18px;font-weight:700;color:var(--accent);
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo img{height:28px; width:auto;}
+  .logo span{color:var(--text);}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:14px;flex-wrap:wrap;}
+  nav a{color:var(--muted);font-weight:500;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(160deg,#0d6e6e 0%,#0a4f4f 100%);
+    color:#fff; padding:80px 20px 100px; position:relative; overflow:hidden;
+  }
+  .hero-inner{
+    max-width:1100px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+  }
+  .hero h1{font-size:44px;line-height:1.1;font-weight:700;margin-bottom:20px;letter-spacing:-1px;}
+  .hero .claim{font-size:18px;opacity:.92;margin-bottom:32px;line-height:1.5;}
+  .hero .badges{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:32px;font-size:13px;opacity:.9;}
+  .hero .badges span{display:flex;align-items:center;gap:6px;}
+  
+  /* Play Store Button im Hero */
+  .play-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background:#fff; color:var(--accent);
+    padding:12px 24px; border-radius:8px; font-weight:600; font-size:15px;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .play-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2);text-decoration:none;}
+  .play-btn svg{width:24px;height:24px;}
+  .cta-hint{font-size:12px;opacity:.7;margin-top:12px;}
+
+  /* Phone mockup */
+  .phone{
+    width:260px; height:540px; background:#fafbfc;
+    border:10px solid #1c1c1c; border-radius:36px;
+    position:relative; overflow:hidden; margin:0 auto;
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+    display:flex; flex-direction:column; font-size:12px;
+  }
+  .phone-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100px;height:22px;background:#1c1c1c;border-radius:0 0 16px 16px;z-index:20;}
+  .p-status{display:flex;justify-content:space-between;padding:8px 16px 4px;font-size:10px;font-weight:600;color:#333;}
+  .p-appbar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--border);background:#fff;font-weight:600;font-size:13px;}
+  .p-content{flex:1;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden;}
+  .p-stats{display:flex;gap:8px;}
+  .p-stat{flex:1;background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center;}
+  .p-stat-val{font-size:16px;font-weight:700;color:var(--accent);line-height:1.1;}
+  .p-stat-val.orange{color:var(--orange);}
+  .p-stat-lbl{font-size:9px;color:var(--muted);}
+  .p-bar{background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px;}
+  .p-bar-title{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+  .p-bar-track{height:8px;background:#eef0f1;border-radius:4px;overflow:hidden;margin-bottom:5px;}
+  .p-bar-fill{height:100%;background:var(--accent);border-radius:4px;}
+  .p-bar-meta{font-size:9px;color:var(--muted);display:flex;justify-content:space-between;}
+  .p-btns{display:flex;gap:6px;margin-top:auto;}
+  .p-btn{flex:1;background:var(--accent);color:#fff;text-align:center;padding:10px 4px;border-radius:8px;font-size:11px;font-weight:600;}
+  .p-btn.orange{background:var(--orange);}
+  .p-btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent);}
+  .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .p-tile{background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px;font-size:11px;font-weight:600;text-align:center;}
+  .p-tile.quick{border-color:var(--accent);border-top:2px solid var(--accent);}
+  .p-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle;}
+  .p-dot.water{background:var(--water);}
+  .p-dot.coffee{background:var(--coffee);}
+
+  /* Sections */
+  section{padding:80px 20px;}
+  .container{max-width:1100px;margin:0 auto;}
+  .section-title{font-size:32px;font-weight:700;color:var(--text);margin-bottom:16px;letter-spacing:-.5px;}
+  .section-sub{font-size:17px;color:var(--muted);margin-bottom:48px;max-width:700px;}
+
+  .features{background:var(--bg);}
+  .feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .feature{background:#fff;border:1px solid var(--border);border-radius:12px;padding:32px;transition:transform .15s, box-shadow .15s;}
+  .feature:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.06);}
+  .feature-icon{font-size:28px;margin-bottom:16px;color:var(--accent);}
+  .feature h3{font-size:19px;font-weight:700;margin-bottom:10px;color:var(--text);}
+  .feature p{color:var(--muted);font-size:15px;}
+
+  .screenshots{background:#fff;}
+  .phone-row{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-top:20px;}
+  .phone-label{text-align:center;font-size:13px;color:var(--muted);margin-top:16px;font-weight:600;}
+
+  .privacy{
+    background:linear-gradient(160deg,#0d6e6e 0%,#0a4f4f 100%);
+    color:#fff;
+  }
+  .privacy .section-title{color:#fff;}
+  .privacy .section-sub{color:rgba(255,255,255,.85);}
+  .privacy-list{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .privacy-item{
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15);
+    border-radius:10px; padding:24px; display:flex; gap:16px;
+  }
+  .privacy-item .icon{font-size:24px;flex-shrink:0;}
+  .privacy-item strong{display:block;font-size:16px;margin-bottom:6px;}
+  .privacy-item p{font-size:14px;opacity:.85;}
+
+  .faq{background:var(--bg);}
+  .faq-list{max-width:800px;margin:0 auto;}
+  .faq-item{
+    background:#fff; border:1px solid var(--border); border-radius:10px;
+    padding:24px 28px; margin-bottom:12px;
+  }
+  .faq-item h3{font-size:16px;font-weight:700;margin-bottom:8px;color:var(--text);}
+  .faq-item p{color:var(--muted);font-size:15px;}
+
+  /* Footer */
+  footer{background:#0a2f2f;color:#9fb8b8;padding:48px 20px 80px;font-size:14px;}
+  .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;}
+  .footer-brand{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px;}
+  .footer-inner p{font-size:13px;line-height:1.6;}
+  .footer-col h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600;}
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:10px;}
+  .footer-col a{color:#9fb8b8;font-size:13px;}
+  .footer-col a:hover{color:#fff;text-decoration:none;}
+  .footer-bottom{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid #1e4444;font-size:12px;text-align:center;}
+
+  /* --- Android Download Banner --- */
+  .android-banner {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.1);
+    padding: 12px 20px;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    animation: slideUp 0.4s ease-out;
+  }
+  .android-banner.show {
+    display: flex;
+  }
+  .banner-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 600px;
+    width: 100%;
+  }
+  .banner-icon {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .banner-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  .banner-text strong { font-size: 15px; color: var(--text); }
+  .banner-text span { font-size: 12px; color: var(--muted); }
+  .banner-btn {
+    background: var(--accent);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .banner-btn:hover { background: var(--accent-dark); text-decoration: none; }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  @media (max-width:800px){
+    .hero-inner{grid-template-columns:1fr;gap:40px;text-align:center;}
+    .hero h1{font-size:32px;}
+    .hero .badges{justify-content:center;}
+    .feature-grid,.privacy-list{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;gap:32px;}
+    nav ul{gap:16px;font-size:13px;}
+    section{padding:56px 20px;}
+    .section-title{font-size:26px;}
+    .phone{width:220px;height:460px;border-width:8px;border-radius:30px;}
+    .banner-text span { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <img src="icon.png" alt="TrinkRhythmus Icon" onerror="this.style.display='none'">
+      Trink<span>Rhythmus</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#screenshots">Screenshots</a></li>
+        <li><a href="#privacy">Datenschutz</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="historie.html">Historie</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Dein Trinkrhythmus im Blick.</h1>
+      <p class="claim">TrinkRhythmus ist die lokale Android-App zur einfachen Erfassung von Trinkverhalten und Urinausscheidung. Auf einer gemeinsamen Timeline siehst du, wann du getrunken hast – und wann du zur Toilette gingst.</p>
+      <div class="badges">
+        <span>🔒 100 % lokal</span>
+        <span>👤 Kein Konto</span>
+        <span>☁️ Keine Cloud</span>
+      </div>
+      
+      <!-- Hier ist der Link jetzt auf download.html geändert -->
+      <a href="download.html" class="play-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" /></svg>
+        Jetzt herunterladen
+      </a>
+      <p class="cta-hint">Bald im Google Play Store verfügbar.</p>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="p-status"><span>9:41</span><span>▲ ▮ 🔋</span></div>
+        <div class="p-appbar"><span>TrinkRhythmus</span><span style="color:#888;">📊 ⚙</span></div>
+        <div class="p-content">
+          <div class="p-stats">
+            <div class="p-stat"><div class="p-stat-val">1.240</div><div class="p-stat-lbl">ml Trinken</div></div>
+            <div class="p-stat"><div class="p-stat-val orange">6×</div><div class="p-stat-lbl">Urin</div></div>
+          </div>
+          <div class="p-bar">
+            <div class="p-bar-title">Trinken · Ziel 2.000 ml</div>
+            <div class="p-bar-track"><div class="p-bar-fill" style="width:62%"></div></div>
+            <div class="p-bar-meta"><span>1.240 ml</span><span>62 %</span></div>
+          </div>
+          <div class="p-bar" style="padding:8px;">
+            <div class="p-bar-title">Tagesverlauf</div>
+            <svg viewBox="0 0 200 70" width="100%" height="52">
+              <rect x="0" y="0" width="200" height="32" fill="#f4faf9"/>
+              <rect x="0" y="38" width="200" height="30" fill="#fdf7ec"/>
+              <line x1="6" y1="35" x2="194" y2="35" stroke="#b8c4c4" stroke-width="0.5"/>
+              <circle cx="20" cy="20" r="5" fill="#1e6091"/>
+              <circle cx="40" cy="20" r="3" fill="#7c4a1e"/>
+              <circle cx="60" cy="20" r="5" fill="#1e6091"/>
+              <circle cx="85" cy="20" r="3" fill="#7c4a1e"/>
+              <circle cx="110" cy="20" r="5" fill="#1e6091"/>
+              <circle cx="140" cy="20" r="5" fill="#1e6091"/>
+              <circle cx="170" cy="20" r="3" fill="#7c4a1e"/>
+              <g fill="#d97706">
+                <circle cx="30" cy="55" r="2"/><circle cx="65" cy="55" r="2"/>
+                <circle cx="100" cy="55" r="2"/><circle cx="135" cy="55" r="2"/>
+                <circle cx="165" cy="55" r="2"/>
+              </g>
+            </svg>
+          </div>
+          <div class="p-btns">
+            <div class="p-btn"><span class="p-dot water"></span>Wasser 250</div>
+            <div class="p-btn"><span class="p-dot coffee"></span>Kaffee 100</div>
+          </div>
+          <div class="p-btns">
+            <div class="p-btn ghost">+ Getränk</div>
+            <div class="p-btn orange">+ Urin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="container">
+    <h2 class="section-title">Was TrinkRhythmus kann</h2>
+    <p class="section-sub">Minimaler Aufwand, maximale Übersicht. Alles, was du für deine Selbstbeobachtung brauchst – ohne Ablenkung.</p>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <h3>Gemeinsame Timeline</h3>
+        <p>Trinken und Urin auf einer Zeitachse. Oben die Getränke (Kreisgröße = Menge), unten die Toilettengänge. Zusammenhänge auf einen Blick.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">👆</div>
+        <h3>Ein-Tap-Erfassung</h3>
+        <p>Zwei Favoriten-Getränke und ein Urin-Button. Ein Tap genügt – Vibration und Timeline-Aktualisierung als Bestätigung. Kein Dialog, kein Bestätigen.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <h3>100 % lokal</h3>
+        <p>Alle Daten bleiben auf deinem Gerät. Kein Konto, keine Cloud, keine Übertragung. Keine Werbung, kein Tracking, keine Werbe-ID.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📄</div>
+        <h3>PDF-Bericht für den Arzt</h3>
+        <p>Erstelle einen übersichtlichen Bericht mit Tabellen und Timeline – zum Ausdrucken, Teilen oder für den nächsten Arztbesuch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screenshots" id="screenshots">
+  <div class="container">
+    <h2 class="section-title">So sieht's aus</h2>
+    <p class="section-sub">Zwei Bildschirme aus der App – die Timeline-Übersicht und die Getränkeauswahl.</p>
+    <div class="phone-row">
+      <div>
+        <div class="phone" style="width:240px;height:500px;">
+          <div class="phone-notch"></div>
+          <div class="p-status"><span>9:41</span><span>▲ ▮ 🔋</span></div>
+          <div class="p-appbar"><span>TrinkRhythmus</span><span style="color:#888;">📊 ⚙</span></div>
+          <div class="p-content">
+            <div class="p-stats">
+              <div class="p-stat"><div class="p-stat-val">1.240</div><div class="p-stat-lbl">ml</div></div>
+              <div class="p-stat"><div class="p-stat-val orange">6×</div><div class="p-stat-lbl">Urin</div></div>
+            </div>
+            <div class="p-bar">
+              <div class="p-bar-title">Trinken · Ziel 2.000</div>
+              <div class="p-bar-track"><div class="p-bar-fill" style="width:62%"></div></div>
+            </div>
+            <div class="p-bar" style="flex:1;">
+              <div class="p-bar-title">Timeline</div>
+              <svg viewBox="0 0 200 80" width="100%" height="60">
+                <rect x="0" y="0" width="200" height="36" fill="#f4faf9"/>
+                <rect x="0" y="42" width="200" height="36" fill="#fdf7ec"/>
+                <line x1="6" y1="39" x2="194" y2="39" stroke="#b8c4c4" stroke-width="0.5"/>
+                <circle cx="25" cy="22" r="5" fill="#1e6091"/>
+                <circle cx="55" cy="22" r="4" fill="#7c4a1e"/>
+                <circle cx="90" cy="22" r="6" fill="#d4a017"/>
+                <circle cx="130" cy="22" r="4" fill="#b45309"/>
+                <circle cx="165" cy="22" r="5" fill="#1e6091"/>
+                <g fill="#d97706">
+                  <circle cx="35" cy="65" r="2"/><circle cx="80" cy="65" r="2"/>
+                  <circle cx="115" cy="65" r="2"/><circle cx="150" cy="65" r="2"/>
+                </g>
+              </svg>
+            </div>
+            <div class="p-btns">
+              <div class="p-btn"><span class="p-dot water"></span>Wasser</div>
+              <div class="p-btn"><span class="p-dot coffee"></span>Kaffee</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">Timeline-Übersicht</div>
+      </div>
+      <div>
+        <div class="phone" style="width:240px;height:500px;">
+          <div class="phone-notch"></div>
+          <div class="p-status"><span>9:41</span><span>▲ ▮ 🔋</span></div>
+          <div class="p-appbar"><span style="color:#0d6e6e;">‹</span><span>Getränk wählen</span><span style="width:16px"></span></div>
+          <div class="p-content">
+            <div class="p-grid">
+              <div class="p-tile quick"><span class="p-dot water"></span>Wasser</div>
+              <div class="p-tile quick"><span class="p-dot coffee"></span>Kaffee</div>
+              <div class="p-tile">Tee</div>
+              <div class="p-tile">Espresso</div>
+              <div class="p-tile">Saft</div>
+              <div class="p-tile">Bier</div>
+              <div class="p-tile">Wein</div>
+              <div class="p-tile">Sekt</div>
+            </div>
+            <div style="background:#fff;border:1px dashed var(--border);border-radius:8px;padding:10px;text-align:center;color:var(--accent);font-weight:600;font-size:12px;margin-top:8px;">+ Sonstige</div>
+          </div>
+        </div>
+        <div class="phone-label">Getränkeauswahl</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="privacy" id="privacy">
+  <div class="container">
+    <h2 class="section-title">Deine Daten bleiben bei dir.</h2>
+    <p class="section-sub">TrinkRhythmus ist bewusst als lokale App konzipiert. Es gibt keinen Server, an den Daten gesendet werden. Was du eingibst, bleibt auf deinem Gerät.</p>
+    <div class="privacy-list">
+      <div class="privacy-item">
+        <div class="icon">🔒</div>
+        <div><strong>Keine Cloud</strong><p>Alle Einträge werden ausschließlich lokal in einer Datenbank auf deinem Gerät gespeichert.</p></div>
+      </div>
+      <div class="privacy-item">
+        <div class="icon">👤</div>
+        <div><strong>Kein Konto</strong><p>Keine Registrierung, kein Login, keine E-Mail-Adresse nötig. Du startest die App und legst los.</p></div>
+      </div>
+      <div class="privacy-item">
+        <div class="icon">📵</div>
+        <div><strong>Kein Tracking</strong><p>Keine Werbung, keine Analyse-Dienste, keine Werbe-ID. Die App sendet keine Daten.</p></div>
+      </div>
+      <div class="privacy-item">
+        <div class="icon">📤</div>
+        <div><strong>Export nur auf deinen Wunsch</strong><p>PDF-Berichte und JSON-Backups erstellst du selbst – über die Systemfunktionen deines Geräts.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container">
+    <h2 class="section-title">Häufige Fragen</h2>
+    <div class="faq-list" style="margin-top:32px;">
+      <div class="faq-item">
+        <h3>Ist TrinkRhythmus ein Medizinprodukt?</h3>
+        <p>Nein. Die App dient der persönlichen Selbstbeobachtung und ersetzt keine ärztliche Beratung, Diagnose oder Behandlung. Sie stellt keine Diagnosen und gibt keine Behandlungsempfehlungen.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Kostet die App etwas?</h3>
+        <p>Im MVP ist TrinkRhythmus kostenlos. Eine spätere Monetarisierung ist möglich, aber nicht entschieden.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Wo werden meine Daten gespeichert?</h3>
+        <p>Ausschließlich lokal auf deinem Android-Gerät. Es gibt keine Übertragung an Server, keine Cloud-Synchronisation und kein Benutzerkonto.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Welche Berechtigungen braucht die App?</h3>
+        <p>Nur Benachrichtigungen – für die optionalen Trink-Erinnerungen. Keine Standort-, Kamera-, Mikrofon- oder Kontakt-Berechtigungen.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Kann ich meine Daten sichern?</h3>
+        <p>Ja. Über „Bericht &amp; Backup" in der App kannst du ein JSON-Backup exportieren und später wieder importieren.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TrinkRhythmus</div>
+      <p>Die lokale Android-App zur einfachen Erfassung von Trinkverhalten und Urinausscheidung. 100 % offline, kein Konto, keine Cloud.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#screenshots">Screenshots</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="historie.html">Historie</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Rechtliches</h4>
+      <ul>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="mailto:kontakt@trinkrhythmus.com">Kontakt</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2027 TrinkRhythmus · Oleg Borodin · Drießendorfer Straße 63–65, 47798 Krefeld
+  </div>
+</footer>
+
+<!-- Android Download Banner -->
+<div id="android-banner" class="android-banner">
+  <div class="banner-content">
+    <img src="icon.png" alt="App Icon" class="banner-icon" onerror="this.style.display='none'">
+    <div class="banner-text">
+      <strong>TrinkRhythmus</strong>
+      <span>Für dein Android-Gerät</span>
+    </div>
+    <!-- Hier ist der Link jetzt auf download.html geändert -->
+    <a href="download.html" class="banner-btn">Installieren</a>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    var isAndroid = /android/i.test(navigator.userAgent);
+    if (isAndroid) {
+      document.getElementById("android-banner").classList.add("show");
+    }
+  });
+</script>
+
+<!-- b1: 09.12.2026 13:33 -->
+</body>
+</html>

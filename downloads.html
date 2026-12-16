@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Downloads – TrinkRhythmus</title>
+<style>
+  :root{--accent:#0d6e6e;--accent-light:#e6f4f4;--text:#1c1c1c;--muted:#5a5a5a;--border:#e0e0e0;--orange:#d97706;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.7;background:#fafbfc;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+  .logo{font-size:18px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px;}
+  .logo img{height:28px;width:auto;}
+  .logo span{color:var(--text);}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:14px;flex-wrap:wrap;}
+  nav a{color:var(--muted);font-weight:500;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+  nav a.active{color:var(--accent);font-weight:600;}
+
+  main{max-width:900px;margin:0 auto;padding:60px 20px 80px;}
+  h1{font-size:34px;color:var(--accent);margin-bottom:8px;}
+  .subtitle{color:var(--muted);font-size:16px;margin-bottom:48px;}
+
+  .download-section{margin-bottom:48px;}
+  .download-section h2{font-size:18px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--accent-light);}
+
+  .download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .download-card{
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:24px;display:flex;gap:16px;align-items:flex-start;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .download-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06);}
+  .download-icon{
+    width:48px;height:48px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .download-icon.pdf{background:#fde8e8;color:#b91c1c;}
+  .download-icon.doc{background:var(--accent-light);color:var(--accent);}
+  .download-icon.legal{background:#fef3e2;color:var(--orange);}
+  .download-body{flex:1;min-width:0;}
+  .download-title{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px;}
+  .download-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+  .download-btn{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600;
+    transition:background .15s;
+  }
+  .download-btn:hover{background:#0a4f4f;text-decoration:none;}
+
+  .info-box{
+    background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:8px;padding:20px 24px;margin-top:40px;font-size:14px;color:var(--muted);
+  }
+  .info-box strong{color:var(--text);}
+
+  footer{background:#0a2f2f;color:#9fb8b8;padding:48px 20px 80px;font-size:14px;}
+  .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;}
+  .footer-brand{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px;}
+  .footer-inner p{font-size:13px;line-height:1.6;}
+  .footer-col h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600;}
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:10px;}
+  .footer-col a{color:#9fb8b8;font-size:13px;}
+  .footer-col a:hover{color:#fff;text-decoration:none;}
+  .footer-bottom{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid #1e4444;font-size:12px;text-align:center;}
+
+  @media (max-width:700px){
+    .download-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;gap:32px;}
+    nav ul{gap:16px;font-size:13px;}
+    main{padding:40px 20px 60px;}
+    h1{font-size:26px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <img src="icon.png" alt="TrinkRhythmus Icon" onerror="this.style.display='none'">
+      Trink<span>Rhythmus</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="downloads.html" class="active">Downloads</a></li>
+        <li><a href="historie.html">Historie</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Downloads</h1>
+  <p class="subtitle">Hier findest du das Bedienungshandbuch und alle Rechtstexte zum Herunterladen als PDF.</p>
+
+  <!-- Handbuch -->
+  <div class="download-section">
+    <h2>📘 Anleitung</h2>
+    <div class="download-grid">
+      <div class="download-card">
+        <div class="download-icon pdf">📖</div>
+        <div class="download-body">
+          <div class="download-title">Bedienungshandbuch</div>
+          <div class="download-desc">Schritt-für-Schritt-Anleitung für alle Funktionen der App – von der Installation bis zum PDF-Bericht.</div>
+          <a href="docs/TrinkRhythmusBedienungshandbuch.pdf" class="download-btn" target="_blank">PDF herunterladen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rechtstexte -->
+  <div class="download-section">
+    <h2>⚖️ Rechtliches</h2>
+    <div class="download-grid">
+      <div class="download-card">
+        <div class="download-icon legal">🔒</div>
+        <div class="download-body">
+          <div class="download-title">Datenschutzerklärung</div>
+          <div class="download-desc">Vollständige Datenschutzerklärung (Stand: 15. Dezember 2026) – auch als Online-Version verfügbar.</div>
+          <a href="datenschutz.html" class="download-btn" target="_blank">Online lesen</a>
+        </div>
+      </div>
+      <div class="download-card">
+        <div class="download-icon legal">📄</div>
+        <div class="download-body">
+          <div class="download-title">Impressum</div>
+          <div class="download-desc">Anbieter und Kontaktinformationen gemäß § 5 DDG.</div>
+          <a href="impressum.html" class="download-btn" target="_blank">Online lesen</a>
+        </div>
+      </div>
+      <div class="download-card">
+        <div class="download-icon legal">📜</div>
+        <div class="download-body">
+          <div class="download-title">Nutzungsbedingungen</div>
+          <div class="download-desc">Vollständige Nutzungsbedingungen inkl. § 11a (Datensicherung und Gerätewechsel).</div>
+          <a href="nutzungsbedingungen.html" class="download-btn" target="_blank">Online lesen</a>
+        </div>
+      </div>
+      <div class="download-card">
+        <div class="download-icon legal">⚕️</div>
+        <div class="download-body">
+          <div class="download-title">Medizinischer Hinweis</div>
+          <div class="download-desc">Haftungsausschluss und Hinweis, dass TrinkRhythmus kein Medizinprodukt ist.</div>
+          <a href="medizinischer-hinweis.html" class="download-btn" target="_blank">Online lesen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historie -->
+  <div class="download-section">
+    <h2>📅 Versionen</h2>
+    <div class="download-grid">
+      <div class="download-card">
+        <div class="download-icon doc">🗂️</div>
+        <div class="download-body">
+          <div class="download-title">Versionshistorie</div>
+          <div class="download-desc">Alle Änderungen und Updates der TrinkRhythmus-App im Überblick.</div>
+          <a href="historie.html" class="download-btn" target="_blank">Online lesen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>Hinweis:</strong> Die PDF-Dateien findest du im Ordner <code>docs/</code> auf dieser Website. Wenn du die PDFs dort noch nicht hochgeladen hast, lade sie einfach aus deinem lokalen Speicher in den Ordner <code>docs/</code> deines GitHub-Repositories hoch – die Links funktionieren dann automatisch.
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TrinkRhythmus</div>
+      <p>Die lokale Android-App zur einfachen Erfassung von Trinkverhalten und Urinausscheidung. 100 % offline, kein Konto, keine Cloud.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+        <li><a href="historie.html">Historie</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Rechtliches</h4>
+      <ul>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
+        <li><a href="medizinischer-hinweis.html">Medizinischer Hinweis</a></li>
+        <li><a href="mailto:kontakt@trinkrhythmus.com">Kontakt</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TrinkRhythmus · Oleg Borodin · Drießendorfer Straße 63–65, 47798 Krefeld
+  </div>
+</footer>
+
+</body>
+</html>

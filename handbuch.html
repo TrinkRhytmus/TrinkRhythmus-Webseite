@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bedienungshandbuch – TrinkRhythmus</title>
+<meta name="description" content="Bedienungshandbuch für die App TrinkRhythmus: eintragen, erinnern, Auszeiten, PDF-Bericht, Plus und Datensicherung Schritt für Schritt.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root{--accent:#0d6e6e;--accent-light:#e6f4f4;--text:#1c1c1c;--muted:#5a5a5a;--border:#e0e0e0;--orange:#d97706;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.7;background:#fafbfc;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+  .logo{font-size:18px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px;}
+  .logo img{height:28px;width:auto;}
+  .logo span{color:var(--text);}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:14px;flex-wrap:wrap;}
+  nav a{color:var(--muted);font-weight:500;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+  nav a.active{color:var(--accent);font-weight:600;}
+
+  main{max-width:900px;margin:0 auto;padding:60px 20px 80px;}
+  h1{font-size:34px;color:var(--accent);margin-bottom:8px;}
+  .subtitle{color:var(--muted);font-size:16px;margin-bottom:48px;}
+
+  .download-section{margin-bottom:48px;}
+  .download-section h2{font-size:18px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--accent-light);}
+
+  .download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .download-card{
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:24px;display:flex;gap:16px;align-items:flex-start;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .download-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06);}
+  .download-icon{
+    width:48px;height:48px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .download-icon.pdf{background:#fde8e8;color:#b91c1c;}
+  .download-icon.doc{background:var(--accent-light);color:var(--accent);}
+  .download-icon.legal{background:#fef3e2;color:var(--orange);}
+  .download-body{flex:1;min-width:0;}
+  .download-title{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px;}
+  .download-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+  .download-btn{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600;
+    transition:background .15s;
+  }
+  .download-btn:hover{background:#0a4f4f;text-decoration:none;}
+
+  .info-box{
+    background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:8px;padding:20px 24px;margin-top:40px;font-size:14px;color:var(--muted);
+  }
+  .info-box strong{color:var(--text);}
+
+  footer{background:#0a2f2f;color:#9fb8b8;padding:48px 20px 80px;font-size:14px;}
+  .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;}
+  .footer-brand{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px;}
+  .footer-inner p{font-size:13px;line-height:1.6;}
+  .footer-col h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600;}
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:10px;}
+  .footer-col a{color:#9fb8b8;font-size:13px;}
+  .footer-col a:hover{color:#fff;text-decoration:none;}
+  .footer-bottom{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid #1e4444;font-size:12px;text-align:center;}
+
+  @media (max-width:700px){
+    .download-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;gap:32px;}
+    nav ul{gap:16px;font-size:13px;}
+    main{padding:40px 20px 60px;}
+    h1{font-size:26px;}
+  }
+
+  h2{font-size:24px;margin:44px 0 12px;color:var(--text);line-height:1.3;}
+  h3{font-size:17px;margin:26px 0 8px;color:var(--accent);}
+  main p,main li{font-size:16px;} main p{margin-bottom:14px;}
+  main ul,main ol{margin:0 0 18px 24px;} main li{margin-bottom:8px;}
+  .toc{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:12px;}
+  .toc ul{margin:6px 0 0 20px;} .toc li{margin-bottom:4px;font-size:15px;}
+  .note{background:var(--accent-light);border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .warn{background:#fdf3e3;border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .note p:last-child,.warn p:last-child{margin-bottom:0;}
+  .scroll{overflow-x:auto;margin-bottom:20px;}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:15px;}
+  th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--accent-light);}
+  details{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px;}
+  summary{font-weight:700;cursor:pointer;font-size:16px;}
+  details p{margin:10px 0 0;color:var(--muted);}
+  h2,h3,details,.kap{scroll-margin-top:110px;}
+  @media (max-width:800px){
+    .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px;}
+    .nav nav{overflow-x:auto;}
+    .nav nav ul{flex-wrap:nowrap;white-space:nowrap;gap:18px;padding-bottom:4px;}
+  }
+
+  .shot{margin:6px 0 18px;} .shot img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:14px;}
+  .shot figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px;}
+  .shot.right{float:right;clear:right;width:250px;margin:6px 0 18px 28px;} .shot.wide{width:330px;}
+  .kap{clear:both;} .kap::after{content:"";display:block;clear:both;}
+  .plus{display:inline-block;background:#fdf3e3;color:#9a5200;font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;vertical-align:middle;}
+  .cover{display:none;} .seite{display:none;}
+  .toc ol{margin:6px 0 0 24px;} .toc li{margin-bottom:4px;font-size:15px;}
+  main table{overflow-wrap:anywhere;}
+  @media screen and (max-width:700px){.shot.right{float:none;width:min(260px,100%);margin:6px auto 18px;} .shot.wide{width:100%;}}
+  @media print{
+    header,body>footer,.dl{display:none!important;}
+    body{background:#fff;line-height:1.5;} main{max-width:none;padding:0;}
+    main>h1,main>.subtitle{display:none;}
+    .cover{display:block;position:relative;break-after:page;}
+    .cover .band{background:#0d6e6e;color:#fff;border-radius:6mm;padding:22mm 14mm;margin-top:20mm;}
+    .cover h1{display:block;color:#fff;font-size:32pt;margin:0 0 4mm;} .cover .band p{font-size:14pt;margin:0;}
+    .cover img{width:26mm;height:26mm;border-radius:5mm;margin-bottom:8mm;background:#fff;}
+    .cover dl{margin-top:14mm;font-size:11.5pt;} .cover dt{font-weight:700;float:left;width:34mm;clear:left;} .cover dd{margin:0 0 2.5mm 34mm;}
+    .toc{border:0;padding:0;break-after:page;} .toc strong{font-size:20pt;color:#0d6e6e;}
+    .toc ol{margin:6mm 0 0 9mm;} .toc li{font-size:12pt;margin-bottom:3mm;} .toc a{color:#1c1c1c;}
+    .seite{display:inline;float:right;}
+    main p,main li{font-size:11pt;} main p{margin-bottom:3mm;} main li{margin-bottom:1.6mm;} table{font-size:10pt;}
+    h2{font-size:18pt;margin:0 0 4mm;color:#0d6e6e;break-after:avoid;} h3{font-size:12.5pt;margin:5mm 0 2mm;color:#1c1c1c;break-after:avoid;}
+    .kap{margin:0;} .kap:not(.neu){margin-top:12mm;} #ueberblick{margin-top:0;} .neu{break-before:page;} #einstellungen .shot{width:42mm;} #bericht .shot{width:52mm;} main table{margin:0;overflow-wrap:normal;} main td,main th{padding:1.6mm 2.5mm;}
+    .shot.right{width:52mm;margin:1mm 0 5mm 7mm;} .shot.wide{width:70mm;} .shot,.note,.warn,tr,li{break-inside:avoid;}
+    .note,.warn{padding:3mm 5mm;margin:4mm 0;print-color-adjust:exact;} .plus,th,.cover .band{print-color-adjust:exact;}
+    .scroll,.warn,.note{overflow:hidden;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <img src="icon.png" alt="" onerror="this.style.display='none'">
+      Trink<span>Rhythmus</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="benachrichtigungen.html">Benachrichtigungen</a></li>
+        <li><a href="auszeiten.html">Auszeiten</a></li>
+        <li><a href="know-how.html">Know-how</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="cover"><div class="band"><img src="icon.png" alt=""><h1>TrinkRhythmus</h1><p>Bedienungshandbuch</p></div>
+    <dl><dt>Version</dt><dd>1.7.90 „Schneur“</dd><dt>Stand</dt><dd>28. Dezember 2026</dd><dt>Geräte</dt><dd>Android 8.1 oder neuer</dd><dt>Anbieter</dt><dd>Oleg Borodin, Drießendorfer Straße 63–65, 47798 Krefeld</dd><dt>Kontakt</dt><dd>kontakt@trinkrhythmus.com</dd><dt>Webseite</dt><dd>trinkrhythmus.com</dd></dl></div>
+  <h1>Bedienungshandbuch</h1>
+  <p class="subtitle">Für Version 1.7.90 „Schneur“. Stand: 28. Dezember 2026.</p>
+  <p class="dl"><a class="download-btn" href="docs/TrinkRhythmusBedienungshandbuch.pdf">Als PDF herunterladen</a></p>
+  <div class="toc"><strong>Inhalt</strong><ol>
+    <li><a href="#ueberblick">Was TrinkRhythmus ist</a><span class="seite" data-k="ueberblick"></span></li>
+    <li><a href="#start">Installieren und starten</a><span class="seite" data-k="start"></span></li>
+    <li><a href="#startbildschirm">Der Startbildschirm</a><span class="seite" data-k="startbildschirm"></span></li>
+    <li><a href="#getraenke">Getränke eintragen</a><span class="seite" data-k="getraenke"></span></li>
+    <li><a href="#toilette">Toilettengang eintragen</a><span class="seite" data-k="toilette"></span></li>
+    <li><a href="#bearbeiten">Einträge ändern, löschen und nachtragen</a><span class="seite" data-k="bearbeiten"></span></li>
+    <li><a href="#ziel">Tagesziel und Belohnungen</a><span class="seite" data-k="ziel"></span></li>
+    <li><a href="#erinnerungen">Erinnerungen</a><span class="seite" data-k="erinnerungen"></span></li>
+    <li><a href="#auszeiten">Auszeiten</a><span class="seite" data-k="auszeiten"></span></li>
+    <li><a href="#bericht">PDF-Bericht</a><span class="seite" data-k="bericht"></span></li>
+    <li><a href="#plus">TrinkRhythmus Plus</a><span class="seite" data-k="plus"></span></li>
+    <li><a href="#sichern">Daten sichern und Handy wechseln</a><span class="seite" data-k="sichern"></span></li>
+    <li><a href="#einstellungen">Alle Einstellungen im Überblick</a><span class="seite" data-k="einstellungen"></span></li>
+    <li><a href="#hilfe">Hilfe bei Problemen</a><span class="seite" data-k="hilfe"></span></li>
+  </ol></div>
+  <section class="kap" id="ueberblick">
+  <h2>1. Was TrinkRhythmus ist</h2>
+<p>TrinkRhythmus hält fest, wann und wie viel du trinkst und wann du zur Toilette gehst. Beides siehst du auf einer gemeinsamen Zeitachse, der <strong>Timeline</strong>.</p>
+<p>Alle Einträge bleiben auf deinem Gerät. Es gibt kein Konto, keine Cloud, keine Werbung und kein Tracking.</p>
+<div class="warn"><p><strong>Kein Medizinprodukt:</strong> Die App dient der persönlichen Selbstbeobachtung. Sie stellt keine Diagnosen und ersetzt keine ärztliche Beratung.</p></div>
+<h3>Kostenlos und Plus</h3>
+<p>Die Grundfunktionen sind kostenlos. Funktionen mit dem Zeichen <span class="plus">Plus</span> gehören zu TrinkRhythmus Plus, einem freiwilligen Einmalkauf ohne Abo. Mehr dazu in <a href="#plus">Kapitel 11</a>.</p>
+  </section>
+  <section class="kap" id="start">
+  <h2>2. Installieren und starten</h2>
+<ol>
+<li>Suche im Google Play Store nach „TrinkRhythmus“ und tippe auf <strong>Installieren</strong>. Du brauchst Android 8.1 oder neuer.</li>
+<li>Öffne die App. Zuerst erscheint <strong>„Datenschutz &amp; Einwilligung“</strong>. Dort kannst du die Datenschutzerklärung und den medizinischen Hinweis lesen.</li>
+<li>Tippe auf <strong>„Einverstanden“</strong>. Ohne Einwilligung lässt sich die App nicht nutzen.</li>
+<li>Wähle <strong>„Neu beginnen“</strong> oder, wenn du von einem anderen Handy kommst, <strong>„Sicherung wiederherstellen“</strong>.</li>
+</ol>
+<p>Die Sprache stellst du unter <strong>Einstellungen → Sprache</strong> um. Es gibt Deutsch, Englisch und Russisch.</p>
+  </section>
+  <section class="kap neu" id="startbildschirm">
+  <h2>3. Der Startbildschirm</h2><figure class="shot right"><img src="bilder/hb-start.webp" width="540" height="1135" alt="Startbildschirm mit Tagesmenge, Fortschritt, Timeline und vier Tasten"><figcaption>Der Startbildschirm</figcaption></figure>
+<p>Von oben nach unten siehst du:</p>
+<ul>
+<li><strong>Trinkmenge heute</strong> und <strong>Urin heute</strong>. Ein Tipp auf die Trinkmenge zeigt deine Belohnungen.</li>
+<li><strong>Tagesziel</strong> mit Fortschrittsbalken. Wischst du die Karte zur Seite, siehst du die letzten 7 und 30 Tage.</li>
+<li><strong>Timeline</strong> des gewählten Tages.</li>
+<li><strong>Zwei Favoriten</strong> zum schnellen Eintragen, am Anfang Wasser und Kaffee.</li>
+<li><strong>„+ Getränk“</strong> für alle anderen Getränke und <strong>„+ Urin“</strong> für einen Toilettengang.</li>
+</ul>
+<p>Oben rechts liegen „Teilen“ zum Weiterempfehlen der App, die Einstellungen und die getrunkenen Mengen pro Woche und Monat <span class="plus">Plus</span></p>
+<h3>Die Timeline lesen</h3>
+<ul>
+<li><strong>Balken oben:</strong> Getränke. Je höher, desto mehr. Die Farbe steht für die Getränkeart.</li>
+<li><strong>Dreiecke unten:</strong> Toilettengänge. Die Größe zeigt die Menge, die Farbe die Urinfarbe. Ohne Angaben ist das Dreieck mittelgroß und grau.</li>
+<li><strong>Glocken:</strong> Erinnerungen. Farbig heißt geplant, grau heißt vorbei, durchgestrichen heißt entfallen.</li>
+<li><strong>Rote Linie:</strong> die aktuelle Uhrzeit.</li>
+</ul>
+<h3>Die Timeline bedienen</h3>
+<div class="scroll"><table>
+<tr><th>Geste</th><th>Wirkung</th></tr>
+<tr><td>Tippen</td><td>Öffnet die Liste aller Einträge des Tages</td></tr>
+<tr><td>Mit einem Finger wischen</td><td>Wechselt den Tag, nach rechts zum vorherigen. Ist die Ansicht vergrößert, verschiebst du sie damit.</td></tr>
+<tr><td>Zwei Finger auseinanderziehen</td><td>Vergrößert bis auf drei Stunden. „Zurücksetzen“ zeigt wieder den ganzen Tag.</td></tr>
+<tr><td>Pfeile neben dem Datum</td><td>Einen Tag zurück oder vor</td></tr>
+<tr><td>Filter-Symbol</td><td>Zeigt nur eine Getränkegruppe, zum Beispiel „Kaffee &amp; Tee“</td></tr>
+</table></div>
+  </section>
+  <section class="kap neu" id="getraenke">
+  <h2>4. Getränke eintragen</h2><figure class="shot right"><img src="bilder/hb-getraenke.webp" width="540" height="1096" alt="Getränkeauswahl mit Gruppen, Mengen und Favoritensternen"><figcaption>Die Getränkeauswahl</figcaption></figure>
+<h3>Mit einem Tipp</h3>
+<p>Tippe auf dem Startbildschirm auf einen Favoriten. Das Getränk ist sofort mit der aktuellen Uhrzeit eingetragen.</p>
+<h3>Aus der Auswahl</h3>
+<ol>
+<li>Tippe auf <strong>„+ Getränk“</strong>.</li>
+<li>Stelle bei Bedarf mit <strong>−</strong> und <strong>+</strong> die Menge ein. Die App merkt sie sich für das nächste Mal.</li>
+<li>Tippe auf das Getränk. Es ist eingetragen, und du bist zurück auf dem Startbildschirm.</li>
+</ol>
+<p>Oben sortierst du die Auswahl nach Gruppe, Alphabet, Häufigkeit oder zuletzt verwendet.</p>
+<h3>Favoriten ändern</h3>
+<p>Tippe in der Auswahl auf den <strong>Stern</strong> eines Getränks und wähle „Als Favorit 1“ oder „Als Favorit 2“.</p>
+<h3>Eigene Getränke <span class="plus">Plus</span></h3>
+<p>Mit „+ Eigenes Getränk“ legst du bis zu fünf Getränke mit Name, Kategorie und Farbe an. Über das Stift-Symbol änderst oder löschst du sie. Alte Einträge bleiben dabei erhalten.</p>
+  </section>
+  <section class="kap" id="toilette">
+  <h2>5. Toilettengang eintragen</h2><figure class="shot right"><img src="bilder/hb-toilette.webp" width="600" height="824" alt="Fenster „Urin erfassen“ mit Uhrzeit, Menge und Farbe"><figcaption>Menge und Farbe angeben</figcaption></figure>
+<ul>
+<li><strong>Kurz auf „+ Urin“ tippen:</strong> Der Toilettengang ist sofort eingetragen, ohne weitere Angaben.</li>
+<li><strong>„+ Urin“ gedrückt halten:</strong> Es öffnet sich ein Fenster. Dort kannst du die Uhrzeit ändern und, wenn du möchtest, Menge und Farbe wählen. Tippe dann auf „Speichern“.</li>
+</ul>
+<div class="warn"><p>Bei Blut im Urin, Schmerzen oder anhaltend auffälliger Farbe wende dich an eine Arztpraxis. Die App bewertet deine Angaben nicht.</p></div>
+  </section>
+  <section class="kap" id="bearbeiten">
+  <h2>6. Einträge ändern, löschen und nachtragen</h2>
+<p>Tippe auf die Timeline. Es öffnet sich die Liste <strong>„Einträge“</strong>, das Neueste steht oben.</p>
+<ul>
+<li><strong>Ändern:</strong> Tippe auf den Eintrag, passe Datum, Uhrzeit oder Menge an und tippe auf „Speichern“.</li>
+<li><strong>Löschen:</strong> Tippe auf den Eintrag und dann auf „Löschen“. Es gibt keine Rückfrage.</li>
+<li><strong>Nachtragen:</strong> Tippe auf das <strong>Plus-Symbol</strong>, wähle Getränk oder Urin und gib Datum und Uhrzeit ein. Einträge in der Zukunft sind nicht möglich.</li>
+<li><strong>Filtern:</strong> Über das Filter-Symbol wählst du eine Getränkegruppe oder blendest Urin-Einträge aus.</li>
+</ul>
+<div class="note"><p>Nachgetragene Getränke setzen keine Erinnerung aus.</p></div>
+  </section>
+  <section class="kap" id="ziel">
+  <h2>7. Tagesziel und Belohnungen</h2>
+<p>Das Tagesziel änderst du unter <strong>Einstellungen → Trinkziel → Tagesziel</strong>. Möglich sind 500 bis 5.000 ml. Voreingestellt sind 2.000 ml, das ist keine Empfehlung.</p>
+<div class="warn"><p>Hat deine Arztpraxis eine bestimmte Trinkmenge festgelegt, zum Beispiel wegen einer Herz- oder Nierenerkrankung, trage diese ein.</p></div>
+<ul>
+<li><strong>Meldungen:</strong> Bei zwei Dritteln, drei Vierteln und beim Erreichen des Ziels gratuliert dir die App.</li>
+<li><strong>Serie 🔥:</strong> zählt Tage in Folge mit mindestens einem Eintrag. Auszeiten unterbrechen sie nicht.</li>
+<li><strong>Trophäen 🏆:</strong> gibt es nach 3, 7, 14, 30, 60 und 100 Tagen in Folge und wenn du fünfmal nacheinander schneller warst als die Erinnerung.</li>
+</ul>
+  </section>
+  <section class="kap neu" id="erinnerungen">
+  <h2>8. Erinnerungen</h2><figure class="shot right"><img src="bilder/hb-erinnerungen.webp" width="600" height="1052" alt="Einstellungen für Intervall, Aktivitätszeitraum und Aussetzen"><figcaption>Erinnerungen einstellen</figcaption></figure>
+<h3>Einschalten</h3>
+<ol>
+<li>Öffne <strong>Einstellungen → Trink-Erinnerungen</strong>.</li>
+<li>Schalte <strong>„Erinnerungen aktivieren“</strong> ein und erlaube Benachrichtigungen.</li>
+<li>Wähle <strong>„Feste Zeiten“</strong> oder <strong>„Intervall“</strong>. Beim Intervall legst du den Abstand von 1 bis 12 Stunden sowie Start- und Endzeit fest.</li>
+<li>Tippe auf <strong>„Test-Benachrichtigung senden“</strong> und prüfe, ob sie erscheint.</li>
+</ol>
+<h3>Aussetzen</h3>
+<p>Trinkst du kurz vor einer Erinnerung, entfällt sie von selbst. Voreingestellt sind mindestens 200 ml in den 15 Minuten davor. Beides änderst du unter „Erinnerungs-Aussetzung (InitiativRad)“.</p>
+<p>Es zählt ein einzelner Eintrag mit der aktuellen Uhrzeit. Er setzt höchstens eine Erinnerung aus. Nach 3 und 5 Aussetzungen in Folge gratuliert dir die App.</p>
+<h3>Wann es still bleibt</h3>
+<p>Keine Erinnerung kommt, wenn du sie ausgesetzt hast, dein Tagesziel erreicht ist oder eine Auszeit gilt.</p>
+<h3>Pläne <span class="plus">Plus</span></h3>
+<p>Mit „+ Plan“ legst du bis zu sechs Pläne mit eigenen Zeiten an, etwa für Werktage oder das Wochenende. „Jetzt jeden Tag anwenden“ schaltet einen Plan durchgehend ein, zum Beispiel im Urlaub.</p>
+<p>Alle Einzelheiten und Beispiele: <a href="benachrichtigungen.html">trinkrhythmus.com/benachrichtigungen.html</a></p>
+  </section>
+  <section class="kap neu" id="auszeiten">
+  <h2>9. Auszeiten</h2><figure class="shot right wide"><img src="bilder/hb-auszeiten.webp" width="640" height="596" alt="Schalter für Schabbat, jüdische Feiertage und islamische Auszeiten"><figcaption>Geplante Auszeiten</figcaption></figure>
+<p>In einer Auszeit kommen keine Erinnerungen, und deine Serie bleibt erhalten. Eintragen kannst du weiterhin. Du findest die Auszeiten unter <strong>Einstellungen → Geplante Auszeiten &amp; Schutz</strong>.</p>
+<ul>
+<li><strong>Schabbat:</strong> von Freitag, eine Stunde vor Sonnenuntergang, bis Samstag, eine Stunde nach Sonnenuntergang.</li>
+<li><strong>Jüdische Feiertage &amp; Fastentage:</strong> auf Wunsch auch das Fasten der Erstgeborenen (Taanit Bechorot).</li>
+<li><strong>Islamische Auszeiten:</strong> Ramadan von der Morgendämmerung bis Sonnenuntergang, dazu freiwillige Fasttage. Den Monatsbeginn kannst du um einen Tag korrigieren.</li>
+<li><strong>Manuelle Auszeit:</strong> ein eigener Zeitraum mit Start- und Enddatum, etwa für eine Reise.</li>
+</ul>
+<p>Für die religiösen Auszeiten braucht die App deinen ungefähren Standort, um den Sonnenstand zu berechnen. Er bleibt auf deinem Gerät. Die Zeiten sind Ruhezeiten für Erinnerungen und keine verbindlichen religiösen Zeiten.</p>
+<p>Alle Tage und Regeln: <a href="auszeiten.html">trinkrhythmus.com/auszeiten.html</a></p>
+  </section>
+  <section class="kap" id="bericht">
+  <h2>10. PDF-Bericht</h2><figure class="shot right wide"><img src="bilder/hb-bericht.webp" width="900" height="1156" alt="PDF-Bericht mit Tagesübersicht und Getränke-Einträgen"><figcaption>Bericht mit Beispielwerten</figcaption></figure>
+<ol>
+<li>Öffne <strong>Einstellungen → PDF-Bericht erstellen</strong>.</li>
+<li>Wähle den Zeitraum.</li>
+<li>Bestimme den Speicherort und tippe auf „Speichern“.</li>
+</ol>
+<p>Der Bericht enthält eine Übersicht je Tag, den Vergleich mit deinem Tagesziel und alle Einträge. Du kannst ihn drucken oder zum Arzttermin mitnehmen.</p>
+<p>Kostenlos sind die letzten 7 Tage, mit einem Hinweis auf die kostenlose Version. 30 Tage, der gesamte oder ein eigener Zeitraum gehören zu <span class="plus">Plus</span></p>
+  </section>
+  <section class="kap neu" id="plus">
+  <h2>11. TrinkRhythmus Plus</h2><figure class="shot right wide"><img src="bilder/hb-widget.webp" width="640" height="487" alt="Widget mit Kanne als Füllstand und drei Tasten"><figcaption>Das Widget</figcaption></figure>
+<p>Plus ist ein Einmalkauf über Google Play, ohne Abo. Du findest es ganz oben in den Einstellungen. Den Preis siehst du dort vor dem Kauf.</p>
+<p>Enthalten sind:</p>
+<ul>
+<li>Widget für den Startbildschirm deines Handys</li>
+<li>bis zu fünf eigene Getränke</li>
+<li>Erinnerungspläne</li>
+<li>Gesamtmengen je Getränk pro Woche und Monat</li>
+<li>PDF-Bericht für jeden Zeitraum</li>
+<li>automatische Sicherung</li>
+</ul>
+<h3>Widget einrichten</h3>
+<ol>
+<li>Halte auf dem Startbildschirm deines Handys eine freie Stelle gedrückt und wähle „Widgets“.</li>
+<li>Suche TrinkRhythmus und ziehe das Widget auf den Startbildschirm.</li>
+</ol>
+<p>Die Kanne füllt sich bis zu deinem Tagesziel. Mit den drei Tasten trägst du deine beiden Favoriten und einen Toilettengang ein.</p>
+<h3>Neues Handy</h3>
+<p>Plus ist an dein Google-Konto gebunden. Tippe auf dem neuen Gerät auf der Plus-Seite auf <strong>„Kauf wiederherstellen“</strong>.</p>
+  </section>
+  <section class="kap neu" id="sichern">
+  <h2>12. Daten sichern und Handy wechseln</h2>
+<div class="warn"><p><strong>Wichtig:</strong> Deine Einträge liegen nur auf diesem Gerät. Geht es verloren oder deinstallierst du die App, sind sie ohne Sicherung weg.</p></div>
+<h3>Von Hand sichern</h3>
+<p>Tippe auf <strong>Einstellungen → Daten sichern</strong> und speichere die Datei. Bewahre sie am besten außerhalb des Handys auf.</p>
+<h3>Wiederherstellen</h3>
+<ol>
+<li>Bringe die Sicherungsdatei auf das neue Handy.</li>
+<li>Wähle beim ersten Start <strong>„Sicherung wiederherstellen“</strong>, später <strong>Einstellungen → Daten wiederherstellen</strong>.</li>
+<li>Prüfe die Vorschau und entscheide dich:</li>
+</ol>
+<ul>
+<li><strong>Ersetzen:</strong> Deine jetzigen Einträge werden gelöscht, die Einstellungen übernommen.</li>
+<li><strong>Ergänzen:</strong> Nur fehlende Einträge kommen dazu, deine Einstellungen bleiben.</li>
+</ul>
+<h3>Automatisch sichern <span class="plus">Plus</span></h3>
+<ul>
+<li><strong>In einen Ordner:</strong> einmal täglich zur gewählten Zeit. Es bleiben höchstens drei Stände.</li>
+<li><strong>Per E-Mail an dich:</strong> Zum Termin kommt eine Benachrichtigung. Ein Tipp öffnet die fertige E-Mail, du drückst nur noch auf „Senden“.</li>
+</ul>
+<p>Die Datei lässt sich mit einem Passwort schützen. Notiere es gut: Ohne das Passwort kann niemand die Sicherung öffnen, auch wir nicht.</p>
+  </section>
+  <section class="kap neu" id="einstellungen">
+  <h2>13. Alle Einstellungen im Überblick</h2><figure class="shot right"><img src="bilder/hb-einstellungen.webp" width="540" height="1060" alt="Einstellungen mit Sprache, Theme, Mengeneinheit und Datumsformat"><figcaption>Die Einstellungen</figcaption></figure>
+<p>Die Einstellungen öffnest du über das Zahnrad oben rechts.</p>
+<div class="scroll"><table>
+<tr><th>Bereich</th><th>Inhalt</th></tr>
+<tr><td>TrinkRhythmus Plus</td><td>Stand und Kauf</td></tr>
+<tr><td>Sprache</td><td>Deutsch, Englisch, Russisch</td></tr>
+<tr><td>Darstellung</td><td>Theme (System, Hell, Dunkel, Sepia, OLED), Mengeneinheit (ml, cl, oz), Datumsformat</td></tr>
+<tr><td>Trinkziel</td><td>Tagesziel</td></tr>
+<tr><td>Erinnerungen</td><td>Trink-Erinnerungen</td></tr>
+<tr><td>Geplante Auszeiten &amp; Schutz</td><td>Religiöse und manuelle Auszeiten</td></tr>
+<tr><td>Daten</td><td>PDF-Bericht, sichern, wiederherstellen, automatische Sicherung, zurücksetzen</td></tr>
+<tr><td>Info</td><td>Version, Impressum, Datenschutz, Einwilligung widerrufen, medizinischer Hinweis, Nutzungsbedingungen</td></tr>
+</table></div>
+<h3>Alles zurücksetzen oder löschen</h3>
+<p><strong>„Auf Werkseinstellungen zurücksetzen“</strong> stellt alle Einstellungen zurück. Mit dem Schalter „Auch alle Einträge löschen“ entfernst du zusätzlich deine Einträge. Sichere sie vorher, denn das lässt sich nicht rückgängig machen. Ein Kauf von Plus bleibt erhalten.</p>
+  </section>
+  <section class="kap neu" id="hilfe">
+  <h2>14. Hilfe bei Problemen</h2>
+<h3>Es kommen keine Erinnerungen</h3>
+<ol>
+<li>Ist „Erinnerungen aktivieren“ eingeschaltet, und sind Benachrichtigungen in den Android-Einstellungen erlaubt?</li>
+<li>Ist dein Tagesziel erreicht, oder gilt eine Auszeit?</li>
+<li>Öffne <strong>Einstellungen → Trink-Erinnerungen</strong> und schalte unter „Hintergrund-Zuverlässigkeit“ die Akku-Optimierung für TrinkRhythmus aus. Erlaube dort auch exakte Alarme, falls angeboten.</li>
+</ol>
+<h3>Religiöse Auszeiten lassen sich nicht einschalten</h3>
+<p>Schalte den Standort am Gerät ein und erlaube der App den ungefähren Standort.</p>
+<h3>Plus fehlt nach einem Handywechsel</h3>
+<p>Prüfe, ob du im Play Store mit demselben Google-Konto angemeldet bist, und tippe auf „Kauf wiederherstellen“.</p>
+<h3>Eine Sicherung lässt sich nicht einlesen</h3>
+<p>Wähle die Originaldatei, sie endet auf <code>.json</code>. Prüfe bei einer geschützten Datei das Passwort. Deine vorhandenen Einträge bleiben unverändert, wenn das Einlesen fehlschlägt.</p>
+<h3>Kontakt</h3>
+<p>E-Mail: <a href="mailto:kontakt@trinkrhythmus.com">kontakt@trinkrhythmus.com</a><br>Weitere Antworten: <a href="faq.html">trinkrhythmus.com/faq.html</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TrinkRhythmus</div>
+      <p>Die lokale Android-App zur einfachen Erfassung von Trinkverhalten und Urinausscheidung. 100 % offline, kein Konto, keine Cloud.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="benachrichtigungen.html">Benachrichtigungen</a></li>
+        <li><a href="auszeiten.html">Religiöse Auszeiten</a></li>
+        <li><a href="know-how.html">Know-how</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="handbuch.html">Handbuch</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+        <li><a href="historie.html">Historie</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Rechtliches</h4>
+      <ul>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
+        <li><a href="medizinischer-hinweis.html">Medizinischer Hinweis</a></li>
+        <li><a href="mailto:kontakt@trinkrhythmus.com">Kontakt</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TrinkRhythmus · Oleg Borodin · Drießendorfer Straße 63–65, 47798 Krefeld
+  </div>
+</footer>
+
+</body>
+</html>

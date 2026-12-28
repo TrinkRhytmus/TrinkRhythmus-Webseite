@@ -66,38 +66,7 @@
   .play-btn svg{width:24px;height:24px;}
   .cta-hint{font-size:12px;opacity:.7;margin-top:12px;}
 
-  /* Phone mockup */
-  .phone{
-    width:260px; height:540px; background:#fafbfc;
-    border:10px solid #1c1c1c; border-radius:36px;
-    position:relative; overflow:hidden; margin:0 auto;
-    box-shadow:0 20px 60px rgba(0,0,0,.4);
-    display:flex; flex-direction:column; font-size:12px;
-  }
-  .phone-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100px;height:22px;background:#1c1c1c;border-radius:0 0 16px 16px;z-index:20;}
-  .p-status{display:flex;justify-content:space-between;padding:8px 16px 4px;font-size:10px;font-weight:600;color:#333;}
-  .p-appbar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--border);background:#fff;font-weight:600;font-size:13px;}
-  .p-content{flex:1;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden;}
-  .p-stats{display:flex;gap:8px;}
-  .p-stat{flex:1;background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center;}
-  .p-stat-val{font-size:16px;font-weight:700;color:var(--accent);line-height:1.1;}
-  .p-stat-val.orange{color:var(--orange);}
-  .p-stat-lbl{font-size:9px;color:var(--muted);}
-  .p-bar{background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px;}
-  .p-bar-title{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
-  .p-bar-track{height:8px;background:#eef0f1;border-radius:4px;overflow:hidden;margin-bottom:5px;}
-  .p-bar-fill{height:100%;background:var(--accent);border-radius:4px;}
-  .p-bar-meta{font-size:9px;color:var(--muted);display:flex;justify-content:space-between;}
-  .p-btns{display:flex;gap:6px;margin-top:auto;}
-  .p-btn{flex:1;background:var(--accent);color:#fff;text-align:center;padding:10px 4px;border-radius:8px;font-size:11px;font-weight:600;}
-  .p-btn.orange{background:var(--orange);}
-  .p-btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent);}
-  .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .p-tile{background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px;font-size:11px;font-weight:600;text-align:center;}
-  .p-tile.quick{border-color:var(--accent);border-top:2px solid var(--accent);}
-  .p-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle;}
-  .p-dot.water{background:var(--water);}
-  .p-dot.coffee{background:var(--coffee);}
+  .hero-shot{display:block;width:270px;height:auto;margin:0 auto;border:8px solid #1c1c1c;border-radius:36px;box-shadow:0 20px 60px rgba(0,0,0,.4);}
 
   /* Sections */
   section{padding:80px 20px;}
@@ -114,8 +83,10 @@
   .feature p{color:var(--muted);font-size:15px;}
 
   .screenshots{background:#fff;}
-  .phone-row{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-top:20px;}
-  .phone-label{text-align:center;font-size:13px;color:var(--muted);margin-top:16px;font-weight:600;}
+  .shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;}
+  .shots figure{flex:0 0 240px;scroll-snap-align:start;}
+  .shots img{display:block;width:100%;height:auto;border-radius:16px;}
+  .shots figcaption{text-align:center;font-size:14px;color:var(--muted);margin-top:10px;font-weight:600;}
 
   .privacy{
     background:linear-gradient(160deg,#0d6e6e 0%,#0a4f4f 100%);
@@ -217,7 +188,7 @@
     nav ul{gap:16px;font-size:13px;}
     section{padding:56px 20px;}
     .section-title{font-size:26px;}
-    .phone{width:220px;height:460px;border-width:8px;border-radius:30px;}
+    .hero-shot{width:230px;}
     .banner-text span { display: none; }
   }
   @media (max-width:800px){
@@ -267,50 +238,7 @@
       <p class="cta-hint">Bald im Google Play Store verfügbar.</p>
     </div>
     <div>
-      <div class="phone">
-        <div class="phone-notch"></div>
-        <div class="p-status"><span>9:41</span><span>▲ ▮ 🔋</span></div>
-        <div class="p-appbar"><span>TrinkRhythmus</span><span style="color:#888;">📊 ⚙</span></div>
-        <div class="p-content">
-          <div class="p-stats">
-            <div class="p-stat"><div class="p-stat-val">1.240</div><div class="p-stat-lbl">ml Trinken</div></div>
-            <div class="p-stat"><div class="p-stat-val orange">6×</div><div class="p-stat-lbl">Urin</div></div>
-          </div>
-          <div class="p-bar">
-            <div class="p-bar-title">Trinken · Ziel 2.000 ml</div>
-            <div class="p-bar-track"><div class="p-bar-fill" style="width:62%"></div></div>
-            <div class="p-bar-meta"><span>1.240 ml</span><span>62 %</span></div>
-          </div>
-          <div class="p-bar" style="padding:8px;">
-            <div class="p-bar-title">Tagesverlauf</div>
-            <svg viewBox="0 0 200 70" width="100%" height="52">
-              <rect x="0" y="0" width="200" height="32" fill="#f4faf9"/>
-              <rect x="0" y="38" width="200" height="30" fill="#fdf7ec"/>
-              <line x1="6" y1="35" x2="194" y2="35" stroke="#b8c4c4" stroke-width="0.5"/>
-              <circle cx="20" cy="20" r="5" fill="#1e6091"/>
-              <circle cx="40" cy="20" r="3" fill="#7c4a1e"/>
-              <circle cx="60" cy="20" r="5" fill="#1e6091"/>
-              <circle cx="85" cy="20" r="3" fill="#7c4a1e"/>
-              <circle cx="110" cy="20" r="5" fill="#1e6091"/>
-              <circle cx="140" cy="20" r="5" fill="#1e6091"/>
-              <circle cx="170" cy="20" r="3" fill="#7c4a1e"/>
-              <g fill="#d97706">
-                <circle cx="30" cy="55" r="2"/><circle cx="65" cy="55" r="2"/>
-                <circle cx="100" cy="55" r="2"/><circle cx="135" cy="55" r="2"/>
-                <circle cx="165" cy="55" r="2"/>
-              </g>
-            </svg>
-          </div>
-          <div class="p-btns">
-            <div class="p-btn"><span class="p-dot water"></span>Wasser 250</div>
-            <div class="p-btn"><span class="p-dot coffee"></span>Kaffee 100</div>
-          </div>
-          <div class="p-btns">
-            <div class="p-btn ghost">+ Getränk</div>
-            <div class="p-btn orange">+ Urin</div>
-          </div>
-        </div>
-      </div>
+      <img class="hero-shot" src="bilder/app-start.webp" width="520" height="1093" alt="Startbildschirm der App TrinkRhythmus mit Tagesmenge, Timeline und Eingabetasten">
     </div>
   </div>
 </section>
@@ -367,68 +295,36 @@
 <section class="screenshots" id="screenshots">
   <div class="container">
     <h2 class="section-title">So sieht's aus</h2>
-    <p class="section-sub">Zwei Bildschirme aus der App – die Timeline-Übersicht und die Getränkeauswahl.</p>
-    <div class="phone-row">
-      <div>
-        <div class="phone" style="width:240px;height:500px;">
-          <div class="phone-notch"></div>
-          <div class="p-status"><span>9:41</span><span>▲ ▮ 🔋</span></div>
-          <div class="p-appbar"><span>TrinkRhythmus</span><span style="color:#888;">📊 ⚙</span></div>
-          <div class="p-content">
-            <div class="p-stats">
-              <div class="p-stat"><div class="p-stat-val">1.240</div><div class="p-stat-lbl">ml</div></div>
-              <div class="p-stat"><div class="p-stat-val orange">6×</div><div class="p-stat-lbl">Urin</div></div>
-            </div>
-            <div class="p-bar">
-              <div class="p-bar-title">Trinken · Ziel 2.000</div>
-              <div class="p-bar-track"><div class="p-bar-fill" style="width:62%"></div></div>
-            </div>
-            <div class="p-bar" style="flex:1;">
-              <div class="p-bar-title">Timeline</div>
-              <svg viewBox="0 0 200 80" width="100%" height="60">
-                <rect x="0" y="0" width="200" height="36" fill="#f4faf9"/>
-                <rect x="0" y="42" width="200" height="36" fill="#fdf7ec"/>
-                <line x1="6" y1="39" x2="194" y2="39" stroke="#b8c4c4" stroke-width="0.5"/>
-                <circle cx="25" cy="22" r="5" fill="#1e6091"/>
-                <circle cx="55" cy="22" r="4" fill="#7c4a1e"/>
-                <circle cx="90" cy="22" r="6" fill="#d4a017"/>
-                <circle cx="130" cy="22" r="4" fill="#b45309"/>
-                <circle cx="165" cy="22" r="5" fill="#1e6091"/>
-                <g fill="#d97706">
-                  <circle cx="35" cy="65" r="2"/><circle cx="80" cy="65" r="2"/>
-                  <circle cx="115" cy="65" r="2"/><circle cx="150" cy="65" r="2"/>
-                </g>
-              </svg>
-            </div>
-            <div class="p-btns">
-              <div class="p-btn"><span class="p-dot water"></span>Wasser</div>
-              <div class="p-btn"><span class="p-dot coffee"></span>Kaffee</div>
-            </div>
-          </div>
-        </div>
-        <div class="phone-label">Timeline-Übersicht</div>
-      </div>
-      <div>
-        <div class="phone" style="width:240px;height:500px;">
-          <div class="phone-notch"></div>
-          <div class="p-status"><span>9:41</span><span>▲ ▮ 🔋</span></div>
-          <div class="p-appbar"><span style="color:#0d6e6e;">‹</span><span>Getränk wählen</span><span style="width:16px"></span></div>
-          <div class="p-content">
-            <div class="p-grid">
-              <div class="p-tile quick"><span class="p-dot water"></span>Wasser</div>
-              <div class="p-tile quick"><span class="p-dot coffee"></span>Kaffee</div>
-              <div class="p-tile">Tee</div>
-              <div class="p-tile">Espresso</div>
-              <div class="p-tile">Saft</div>
-              <div class="p-tile">Bier</div>
-              <div class="p-tile">Wein</div>
-              <div class="p-tile">Sekt</div>
-            </div>
-            <div style="background:#fff;border:1px dashed var(--border);border-radius:8px;padding:10px;text-align:center;color:var(--accent);font-weight:600;font-size:12px;margin-top:8px;">+ Sonstige</div>
-          </div>
-        </div>
-        <div class="phone-label">Getränkeauswahl</div>
-      </div>
+    <p class="section-sub">Bilder aus der App mit Beispieldaten. Wische zur Seite und tippe auf ein Bild, um es größer zu sehen.</p>
+    <div class="shots" tabindex="0" aria-label="Bilder aus der App">
+      <figure>
+        <a href="bilder/01-startbildschirm.webp"><img src="bilder/01-startbildschirm.webp" width="720" height="1280" loading="lazy" alt="Startbildschirm mit Tagesmenge, Tagesziel und Timeline für Getränke und Toilettengänge"></a>
+        <figcaption>Startbildschirm</figcaption>
+      </figure>
+      <figure>
+        <a href="bilder/02-getraenke.webp"><img src="bilder/02-getraenke.webp" width="720" height="1280" loading="lazy" alt="Getränkeauswahl nach Gruppen mit einstellbaren Mengen"></a>
+        <figcaption>Getränkeauswahl</figcaption>
+      </figure>
+      <figure>
+        <a href="bilder/03-toilettengang.webp"><img src="bilder/03-toilettengang.webp" width="720" height="1280" loading="lazy" alt="Toilettengang erfassen mit Uhrzeit, Menge und Farbe"></a>
+        <figcaption>Toilettengang</figcaption>
+      </figure>
+      <figure>
+        <a href="bilder/04-erinnerungen.webp"><img src="bilder/04-erinnerungen.webp" width="720" height="1280" loading="lazy" alt="Einstellungen für Trink-Erinnerungen und das Aussetzen"></a>
+        <figcaption>Erinnerungen</figcaption>
+      </figure>
+      <figure>
+        <a href="bilder/05-auszeiten.webp"><img src="bilder/05-auszeiten.webp" width="720" height="1280" loading="lazy" alt="Auszeiten für Schabbat, jüdische Feiertage und islamisches Fasten"></a>
+        <figcaption>Auszeiten</figcaption>
+      </figure>
+      <figure>
+        <a href="bilder/06-pdf-bericht.webp"><img src="bilder/06-pdf-bericht.webp" width="720" height="1280" loading="lazy" alt="PDF-Bericht mit Tagesübersicht, Beispielwerte"></a>
+        <figcaption>PDF-Bericht</figcaption>
+      </figure>
+      <figure>
+        <a href="bilder/07-widget.webp"><img src="bilder/07-widget.webp" width="720" height="1280" loading="lazy" alt="Widget auf dem Startbildschirm mit Kanne als Füllstand"></a>
+        <figcaption>Widget (Plus)</figcaption>
+      </figure>
     </div>
   </div>
 </section>

@@ -220,6 +220,11 @@
     .phone{width:220px;height:460px;border-width:8px;border-radius:30px;}
     .banner-text span { display: none; }
   }
+  @media (max-width:800px){
+    .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px;}
+    .nav nav{overflow-x:auto;}
+    .nav nav ul{flex-wrap:nowrap;white-space:nowrap;gap:18px;padding-bottom:4px;}
+  }
 </style>
 </head>
 <body>
@@ -232,13 +237,13 @@
     </a>
     <nav>
       <ul>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#screenshots">Screenshots</a></li>
+        <li><a href="#features">Funktionen</a></li>
+        <li><a href="benachrichtigungen.html">Benachrichtigungen</a></li>
+        <li><a href="auszeiten.html">Auszeiten</a></li>
+        <li><a href="know-how.html">Know-how</a></li>
+        <li><a href="faq.html">FAQ</a></li>
         <li><a href="#privacy">Datenschutz</a></li>
-        <li><a href="#faq">FAQ</a></li>
         <li><a href="downloads.html">Downloads</a></li>
-        <li><a href="historie.html">Historie</a></li>
-        <li><a href="impressum.html">Impressum</a></li>
       </ul>
     </nav>
   </div>
@@ -336,9 +341,24 @@
         <p>Erstelle einen übersichtlichen Bericht mit Tagesübersicht, Zielvergleich und allen Einträgen – zum Ausdrucken, Teilen oder für den nächsten Arztbesuch.</p>
       </div>
       <div class="feature">
+        <div class="feature-icon">🔔</div>
+        <h3>Erinnerungen, die mitdenken</h3>
+        <p>Feste Zeiten oder Intervall, ganz wie du willst. Trinkst du rechtzeitig, entfällt die nächste Erinnerung von selbst. <a href="benachrichtigungen.html">So funktionieren Benachrichtigungen und Aussetzen</a></p>
+      </div>
+      <div class="feature">
         <div class="feature-icon">🔕</div>
-        <h3>Ruhezeiten für Schabbat und Feiertage</h3>
-        <p>Auf Wunsch keine Erinnerungen an Schabbat, an jüdischen Feier- und Fastentagen sowie während des islamischen Fastens. Die Zeiten richten sich nach dem Sonnenstand an deinem Standort.</p>
+        <h3>Religiöse Auszeiten</h3>
+        <p>Auf Wunsch keine Erinnerungen an Schabbat, an jüdischen Feier- und Fastentagen sowie beim islamischen Fasten. Die Zeiten richten sich nach dem Sonnenstand an deinem Standort. <a href="auszeiten.html">Alle Auszeiten im Überblick</a></p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⭐</div>
+        <h3>TrinkRhythmus Plus</h3>
+        <p>Einmal zahlen, kein Abo: Widget mit Füllstand, eigene Getränke, Erinnerungspläne, Mengen pro Woche und Monat, automatische Sicherung und PDF-Berichte für jeden Zeitraum.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💡</div>
+        <h3>Know-how</h3>
+        <p>Wie viel sollte ich trinken? Wie führe ich ein Blasentagebuch? <a href="know-how.html">Wissen rund ums Trinken und die Begriffe in der App</a></p>
       </div>
     </div>
   </div>
@@ -452,7 +472,7 @@
       </div>
       <div class="faq-item">
         <h3>Kostet die App etwas?</h3>
-        <p>Herunterladen und Grundfunktionen sind kostenlos. Ab Version „Schneur“ gibt es zusätzliche Funktionen als freiwilligen Einmalkauf „TrinkRhythmus Plus“ über Google Play, ohne Abo.</p>
+        <p>Herunterladen und Grundfunktionen sind kostenlos. Zusätzliche Funktionen gibt es als freiwilligen Einmalkauf „TrinkRhythmus Plus“ über Google Play, ohne Abo.</p>
       </div>
       <div class="faq-item">
         <h3>Wo werden meine Daten gespeichert?</h3>
@@ -466,6 +486,7 @@
         <h3>Kann ich meine Daten sichern?</h3>
         <p>Ja. Unter „Einstellungen → Daten → Daten sichern“ erstellst du eine Sicherungsdatei und liest sie später über „Daten wiederherstellen“ wieder ein. Bei einem Gerätewechsel solltest du vorher deine Daten sichern.</p>
       </div>
+      <p style="text-align:center;margin-top:28px;font-weight:600;"><a href="faq.html">Alle Fragen und Antworten</a></p>
     </div>
   </div>
 </section>
@@ -479,9 +500,11 @@
     <div class="footer-col">
       <h4>Navigation</h4>
       <ul>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#screenshots">Screenshots</a></li>
-        <li><a href="#faq">FAQ</a></li>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="benachrichtigungen.html">Benachrichtigungen</a></li>
+        <li><a href="auszeiten.html">Religiöse Auszeiten</a></li>
+        <li><a href="know-how.html">Know-how</a></li>
+        <li><a href="faq.html">FAQ</a></li>
         <li><a href="downloads.html">Downloads</a></li>
         <li><a href="historie.html">Historie</a></li>
       </ul>

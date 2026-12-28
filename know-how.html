@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Know-how – TrinkRhythmus</title>
+<meta name="description" content="Wissen rund um Trinkmenge, Trinkprotokoll und Blasentagebuch, dazu die Begriffe aus TrinkRhythmus.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root{--accent:#0d6e6e;--accent-light:#e6f4f4;--text:#1c1c1c;--muted:#5a5a5a;--border:#e0e0e0;--orange:#d97706;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.7;background:#fafbfc;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+  .logo{font-size:18px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px;}
+  .logo img{height:28px;width:auto;}
+  .logo span{color:var(--text);}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:14px;flex-wrap:wrap;}
+  nav a{color:var(--muted);font-weight:500;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+  nav a.active{color:var(--accent);font-weight:600;}
+
+  main{max-width:900px;margin:0 auto;padding:60px 20px 80px;}
+  h1{font-size:34px;color:var(--accent);margin-bottom:8px;}
+  .subtitle{color:var(--muted);font-size:16px;margin-bottom:48px;}
+
+  .download-section{margin-bottom:48px;}
+  .download-section h2{font-size:18px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--accent-light);}
+
+  .download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .download-card{
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:24px;display:flex;gap:16px;align-items:flex-start;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .download-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06);}
+  .download-icon{
+    width:48px;height:48px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .download-icon.pdf{background:#fde8e8;color:#b91c1c;}
+  .download-icon.doc{background:var(--accent-light);color:var(--accent);}
+  .download-icon.legal{background:#fef3e2;color:var(--orange);}
+  .download-body{flex:1;min-width:0;}
+  .download-title{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px;}
+  .download-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+  .download-btn{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600;
+    transition:background .15s;
+  }
+  .download-btn:hover{background:#0a4f4f;text-decoration:none;}
+
+  .info-box{
+    background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:8px;padding:20px 24px;margin-top:40px;font-size:14px;color:var(--muted);
+  }
+  .info-box strong{color:var(--text);}
+
+  footer{background:#0a2f2f;color:#9fb8b8;padding:48px 20px 80px;font-size:14px;}
+  .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;}
+  .footer-brand{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px;}
+  .footer-inner p{font-size:13px;line-height:1.6;}
+  .footer-col h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600;}
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:10px;}
+  .footer-col a{color:#9fb8b8;font-size:13px;}
+  .footer-col a:hover{color:#fff;text-decoration:none;}
+  .footer-bottom{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid #1e4444;font-size:12px;text-align:center;}
+
+  @media (max-width:700px){
+    .download-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;gap:32px;}
+    nav ul{gap:16px;font-size:13px;}
+    main{padding:40px 20px 60px;}
+    h1{font-size:26px;}
+  }
+
+  h2{font-size:24px;margin:44px 0 12px;color:var(--text);line-height:1.3;}
+  h3{font-size:17px;margin:26px 0 8px;color:var(--accent);}
+  main p,main li{font-size:16px;} main p{margin-bottom:14px;}
+  main ul,main ol{margin:0 0 18px 24px;} main li{margin-bottom:8px;}
+  .toc{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:12px;}
+  .toc ul{margin:6px 0 0 20px;} .toc li{margin-bottom:4px;font-size:15px;}
+  .note{background:var(--accent-light);border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .warn{background:#fdf3e3;border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .note p:last-child,.warn p:last-child{margin-bottom:0;}
+  .scroll{overflow-x:auto;margin-bottom:20px;}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:15px;}
+  th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--accent-light);}
+  details{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px;}
+  summary{font-weight:700;cursor:pointer;font-size:16px;}
+  details p{margin:10px 0 0;color:var(--muted);}
+  h2,h3,details{scroll-margin-top:110px;}
+  @media (max-width:800px){
+    .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px;}
+    .nav nav{overflow-x:auto;}
+    .nav nav ul{flex-wrap:nowrap;white-space:nowrap;gap:18px;padding-bottom:4px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <img src="icon.png" alt="" onerror="this.style.display='none'">
+      Trink<span>Rhythmus</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="benachrichtigungen.html">Benachrichtigungen</a></li>
+        <li><a href="auszeiten.html">Auszeiten</a></li>
+        <li><a href="know-how.html" class="active">Know-how</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Know-how</h1>
+  <p class="subtitle">Wissenswertes rund um Trinken, Protokoll und die Begriffe in der App.</p>
+
+  <div class="toc"><strong>Auf dieser Seite</strong><ul>
+    <li><a href="#menge">Wie viel sollte ich trinken?</a></li>
+    <li><a href="#blasentagebuch">Was ist ein Blasentagebuch?</a></li>
+    <li><a href="#fuehren">So führst du es mit TrinkRhythmus</a></li>
+    <li><a href="#auswerten">Einträge richtig lesen</a></li>
+    <li><a href="#arzt">Wann du ärztlichen Rat brauchst</a></li>
+    <li><a href="#begriffe">Begriffe kurz erklärt</a></li></ul></div>
+
+  <h2 id="menge">Wie viel sollte ich trinken?</h2>
+  <p>Als Richtwert für gesunde Erwachsene nennt die Deutsche Gesellschaft für Ernährung (DGE) rund <strong>1,5 Liter am Tag</strong>, über den Tag verteilt. Bei Hitze, Sport oder schwerer körperlicher Arbeit kann der Bedarf deutlich höher sein. Am besten eignen sich Wasser und andere ungesüßte Getränke.</p>
+  <p>TrinkRhythmus startet mit einem Tagesziel von 2.000 ml. Das ist nur eine Voreinstellung und keine Empfehlung. Du änderst sie unter „Einstellungen → Trinkziel“.</p>
+  <div class="warn"><p><strong>Wichtig:</strong> Bei Herz-, Nieren- oder Lebererkrankungen und bei manchen Medikamenten kann eine andere Trinkmenge nötig sein. Dann gilt, was deine Ärztin oder dein Arzt festgelegt hat. Trage diesen Wert als Tagesziel ein.</p></div>
+
+  <h2 id="blasentagebuch">Was ist ein Blasentagebuch?</h2>
+  <p>In einem Blasentagebuch hältst du fest, wann und wie viel du trinkst und wann du zur Toilette gehst. Andere Namen sind Trink- und Miktionsprotokoll oder Toilettentagebuch. Praxen bitten oft darum, weil sich niemand solche Einzelheiten zuverlässig merken kann.</p>
+  <p>Wie lange du es führst, gibt die Praxis vor. Je nach Einrichtung sind es zwei Tage bis zwei Wochen.</p>
+
+  <h2 id="fuehren">So führst du es mit TrinkRhythmus</h2>
+  <ol>
+    <li><strong>Vorher fragen:</strong> Kläre mit der Praxis, wie viele Tage und welche Angaben sie braucht.</li>
+    <li><strong>Normal weiterleben:</strong> Trinke wie immer, sonst zeigt das Protokoll nicht deinen Alltag.</li>
+    <li><strong>Sofort eintragen:</strong> Ein Tipp genügt. Was du vergessen hast, trägst du mit der richtigen Uhrzeit nach.</li>
+    <li><strong>Auch nachts:</strong> Trage nächtliche Toilettengänge ebenfalls ein.</li>
+    <li><strong>Bericht mitnehmen:</strong> Erstelle unter „Einstellungen → Daten“ einen PDF-Bericht. Kostenlos umfasst er die letzten 7 Tage.</li>
+  </ol>
+  <p><strong>Was die App nicht erfasst:</strong> die Stärke des Harndrangs, ungewollten Urinverlust und die genau gemessene Urinmenge in Millilitern. Braucht deine Praxis diese Angaben, notiere sie zusätzlich oder nutze deren Vordruck.</p>
+
+  <h2 id="auswerten">Einträge richtig lesen</h2>
+  <ul>
+    <li><strong>Mehrere Tage ansehen:</strong> Ein einzelner Tag sagt wenig aus.</li>
+    <li><strong>Lücken bedenken:</strong> Ein vergessener Eintrag lässt Abstände länger wirken, als sie waren.</li>
+    <li><strong>Kein Beweis:</strong> Folgt auf ein Getränk bald ein Toilettengang, muss es nicht die Ursache sein. Auch Essen, Medikamente, Schwitzen, Schlaf und Gewohnheit spielen mit.</li>
+  </ul>
+
+  <h2 id="arzt">Wann du ärztlichen Rat brauchst</h2>
+  <p>Wende dich an eine Arztpraxis, wenn du Blut im Urin bemerkst, Schmerzen oder Brennen beim Wasserlassen hast, ungewollt Urin verlierst oder wenn sich Durst oder Toilettengänge ohne erkennbaren Grund deutlich verändern.</p>
+  <p><strong>Lass dir sofort helfen</strong>, wenn du trotz starken Drangs kein Wasser lassen kannst oder wenn Fieber, Schüttelfrost oder starke Flankenschmerzen dazukommen.</p>
+
+  <h2 id="begriffe">Begriffe kurz erklärt</h2>
+  <div class="scroll"><table>
+    <tr><th>Begriff</th><th>Bedeutung</th></tr>
+    <tr><td><strong>Timeline</strong></td><td>Zeitachse eines Tages: oben die Getränke, unten die Toilettengänge.</td></tr>
+    <tr><td><strong>Tagesziel</strong></td><td>Die Menge, die du an einem Tag trinken möchtest.</td></tr>
+    <tr><td><strong>Bis Toilette</strong></td><td>Zeit von einem Getränk bis zum nächsten eingetragenen Toilettengang. Beispiel: Kaffee um 9:00 Uhr, Toilette um 10:20 Uhr, also 1 Stunde 20 Minuten. Du kannst sie in der Timeline ablesen, die App zeigt sie nicht als eigenen Wert.</td></tr>
+    <tr><td><strong>Aussetzen</strong></td><td>Du trinkst rechtzeitig, und die nächste Erinnerung entfällt. <a href="benachrichtigungen.html#aussetzen">Mehr dazu</a></td></tr>
+    <tr><td><strong>Auszeit</strong></td><td>Zeitraum ohne Erinnerungen, zum Beispiel am Schabbat oder im Ramadan. <a href="auszeiten.html">Mehr dazu</a></td></tr>
+    <tr><td><strong>Serie (Streak)</strong></td><td>Tage in Folge mit mindestens einem Eintrag. Auszeiten unterbrechen sie nicht.</td></tr>
+    <tr><td><strong>Miktion</strong></td><td>Fachwort für das Wasserlassen.</td></tr>
+  </table></div>
+
+  <div class="note"><p>Diese Seite bietet allgemeine Informationen und ersetzt keine ärztliche Beratung. Siehe auch den <a href="medizinischer-hinweis.html">medizinischen Hinweis</a>.</p></div>
+  <h3>Quellen</h3>
+  <ul>
+    <li><a href="https://www.hspv.nrw.de/fileadmin/News/PDF-Dateien/DGE_Flyer_Wasser_Trinken.pdf">DGE: Wasser trinken – fit bleiben (PDF)</a></li>
+    <li><a href="https://www.verbraucherzentrale.de/wissen/lebensmittel/gesund-ernaehren/wie-viel-sollte-man-am-tag-trinken-24202">Verbraucherzentrale: Wie viel sollte man am Tag trinken?</a></li>
+    <li><a href="https://www.apotheken-umschau.de/krankheiten-symptome/nieren-und-harnwegserkrankungen/so-fuehren-sie-ein-toiletten-tagebuch-831023.html">Apotheken Umschau: So führen Sie ein Toiletten-Tagebuch</a></li>
+    <li><a href="https://www.pflege.de/krankheiten/inkontinenz/miktionsprotokoll/">pflege.de: Miktionsprotokoll und Trinkprotokoll</a></li>
+  </ul>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TrinkRhythmus</div>
+      <p>Die lokale Android-App zur einfachen Erfassung von Trinkverhalten und Urinausscheidung. 100 % offline, kein Konto, keine Cloud.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="benachrichtigungen.html">Benachrichtigungen</a></li>
+        <li><a href="auszeiten.html">Religiöse Auszeiten</a></li>
+        <li><a href="know-how.html">Know-how</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+        <li><a href="historie.html">Historie</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Rechtliches</h4>
+      <ul>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
+        <li><a href="medizinischer-hinweis.html">Medizinischer Hinweis</a></li>
+        <li><a href="mailto:kontakt@trinkrhythmus.com">Kontakt</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TrinkRhythmus · Oleg Borodin · Drießendorfer Straße 63–65, 47798 Krefeld
+  </div>
+</footer>
+
+</body>
+</html>

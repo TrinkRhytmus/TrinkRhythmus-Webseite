@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benachrichtigungen und Aussetzen – TrinkRhythmus</title>
+<meta name="description" content="Wie die Trink-Erinnerungen von TrinkRhythmus funktionieren und wie du sie durch rechtzeitiges Trinken aussetzt.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root{--accent:#0d6e6e;--accent-light:#e6f4f4;--text:#1c1c1c;--muted:#5a5a5a;--border:#e0e0e0;--orange:#d97706;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.7;background:#fafbfc;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+  .logo{font-size:18px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px;}
+  .logo img{height:28px;width:auto;}
+  .logo span{color:var(--text);}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:14px;flex-wrap:wrap;}
+  nav a{color:var(--muted);font-weight:500;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+  nav a.active{color:var(--accent);font-weight:600;}
+
+  main{max-width:900px;margin:0 auto;padding:60px 20px 80px;}
+  h1{font-size:34px;color:var(--accent);margin-bottom:8px;}
+  .subtitle{color:var(--muted);font-size:16px;margin-bottom:48px;}
+
+  .download-section{margin-bottom:48px;}
+  .download-section h2{font-size:18px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--accent-light);}
+
+  .download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .download-card{
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:24px;display:flex;gap:16px;align-items:flex-start;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .download-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06);}
+  .download-icon{
+    width:48px;height:48px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .download-icon.pdf{background:#fde8e8;color:#b91c1c;}
+  .download-icon.doc{background:var(--accent-light);color:var(--accent);}
+  .download-icon.legal{background:#fef3e2;color:var(--orange);}
+  .download-body{flex:1;min-width:0;}
+  .download-title{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px;}
+  .download-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+  .download-btn{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600;
+    transition:background .15s;
+  }
+  .download-btn:hover{background:#0a4f4f;text-decoration:none;}
+
+  .info-box{
+    background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:8px;padding:20px 24px;margin-top:40px;font-size:14px;color:var(--muted);
+  }
+  .info-box strong{color:var(--text);}
+
+  footer{background:#0a2f2f;color:#9fb8b8;padding:48px 20px 80px;font-size:14px;}
+  .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;}
+  .footer-brand{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px;}
+  .footer-inner p{font-size:13px;line-height:1.6;}
+  .footer-col h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600;}
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:10px;}
+  .footer-col a{color:#9fb8b8;font-size:13px;}
+  .footer-col a:hover{color:#fff;text-decoration:none;}
+  .footer-bottom{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid #1e4444;font-size:12px;text-align:center;}
+
+  @media (max-width:700px){
+    .download-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;gap:32px;}
+    nav ul{gap:16px;font-size:13px;}
+    main{padding:40px 20px 60px;}
+    h1{font-size:26px;}
+  }
+
+  h2{font-size:24px;margin:44px 0 12px;color:var(--text);line-height:1.3;}
+  h3{font-size:17px;margin:26px 0 8px;color:var(--accent);}
+  main p,main li{font-size:16px;} main p{margin-bottom:14px;}
+  main ul,main ol{margin:0 0 18px 24px;} main li{margin-bottom:8px;}
+  .toc{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:12px;}
+  .toc ul{margin:6px 0 0 20px;} .toc li{margin-bottom:4px;font-size:15px;}
+  .note{background:var(--accent-light);border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .warn{background:#fdf3e3;border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .note p:last-child,.warn p:last-child{margin-bottom:0;}
+  .scroll{overflow-x:auto;margin-bottom:20px;}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:15px;}
+  th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--accent-light);}
+  details{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px;}
+  summary{font-weight:700;cursor:pointer;font-size:16px;}
+  details p{margin:10px 0 0;color:var(--muted);}
+  h2,h3,details{scroll-margin-top:110px;}
+  @media (max-width:800px){
+    .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px;}
+    .nav nav{overflow-x:auto;}
+    .nav nav ul{flex-wrap:nowrap;white-space:nowrap;gap:18px;padding-bottom:4px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <img src="icon.png" alt="" onerror="this.style.display='none'">
+      Trink<span>Rhythmus</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="benachrichtigungen.html" class="active">Benachrichtigungen</a></li>
+        <li><a href="auszeiten.html">Auszeiten</a></li>
+        <li><a href="know-how.html">Know-how</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Benachrichtigungen und Aussetzen</h1>
+  <p class="subtitle">Wie dich TrinkRhythmus ans Trinken erinnert, und wie du Erinnerungen überflüssig machst.</p>
+
+  <div class="toc"><strong>Auf dieser Seite</strong><ul>
+    <li><a href="#einrichten">Erinnerungen einrichten</a></li>
+    <li><a href="#stumm">Wann keine Benachrichtigung kommt</a></li>
+    <li><a href="#aussetzen">Aussetzen: schneller sein als die Erinnerung</a></li>
+    <li><a href="#glocken">Die Glocken in der Timeline</a></li>
+    <li><a href="#hilfe">Wenn Erinnerungen ausbleiben</a></li></ul></div>
+
+  <h2 id="einrichten">Erinnerungen einrichten</h2>
+  <p>Erinnerungen sind anfangs ausgeschaltet. Du findest sie unter <strong>Einstellungen → Erinnerungen → Trink-Erinnerungen</strong>. Damit sie erscheinen, musst du Android erlauben, dass die App Benachrichtigungen anzeigt.</p>
+  <p>Du hast die Wahl zwischen zwei Arten. Es gilt immer nur eine davon.</p>
+  <div class="scroll"><table>
+    <tr><th>Art</th><th>So funktioniert sie</th><th>Voreinstellung</th></tr>
+    <tr><td><strong>Feste Zeiten</strong></td><td>Du legst einzelne Uhrzeiten fest und kannst weitere hinzufügen.</td><td>8, 11, 14 und 17 Uhr</td></tr>
+    <tr><td><strong>Intervall</strong></td><td>Die App erinnert in gleichen Abständen von 1 bis 12 Stunden, aber nur zwischen Start- und Endzeit.</td><td>alle 2 Stunden von 8 bis 22 Uhr</td></tr>
+  </table></div>
+  <p>Zur gewählten Zeit erscheint „Zeit zu trinken! 💧“ in der Sprache, die du in der App eingestellt hast (Deutsch, Englisch oder Russisch). Ein Tipp darauf öffnet die App.</p>
+  <h3>Eigene Pläne (Plus)</h3>
+  <p>Mit TrinkRhythmus Plus kannst du bis zu sechs Pläne anlegen, zum Beispiel für Werktage, Wochenende oder Urlaub. Jeder Plan hat eigene Zeiten. An Tagen ohne Plan gilt „Standard“.</p>
+
+  <h2 id="stumm">Wann keine Benachrichtigung kommt</h2>
+  <ul>
+    <li><strong>Ausgesetzt:</strong> Du hast kurz vorher genug getrunken, siehe unten.</li>
+    <li><strong>Tagesziel erreicht:</strong> Für den Rest des Tages bleibt es still.</li>
+    <li><strong>Auszeit:</strong> Es gilt eine <a href="auszeiten.html">religiöse</a> oder eine manuelle Auszeit.</li>
+  </ul>
+
+  <h2 id="aussetzen">Aussetzen: schneller sein als die Erinnerung</h2>
+  <p>Wer gerade getrunken hat, braucht keine Erinnerung. Trägst du kurz vor einer geplanten Erinnerung ein Getränk ein, fällt diese Erinnerung aus. In der App heißt das <strong>„Erinnerungs-Aussetzung (InitiativRad)“</strong>. Du musst dafür nichts weiter tun, als dein Getränk einzutragen.</p>
+  <div class="scroll"><table>
+    <tr><th>Einstellung</th><th>Bedeutung</th><th>Voreinstellung</th><th>Möglich</th></tr>
+    <tr><td><strong>Zeitraum vor Erinnerung</strong></td><td>Wie kurz vorher das Getränk eingetragen sein muss</td><td>15 Minuten</td><td>5 bis 60 Minuten</td></tr>
+    <tr><td><strong>Mindestmenge getrunken</strong></td><td>Wie viel dieser eine Eintrag mindestens enthalten muss</td><td>200 ml</td><td>100 bis 500 ml</td></tr>
+  </table></div>
+  <div class="note"><p><strong>Beispiel:</strong> Die nächste Erinnerung ist um 14:00 Uhr geplant, es gelten die Voreinstellungen.</p>
+  <ul>
+    <li>13:50 Uhr, 250 ml Wasser: Die Erinnerung um 14:00 Uhr entfällt.</li>
+    <li>13:50 Uhr, 100 ml Kaffee: zu wenig, die Erinnerung kommt.</li>
+    <li>13:30 Uhr, 250 ml Wasser: zu früh, die Erinnerung kommt.</li>
+  </ul></div>
+  <h3>Genau genommen</h3>
+  <ul>
+    <li>Ein Eintrag setzt höchstens <strong>eine</strong> Erinnerung aus, und zwar die nächste offene.</li>
+    <li>Der Eintrag muss für <strong>jetzt</strong> gelten. Nachgetragene Getränke setzen nichts aus.</li>
+    <li>Mehrere kleine Einträge werden für die Mindestmenge nicht zusammengezählt.</li>
+    <li>Änderst du deine Erinnerungszeiten, bleibt eine Aussetzung nur bestehen, wenn es die Erinnerung danach noch gibt.</li>
+  </ul>
+  <h3>Der Zähler „In Folge ausgesetzt“</h3>
+  <p>Die App zählt, wie oft du nacheinander schneller warst:</p>
+  <ul>
+    <li><strong>3-mal in Folge:</strong> Du bekommst eine Glückwunsch-Meldung.</li>
+    <li><strong>5-mal in Folge:</strong> Du bekommst eine weitere Meldung und die Trophäe „5× überholt“. Danach beginnt der Zähler neu.</li>
+  </ul>
+  <p>Der Zähler steht wieder auf 0, sobald eine Erinnerung erscheint oder ein neuer Tag beginnt. Nicht gezählt wird, wenn das Tagesziel schon erreicht ist oder gerade eine Auszeit gilt.</p>
+
+  <h2 id="glocken">Die Glocken in der Timeline</h2>
+  <ul>
+    <li><strong>Farbige Glocke:</strong> Diese Erinnerung kommt noch.</li>
+    <li><strong>Graue Glocke:</strong> Diese Erinnerung ist vorbei.</li>
+    <li><strong>Graue, durchgestrichene Glocke:</strong> Diese Erinnerung entfällt oder ist entfallen, zum Beispiel weil du sie ausgesetzt hast.</li>
+  </ul>
+  <p>Vergangene Glocken bleiben stehen, auch wenn du deine Zeiten änderst.</p>
+
+  <h2 id="hilfe">Wenn Erinnerungen ausbleiben</h2>
+  <ol>
+    <li>Prüfe, ob Benachrichtigungen für TrinkRhythmus in den Android-Einstellungen erlaubt sind.</li>
+    <li>Tippe in den Trink-Erinnerungen auf <strong>„Test-Benachrichtigung senden“</strong>.</li>
+    <li>Nimm die App von der Akku-Optimierung aus. Der Hinweis dazu steht auf derselben Seite. Manche Geräte bremsen Apps im Hintergrund sonst aus.</li>
+    <li>Prüfe, ob das Tagesziel erreicht ist oder eine Auszeit gilt.</li>
+  </ol>
+  <p>Nach einem Neustart, einem Update oder einer Zeitumstellung plant die App die Erinnerungen selbst neu.</p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TrinkRhythmus</div>
+      <p>Die lokale Android-App zur einfachen Erfassung von Trinkverhalten und Urinausscheidung. 100 % offline, kein Konto, keine Cloud.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="benachrichtigungen.html">Benachrichtigungen</a></li>
+        <li><a href="auszeiten.html">Religiöse Auszeiten</a></li>
+        <li><a href="know-how.html">Know-how</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+        <li><a href="historie.html">Historie</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Rechtliches</h4>
+      <ul>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
+        <li><a href="medizinischer-hinweis.html">Medizinischer Hinweis</a></li>
+        <li><a href="mailto:kontakt@trinkrhythmus.com">Kontakt</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TrinkRhythmus · Oleg Borodin · Drießendorfer Straße 63–65, 47798 Krefeld
+  </div>
+</footer>
+
+</body>
+</html>

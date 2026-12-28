@@ -75,6 +75,11 @@
     main{padding:40px 20px 60px;}
     h1{font-size:26px;}
   }
+  @media (max-width:800px){
+    .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px;}
+    .nav nav{overflow-x:auto;}
+    .nav nav ul{flex-wrap:nowrap;white-space:nowrap;gap:18px;padding-bottom:4px;}
+  }
 </style>
 </head>
 <body>
@@ -88,7 +93,8 @@
     <nav>
       <ul>
         <li><a href="index.html">Startseite</a></li>
-        <li><a href="index.html#features">Features</a></li>
+        <li><a href="know-how.html">Know-how</a></li>
+        <li><a href="faq.html">FAQ</a></li>
         <li><a href="downloads.html" class="active">Downloads</a></li>
         <li><a href="historie.html">Historie</a></li>
         <li><a href="impressum.html">Impressum</a></li>
@@ -109,7 +115,7 @@
         <div class="download-icon pdf">📖</div>
         <div class="download-body">
           <div class="download-title">Bedienungshandbuch</div>
-          <div class="download-desc">Schritt-für-Schritt-Anleitung für alle Funktionen der App – von der Installation bis zum PDF-Bericht.</div>
+          <div class="download-desc">Schritt-für-Schritt-Anleitung für die Grundfunktionen. Stand: Version 1.5.01 vom 16. Dezember 2026. Neuere Funktionen erklären die Seiten <a href="benachrichtigungen.html">Benachrichtigungen</a> und <a href="auszeiten.html">Auszeiten</a>.</div>
           <a href="docs/TrinkRhythmusBedienungshandbuch.pdf" class="download-btn" target="_blank">PDF herunterladen</a>
         </div>
       </div>
@@ -124,7 +130,7 @@
         <div class="download-icon legal">🔒</div>
         <div class="download-body">
           <div class="download-title">Datenschutzerklärung</div>
-          <div class="download-desc">Vollständige Datenschutzerklärung (Stand: 23. Dezember 2026) – auch als Online-Version verfügbar.</div>
+          <div class="download-desc">Vollständige Datenschutzerklärung (Stand: 28. Dezember 2026) – auch als Online-Version verfügbar.</div>
           <a href="datenschutz.html" class="download-btn" target="_blank">Online lesen</a>
         </div>
       </div>
@@ -169,10 +175,6 @@
       </div>
     </div>
   </div>
-
-  <div class="info-box">
-    <strong>Hinweis:</strong> Die PDF-Dateien findest du im Ordner <code>docs/</code> auf dieser Website. Wenn du die PDFs dort noch nicht hochgeladen hast, lade sie einfach aus deinem lokalen Speicher in den Ordner <code>docs/</code> deines GitHub-Repositories hoch – die Links funktionieren dann automatisch.
-  </div>
 </main>
 
 <footer>
@@ -185,7 +187,10 @@
       <h4>Navigation</h4>
       <ul>
         <li><a href="index.html">Startseite</a></li>
-        <li><a href="index.html#features">Features</a></li>
+        <li><a href="benachrichtigungen.html">Benachrichtigungen</a></li>
+        <li><a href="auszeiten.html">Religiöse Auszeiten</a></li>
+        <li><a href="know-how.html">Know-how</a></li>
+        <li><a href="faq.html">FAQ</a></li>
         <li><a href="downloads.html">Downloads</a></li>
         <li><a href="historie.html">Historie</a></li>
       </ul>

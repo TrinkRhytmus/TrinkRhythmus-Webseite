@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Religiöse Auszeiten – TrinkRhythmus</title>
+<meta name="description" content="Schabbat, jüdische Feier- und Fastentage, Ramadan: So pausiert TrinkRhythmus die Trink-Erinnerungen.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root{--accent:#0d6e6e;--accent-light:#e6f4f4;--text:#1c1c1c;--muted:#5a5a5a;--border:#e0e0e0;--orange:#d97706;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.7;background:#fafbfc;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+  .logo{font-size:18px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px;}
+  .logo img{height:28px;width:auto;}
+  .logo span{color:var(--text);}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:14px;flex-wrap:wrap;}
+  nav a{color:var(--muted);font-weight:500;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+  nav a.active{color:var(--accent);font-weight:600;}
+
+  main{max-width:900px;margin:0 auto;padding:60px 20px 80px;}
+  h1{font-size:34px;color:var(--accent);margin-bottom:8px;}
+  .subtitle{color:var(--muted);font-size:16px;margin-bottom:48px;}
+
+  .download-section{margin-bottom:48px;}
+  .download-section h2{font-size:18px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--accent-light);}
+
+  .download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .download-card{
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:24px;display:flex;gap:16px;align-items:flex-start;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .download-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06);}
+  .download-icon{
+    width:48px;height:48px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .download-icon.pdf{background:#fde8e8;color:#b91c1c;}
+  .download-icon.doc{background:var(--accent-light);color:var(--accent);}
+  .download-icon.legal{background:#fef3e2;color:var(--orange);}
+  .download-body{flex:1;min-width:0;}
+  .download-title{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px;}
+  .download-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+  .download-btn{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600;
+    transition:background .15s;
+  }
+  .download-btn:hover{background:#0a4f4f;text-decoration:none;}
+
+  .info-box{
+    background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:8px;padding:20px 24px;margin-top:40px;font-size:14px;color:var(--muted);
+  }
+  .info-box strong{color:var(--text);}
+
+  footer{background:#0a2f2f;color:#9fb8b8;padding:48px 20px 80px;font-size:14px;}
+  .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;}
+  .footer-brand{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px;}
+  .footer-inner p{font-size:13px;line-height:1.6;}
+  .footer-col h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600;}
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:10px;}
+  .footer-col a{color:#9fb8b8;font-size:13px;}
+  .footer-col a:hover{color:#fff;text-decoration:none;}
+  .footer-bottom{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid #1e4444;font-size:12px;text-align:center;}
+
+  @media (max-width:700px){
+    .download-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;gap:32px;}
+    nav ul{gap:16px;font-size:13px;}
+    main{padding:40px 20px 60px;}
+    h1{font-size:26px;}
+  }
+
+  h2{font-size:24px;margin:44px 0 12px;color:var(--text);line-height:1.3;}
+  h3{font-size:17px;margin:26px 0 8px;color:var(--accent);}
+  main p,main li{font-size:16px;} main p{margin-bottom:14px;}
+  main ul,main ol{margin:0 0 18px 24px;} main li{margin-bottom:8px;}
+  .toc{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:12px;}
+  .toc ul{margin:6px 0 0 20px;} .toc li{margin-bottom:4px;font-size:15px;}
+  .note{background:var(--accent-light);border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .warn{background:#fdf3e3;border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .note p:last-child,.warn p:last-child{margin-bottom:0;}
+  .scroll{overflow-x:auto;margin-bottom:20px;}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:15px;}
+  th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--accent-light);}
+  details{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px;}
+  summary{font-weight:700;cursor:pointer;font-size:16px;}
+  details p{margin:10px 0 0;color:var(--muted);}
+  h2,h3,details{scroll-margin-top:110px;}
+  @media (max-width:800px){
+    .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px;}
+    .nav nav{overflow-x:auto;}
+    .nav nav ul{flex-wrap:nowrap;white-space:nowrap;gap:18px;padding-bottom:4px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">
+      <img src="icon.png" alt="" onerror="this.style.display='none'">
+      Trink<span>Rhythmus</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="benachrichtigungen.html">Benachrichtigungen</a></li>
+        <li><a href="auszeiten.html" class="active">Auszeiten</a></li>
+        <li><a href="know-how.html">Know-how</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Religiöse Auszeiten</h1>
+  <p class="subtitle">An Schabbat, Feiertagen und Fastentagen bleiben die Trink-Erinnerungen auf Wunsch stumm.</p>
+
+  <div class="toc"><strong>Auf dieser Seite</strong><ul>
+    <li><a href="#allgemein">Was eine Auszeit bewirkt</a></li>
+    <li><a href="#standort">Warum die App den Standort braucht</a></li>
+    <li><a href="#schabbat">Schabbat</a></li>
+    <li><a href="#juedisch">Jüdische Feiertage und Fastentage</a></li>
+    <li><a href="#islamisch">Islamische Auszeiten</a></li>
+    <li><a href="#manuell">Manuelle Auszeit für alle anderen Anlässe</a></li></ul></div>
+
+  <h2 id="allgemein">Was eine Auszeit bewirkt</h2>
+  <p>Alle Auszeiten sind freiwillig und anfangs ausgeschaltet. Du findest sie unter <strong>Einstellungen → Geplante Auszeiten &amp; Schutz</strong>. Du kannst mehrere gleichzeitig einschalten.</p>
+  <ul>
+    <li>Während einer Auszeit erscheinen <strong>keine Trink-Erinnerungen</strong>. Danach geht es von selbst weiter.</li>
+    <li>Auszeiten haben Vorrang vor allen Erinnerungszeiten und Plänen.</li>
+    <li>Der Zähler für ausgesetzte Erinnerungen ruht.</li>
+    <li>Deine <strong>Serie</strong> (Tage in Folge mit Einträgen) reißt an diesen Tagen nicht ab, auch wenn du nichts einträgst.</li>
+    <li>Einträge bleiben jederzeit möglich. Die App sperrt nichts.</li>
+  </ul>
+  <div class="note"><p><strong>Bitte beachte:</strong> Die Zeiten sind Ruhezeiten für Erinnerungen. Sie sind keine verbindlichen religiösen Anfangs- und Endzeiten. Im Zweifel gilt, was deine Gemeinde vorgibt.</p></div>
+
+  <h2 id="standort">Warum die App den Standort braucht</h2>
+  <p>Schabbat, Feiertage und Fastenzeiten richten sich nach der Sonne. Sonnenauf- und -untergang hängen vom Ort ab. Deshalb fragt die App beim Einschalten nach deinem <strong>ungefähren</strong> Standort. Ohne Freigabe lassen sich die religiösen Auszeiten nicht einschalten.</p>
+  <ul>
+    <li>Gespeichert wird nur der letzte Standort, auf etwa einen Kilometer gerundet.</li>
+    <li>Er bleibt auf deinem Gerät. Die Berechnung braucht kein Internet.</li>
+    <li>Entziehst du die Freigabe, schaltet die App die religiösen Auszeiten aus und sagt dir Bescheid.</li>
+  </ul>
+
+  <h2 id="schabbat">Schabbat</h2>
+  <p>Die Auszeit beginnt am <strong>Freitag eine Stunde vor Sonnenuntergang</strong> und endet am <strong>Samstag eine Stunde nach Sonnenuntergang</strong>.</p>
+  <p>Beispiel: Geht die Sonne an beiden Tagen gegen 20:00 Uhr unter, ist es von Freitag 19:00 Uhr bis Samstag 21:00 Uhr still.</p>
+
+  <h2 id="juedisch">Jüdische Feiertage und Fastentage</h2>
+  <p>Die App berechnet den jüdischen Kalender für jedes Jahr selbst.</p>
+  <div class="scroll"><table>
+    <tr><th>Tage</th><th>Auszeit</th></tr>
+    <tr><td><strong>Feiertage:</strong> Rosch Haschana, Sukkot (erste Tage und Schlussfest mit Simchat Tora), Pessach (erste und letzte Tage), Schawuot</td><td rowspan="2">Vom Vortag, eine Stunde vor Sonnenuntergang, bis eine Stunde nach Sonnenuntergang</td></tr>
+    <tr><td><strong>Lange Fastentage:</strong> Jom Kippur, Tischa beAv</td></tr>
+    <tr><td><strong>Kürzere Fastentage:</strong> Zom Gedalja, Assara beTevet, Taanit Esther, Schiwa Assar beTammus</td><td rowspan="2">Von einer Stunde vor Sonnenaufgang bis eine Stunde nach Sonnenuntergang</td></tr>
+    <tr><td><strong>Taanit Bechorot</strong> (Fasten der Erstgeborenen), eigener Schalter</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Diaspora und Israel:</strong> Außerhalb Israels zählen die zusätzlichen zweiten Feiertage mit. Steht dein Gerät auf israelischer Zeitzone, gilt die kürzere Fassung.</li>
+    <li><strong>Fasttag am Schabbat:</strong> Zom Gedalja, Schiwa Assar beTammus und Tischa beAv werden auf Sonntag verlegt, Taanit Esther und Taanit Bechorot auf Donnerstag vorgezogen.</li>
+    <li><strong>Schaltjahr:</strong> Taanit Esther liegt im Adar II.</li>
+    <li>Die Halbfeiertage (Chol haMoed) sind keine Auszeit.</li>
+  </ul>
+
+  <h2 id="islamisch">Islamische Auszeiten</h2>
+  <p>Im <strong>Ramadan</strong> schweigen die Erinnerungen täglich von der <strong>Morgendämmerung (Fajr) bis zum Sonnenuntergang (Maghrib)</strong>. Abends und nachts erinnert dich die App wie eingestellt. Lege dir dafür passende Zeiten fest, wenn du nach dem Fastenbrechen erinnert werden möchtest.</p>
+  <p>Diese freiwilligen Fasttage kannst du einzeln dazuschalten:</p>
+  <ul>
+    <li>Tag von Arafat</li>
+    <li>Aschura (9. und 10. Muharram)</li>
+    <li>Weiße Tage (13. bis 15. jedes Monats)</li>
+    <li>Montag und Donnerstag</li>
+  </ul>
+  <p>Am Fest des Fastenbrechens, am Opferfest und an den drei Tagen danach gilt keine Fasten-Auszeit.</p>
+  <p><strong>Monatsbeginn:</strong> Die App rechnet nach dem Umm-al-Qura-Kalender. Beginnt der Monat in deiner Gemeinde einen Tag früher oder später, korrigierst du das mit „Monatsbeginn korrigieren“ um einen Tag. Für die Morgendämmerung gilt ein Sonnenstand von 18 Grad unter dem Horizont. In hellen Sommernächten nutzt die App einen Ersatzwert.</p>
+
+  <div class="warn"><p><strong>Fasten und Gesundheit:</strong> Wenn du krank oder schwanger bist, stillst oder Medikamente nimmst, sprich vor dem Fasten mit deiner Ärztin oder deinem Arzt. TrinkRhythmus kann nicht beurteilen, ob Fasten für dich geeignet ist.</p></div>
+
+  <h2 id="manuell">Manuelle Auszeit für alle anderen Anlässe</h2>
+  <p>Für andere Feiertage, Fastenzeiten, eine Reise oder einen Klinikaufenthalt trägst du unter „Manuelle Auszeit“ ein Start- und ein Enddatum ein. Sie gilt an allen Tagen dazwischen ganztägig, einschließlich Start- und Endtag, und braucht keinen Standort.</p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TrinkRhythmus</div>
+      <p>Die lokale Android-App zur einfachen Erfassung von Trinkverhalten und Urinausscheidung. 100 % offline, kein Konto, keine Cloud.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="benachrichtigungen.html">Benachrichtigungen</a></li>
+        <li><a href="auszeiten.html">Religiöse Auszeiten</a></li>
+        <li><a href="know-how.html">Know-how</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+        <li><a href="historie.html">Historie</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Rechtliches</h4>
+      <ul>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
+        <li><a href="medizinischer-hinweis.html">Medizinischer Hinweis</a></li>
+        <li><a href="mailto:kontakt@trinkrhythmus.com">Kontakt</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TrinkRhythmus · Oleg Borodin · Drießendorfer Straße 63–65, 47798 Krefeld
+  </div>
+</footer>
+
+</body>
+</html>

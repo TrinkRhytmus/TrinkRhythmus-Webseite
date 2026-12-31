@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Уведомления и пропуск – TrinkRhythmus</title>
+<meta name="description" content="Как работают напоминания о питье в TrinkRhythmus и как пропускать их, если попить вовремя.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="de" href="https://trinkrhythmus.com/benachrichtigungen">
+<link rel="alternate" hreflang="en" href="https://trinkrhythmus.com/en/benachrichtigungen">
+<link rel="alternate" hreflang="ru" href="https://trinkrhythmus.com/ru/benachrichtigungen">
+<link rel="alternate" hreflang="x-default" href="https://trinkrhythmus.com/en/benachrichtigungen">
+<style>
+  :root{--accent:#0d6e6e;--accent-light:#e6f4f4;--text:#1c1c1c;--muted:#5a5a5a;--border:#e0e0e0;--orange:#d97706;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.7;background:#fafbfc;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+  .logo{font-size:18px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px;}
+  .logo img{height:28px;width:auto;}
+  .logo span{color:var(--text);}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:14px;flex-wrap:wrap;}
+  nav a{color:var(--muted);font-weight:500;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+  nav a.active{color:var(--accent);font-weight:600;}
+
+  main{max-width:900px;margin:0 auto;padding:60px 20px 80px;}
+  h1{font-size:34px;color:var(--accent);margin-bottom:8px;}
+  .subtitle{color:var(--muted);font-size:16px;margin-bottom:48px;}
+
+  .download-section{margin-bottom:48px;}
+  .download-section h2{font-size:18px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--accent-light);}
+
+  .download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .download-card{
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:24px;display:flex;gap:16px;align-items:flex-start;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .download-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06);}
+  .download-icon{
+    width:48px;height:48px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .download-icon.pdf{background:#fde8e8;color:#b91c1c;}
+  .download-icon.doc{background:var(--accent-light);color:var(--accent);}
+  .download-icon.legal{background:#fef3e2;color:var(--orange);}
+  .download-body{flex:1;min-width:0;}
+  .download-title{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px;}
+  .download-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+  .download-btn{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600;
+    transition:background .15s;
+  }
+  .download-btn:hover{background:#0a4f4f;text-decoration:none;}
+
+  .info-box{
+    background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:8px;padding:20px 24px;margin-top:40px;font-size:14px;color:var(--muted);
+  }
+  .info-box strong{color:var(--text);}
+
+  footer{background:#0a2f2f;color:#9fb8b8;padding:48px 20px 80px;font-size:14px;}
+  .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;}
+  .footer-brand{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px;}
+  .footer-inner p{font-size:13px;line-height:1.6;}
+  .footer-col h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600;}
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:10px;}
+  .footer-col a{color:#9fb8b8;font-size:13px;}
+  .footer-col a:hover{color:#fff;text-decoration:none;}
+  .footer-bottom{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid #1e4444;font-size:12px;text-align:center;}
+
+  @media (max-width:700px){
+    .download-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;gap:32px;}
+    nav ul{gap:16px;font-size:13px;}
+    main{padding:40px 20px 60px;}
+    h1{font-size:26px;}
+  }
+
+  h2{font-size:24px;margin:44px 0 12px;color:var(--text);line-height:1.3;}
+  h3{font-size:17px;margin:26px 0 8px;color:var(--accent);}
+  main p,main li{font-size:16px;} main p{margin-bottom:14px;}
+  main ul,main ol{margin:0 0 18px 24px;} main li{margin-bottom:8px;}
+  .toc{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:12px;}
+  .toc ul{margin:6px 0 0 20px;} .toc li{margin-bottom:4px;font-size:15px;}
+  .note{background:var(--accent-light);border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .warn{background:#fdf3e3;border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .note p:last-child,.warn p:last-child{margin-bottom:0;}
+  .scroll{overflow-x:auto;margin-bottom:20px;}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:15px;}
+  th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--accent-light);}
+  details{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px;}
+  summary{font-weight:700;cursor:pointer;font-size:16px;}
+  details p{margin:10px 0 0;color:var(--muted);}
+  h2,h3,details{scroll-margin-top:110px;}
+  @media (max-width:800px){
+    .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px;}
+    .nav nav{overflow-x:auto;}
+    .nav nav ul{flex-wrap:nowrap;white-space:nowrap;gap:18px;padding-bottom:4px;}
+  }
+  /* Sprachumschalter */
+  .lang{display:flex;gap:4px;flex-shrink:0;}
+  .lang a{font-size:13px;font-weight:600;color:var(--muted,#5a5a5a);padding:4px 8px;border-radius:6px;margin:0;}
+  .lang a:hover{color:#0d6e6e;text-decoration:none;}
+  .lang a[aria-current]{background:#e6f4f4;color:#0d6e6e;}
+  @media (max-width:800px){.nav{position:relative;}.lang{position:absolute;top:9px;right:12px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="/ru/" class="logo">
+      <img src="/icon.png" alt="" onerror="this.style.display='none'">
+      Trink<span>Rhythmus</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="/ru/">Главная</a></li>
+        <li><a href="/ru/benachrichtigungen.html" class="active">Уведомления</a></li>
+        <li><a href="/ru/auszeiten.html">Перерывы</a></li>
+        <li><a href="/know-how.html" hreflang="de">Полезные знания (DE)</a></li>
+        <li><a href="/ru/faq.html">Вопросы</a></li>
+        <li><a href="/ru/downloads.html">Загрузки</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Язык"><a href="/benachrichtigungen.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/en/benachrichtigungen.html" hreflang="en" lang="en" title="English">EN</a><a href="/ru/benachrichtigungen.html" hreflang="ru" lang="ru" title="Русский" aria-current="true">RU</a></div>
+  </div>
+</header>
+
+<main>
+  <h1>Уведомления и пропуск</h1>
+  <p class="subtitle">Как TrinkRhythmus напоминает о питье и как сделать напоминания ненужными.</p>
+
+  <div class="toc"><strong>На этой странице</strong><ul>
+    <li><a href="#einrichten">Настройка напоминаний</a></li>
+    <li><a href="#stumm">Когда уведомление не приходит</a></li>
+    <li><a href="#aussetzen">Пропуск: опередите напоминание</a></li>
+    <li><a href="#glocken">Колокольчики на шкале времени</a></li>
+    <li><a href="#hilfe">Если напоминания не приходят</a></li></ul></div>
+
+  <h2 id="einrichten">Настройка напоминаний</h2>
+  <p>Изначально напоминания выключены. Они находятся в разделе <strong>Настройки → Напоминания → Напоминания</strong>. Чтобы они появлялись, разрешите приложению в Android показывать уведомления.</p>
+  <p><strong>Минута в минуту:</strong> начиная с Android 12 может понадобиться ещё и разрешение «Будильники и напоминания». Если его нет, приложение запросит его при включении напоминаний. Без этого разрешения напоминания тоже приходят, но часто с опозданием.</p>
+  <p>Есть два режима на выбор. Одновременно действует только один.</p>
+  <div class="scroll"><table>
+    <tr><th>Режим</th><th>Как работает</th><th>По умолчанию</th></tr>
+    <tr><td><strong>Фиксированное время</strong></td><td>Вы задаёте отдельные моменты времени и можете добавлять новые.</td><td>8:00, 11:00, 14:00 и 17:00</td></tr>
+    <tr><td><strong>Интервал</strong></td><td>Приложение напоминает через равные промежутки от 1 до 12 часов, но только между временем начала и окончания.</td><td>каждые 2 часа с 8:00 до 22:00</td></tr>
+  </table></div>
+  <p>В выбранное время появляется «Время попить! 💧» на языке, заданном в приложении (немецкий, английский или русский). Касание открывает приложение.</p>
+  <h3>Свои планы (Plus)</h3>
+  <p>С TrinkRhythmus Plus можно создать до шести планов, например для будней, выходных или отпуска. У каждого плана своё время. В дни без плана действует «Стандарт».</p>
+
+  <h2 id="stumm">Когда уведомление не приходит</h2>
+  <ul>
+    <li><strong>Пропущено:</strong> незадолго до этого вы достаточно выпили, см. ниже.</li>
+    <li><strong>Дневная цель достигнута:</strong> до конца дня напоминаний не будет.</li>
+    <li><strong>Перерыв:</strong> действует <a href="/ru/auszeiten.html">религиозный</a> или ручной перерыв.</li>
+  </ul>
+
+  <h2 id="aussetzen">Пропуск: опередите напоминание</h2>
+  <p>Кто только что попил, тому напоминание не нужно. Если незадолго до запланированного напоминания вы запишете напиток, это напоминание не придёт. В приложении это называется <strong>«Автоприостановка напоминаний»</strong>. Всё, что нужно сделать, – записать напиток.</p>
+  <div class="scroll"><table>
+    <tr><th>Настройка</th><th>Значение</th><th>По умолчанию</th><th>Диапазон</th></tr>
+    <tr><td><strong>Время до напоминания</strong></td><td>За какое время до напоминания должен быть записан напиток</td><td>15 минут</td><td>от 5 до 60 минут</td></tr>
+    <tr><td><strong>Минимальный объем</strong></td><td>Какой объём должен быть как минимум в этой одной записи</td><td>200 мл</td><td>от 100 до 500 мл</td></tr>
+  </table></div>
+  <div class="note"><p><strong>Пример:</strong> следующее напоминание запланировано на 14:00, действуют настройки по умолчанию.</p>
+  <ul>
+    <li>13:50, 250 мл воды: напоминание в 14:00 не придёт.</li>
+    <li>13:50, 100 мл кофе: слишком мало, напоминание придёт.</li>
+    <li>13:30, 250 мл воды: слишком рано, напоминание придёт.</li>
+  </ul></div>
+  <h3>Если точнее</h3>
+  <ul>
+    <li>Одна запись отменяет не более <strong>одного</strong> напоминания – ближайшего предстоящего.</li>
+    <li>Запись должна относиться к <strong>текущему моменту</strong>. Напитки, внесённые задним числом, ничего не отменяют.</li>
+    <li>Несколько маленьких записей не суммируются для минимального объёма.</li>
+    <li>Если вы измените время напоминаний, пропуск сохранится, только если это напоминание по-прежнему существует.</li>
+  </ul>
+  <h3>Счётчик «Отложено подряд»</h3>
+  <p>Приложение считает, сколько раз подряд вы опередили напоминание:</p>
+  <ul>
+    <li><strong>3 раза подряд:</strong> вы получаете поздравление.</li>
+    <li><strong>5 раз подряд:</strong> вы получаете ещё одно поздравление и трофей «Опередил 5×». Затем счётчик начинается заново.</li>
+  </ul>
+  <p>Счётчик возвращается к 0, как только появляется напоминание или начинается новый день. Пропуски не считаются, если дневная цель уже достигнута или действует перерыв.</p>
+
+  <h2 id="glocken">Колокольчики на шкале времени</h2>
+  <ul>
+    <li><strong>Цветной колокольчик:</strong> это напоминание ещё впереди.</li>
+    <li><strong>Серый колокольчик:</strong> это напоминание уже прошло.</li>
+    <li><strong>Серый перечёркнутый колокольчик:</strong> это напоминание не придёт или не пришло, например потому что вы его опередили.</li>
+  </ul>
+  <p>Прошедшие колокольчики остаются на месте, даже если вы измените время.</p>
+
+  <h2 id="hilfe">Если напоминания не приходят</h2>
+  <ol>
+    <li>Проверьте, разрешены ли уведомления для TrinkRhythmus в настройках Android.</li>
+    <li>В разделе напоминаний нажмите <strong>«Отправить тестовое уведомление»</strong>.</li>
+    <li>Если они приходят с опозданием, нажмите на той же странице <strong>«Разрешить точные будильники»</strong>.</li>
+    <li>Там же нажмите <strong>«Отключить экономию заряда»</strong> и отключите её для TrinkRhythmus в списке Android. Иначе некоторые устройства ограничивают приложения в фоне.</li>
+    <li>Проверьте, не достигнута ли дневная цель и не действует ли перерыв.</li>
+  </ol>
+  <p>После перезагрузки, обновления или перевода часов приложение само заново планирует напоминания.</p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TrinkRhythmus</div>
+      <p>Локальное Android-приложение для простого учёта питья и мочеиспускания. 100% офлайн, без аккаунта, без облака.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="/ru/">Главная</a></li>
+        <li><a href="/ru/benachrichtigungen.html">Уведомления</a></li>
+        <li><a href="/ru/auszeiten.html">Религиозные перерывы</a></li>
+        <li><a href="/know-how.html" hreflang="de">Полезные знания (на немецком)</a></li>
+        <li><a href="/ru/faq.html">Вопросы</a></li>
+        <li><a href="/handbuch.html" hreflang="de">Руководство (на немецком)</a></li>
+        <li><a href="/ru/downloads.html">Загрузки</a></li>
+        <li><a href="/historie.html" hreflang="de">История версий (на немецком)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Правовая информация</h4>
+      <ul>
+        <li><a href="/impressum.html" hreflang="de">Выходные данные (на немецком)</a></li>
+        <li><a href="/datenschutz.html" hreflang="de">Конфиденциальность (на немецком)</a></li>
+        <li><a href="/nutzungsbedingungen.html" hreflang="de">Условия использования (на немецком)</a></li>
+        <li><a href="/medizinischer-hinweis.html" hreflang="de">Медицинское предупреждение (на немецком)</a></li>
+        <li><a href="mailto:kontakt@trinkrhythmus.com">Контакты</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Мы в соцсетях</h4>
+      <ul>
+        <li><a href="https://instagram.com/trinkrhythmus" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://facebook.com/trinkrhythmus" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://t.me/trinkrhythmus" target="_blank" rel="noopener">Telegram (Deutsch)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_ru" hreflang="ru" target="_blank" rel="noopener">Telegram (Русский)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_en" hreflang="en" target="_blank" rel="noopener">Telegram (English)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TrinkRhythmus · Oleg Borodin
+  </div>
+</footer>
+
+</body>
+</html>

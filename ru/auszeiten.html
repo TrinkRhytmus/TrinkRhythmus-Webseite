@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Религиозные перерывы – TrinkRhythmus</title>
+<meta name="description" content="Шаббат, еврейские праздники и посты, Рамадан: как TrinkRhythmus приостанавливает напоминания о питье.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="de" href="https://trinkrhythmus.com/auszeiten">
+<link rel="alternate" hreflang="en" href="https://trinkrhythmus.com/en/auszeiten">
+<link rel="alternate" hreflang="ru" href="https://trinkrhythmus.com/ru/auszeiten">
+<link rel="alternate" hreflang="x-default" href="https://trinkrhythmus.com/en/auszeiten">
+<style>
+  :root{--accent:#0d6e6e;--accent-light:#e6f4f4;--text:#1c1c1c;--muted:#5a5a5a;--border:#e0e0e0;--orange:#d97706;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.7;background:#fafbfc;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+  .logo{font-size:18px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px;}
+  .logo img{height:28px;width:auto;}
+  .logo span{color:var(--text);}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:14px;flex-wrap:wrap;}
+  nav a{color:var(--muted);font-weight:500;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+  nav a.active{color:var(--accent);font-weight:600;}
+
+  main{max-width:900px;margin:0 auto;padding:60px 20px 80px;}
+  h1{font-size:34px;color:var(--accent);margin-bottom:8px;}
+  .subtitle{color:var(--muted);font-size:16px;margin-bottom:48px;}
+
+  .download-section{margin-bottom:48px;}
+  .download-section h2{font-size:18px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--accent-light);}
+
+  .download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .download-card{
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:24px;display:flex;gap:16px;align-items:flex-start;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .download-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06);}
+  .download-icon{
+    width:48px;height:48px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .download-icon.pdf{background:#fde8e8;color:#b91c1c;}
+  .download-icon.doc{background:var(--accent-light);color:var(--accent);}
+  .download-icon.legal{background:#fef3e2;color:var(--orange);}
+  .download-body{flex:1;min-width:0;}
+  .download-title{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px;}
+  .download-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+  .download-btn{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600;
+    transition:background .15s;
+  }
+  .download-btn:hover{background:#0a4f4f;text-decoration:none;}
+
+  .info-box{
+    background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:8px;padding:20px 24px;margin-top:40px;font-size:14px;color:var(--muted);
+  }
+  .info-box strong{color:var(--text);}
+
+  footer{background:#0a2f2f;color:#9fb8b8;padding:48px 20px 80px;font-size:14px;}
+  .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;}
+  .footer-brand{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px;}
+  .footer-inner p{font-size:13px;line-height:1.6;}
+  .footer-col h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600;}
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:10px;}
+  .footer-col a{color:#9fb8b8;font-size:13px;}
+  .footer-col a:hover{color:#fff;text-decoration:none;}
+  .footer-bottom{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid #1e4444;font-size:12px;text-align:center;}
+
+  @media (max-width:700px){
+    .download-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;gap:32px;}
+    nav ul{gap:16px;font-size:13px;}
+    main{padding:40px 20px 60px;}
+    h1{font-size:26px;}
+  }
+
+  h2{font-size:24px;margin:44px 0 12px;color:var(--text);line-height:1.3;}
+  h3{font-size:17px;margin:26px 0 8px;color:var(--accent);}
+  main p,main li{font-size:16px;} main p{margin-bottom:14px;}
+  main ul,main ol{margin:0 0 18px 24px;} main li{margin-bottom:8px;}
+  .toc{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:12px;}
+  .toc ul{margin:6px 0 0 20px;} .toc li{margin-bottom:4px;font-size:15px;}
+  .note{background:var(--accent-light);border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .warn{background:#fdf3e3;border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .note p:last-child,.warn p:last-child{margin-bottom:0;}
+  .scroll{overflow-x:auto;margin-bottom:20px;}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:15px;}
+  th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--accent-light);}
+  details{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px;}
+  summary{font-weight:700;cursor:pointer;font-size:16px;}
+  details p{margin:10px 0 0;color:var(--muted);}
+  h2,h3,details{scroll-margin-top:110px;}
+  @media (max-width:800px){
+    .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px;}
+    .nav nav{overflow-x:auto;}
+    .nav nav ul{flex-wrap:nowrap;white-space:nowrap;gap:18px;padding-bottom:4px;}
+  }
+  /* Sprachumschalter */
+  .lang{display:flex;gap:4px;flex-shrink:0;}
+  .lang a{font-size:13px;font-weight:600;color:var(--muted,#5a5a5a);padding:4px 8px;border-radius:6px;margin:0;}
+  .lang a:hover{color:#0d6e6e;text-decoration:none;}
+  .lang a[aria-current]{background:#e6f4f4;color:#0d6e6e;}
+  @media (max-width:800px){.nav{position:relative;}.lang{position:absolute;top:9px;right:12px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="/ru/" class="logo">
+      <img src="/icon.png" alt="" onerror="this.style.display='none'">
+      Trink<span>Rhythmus</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="/ru/">Главная</a></li>
+        <li><a href="/ru/benachrichtigungen.html">Уведомления</a></li>
+        <li><a href="/ru/auszeiten.html" class="active">Перерывы</a></li>
+        <li><a href="/know-how.html" hreflang="de">Полезные знания (DE)</a></li>
+        <li><a href="/ru/faq.html">Вопросы</a></li>
+        <li><a href="/ru/downloads.html">Загрузки</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Язык"><a href="/auszeiten.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/en/auszeiten.html" hreflang="en" lang="en" title="English">EN</a><a href="/ru/auszeiten.html" hreflang="ru" lang="ru" title="Русский" aria-current="true">RU</a></div>
+  </div>
+</header>
+
+<main>
+  <h1>Религиозные перерывы</h1>
+  <p class="subtitle">В Шаббат, праздники и дни поста напоминания о питье по желанию молчат.</p>
+
+  <div class="toc"><strong>На этой странице</strong><ul>
+    <li><a href="#allgemein">Что делает перерыв</a></li>
+    <li><a href="#standort">Зачем приложению местоположение</a></li>
+    <li><a href="#schabbat">Шаббат</a></li>
+    <li><a href="#juedisch">Еврейские праздники и посты</a></li>
+    <li><a href="#islamisch">Исламские перерывы</a></li>
+    <li><a href="#manuell">Ручной перерыв для всех остальных случаев</a></li></ul></div>
+
+  <h2 id="allgemein">Что делает перерыв</h2>
+  <p>Все перерывы добровольны и изначально выключены. Они находятся в разделе <strong>Настройки → Запланированные перерывы</strong>. Можно включить несколько одновременно.</p>
+  <ul>
+    <li>Во время перерыва <strong>напоминания о питье не приходят</strong>. Потом они возобновляются сами.</li>
+    <li>Перерывы важнее любых напоминаний и планов.</li>
+    <li>Счётчик пропущенных напоминаний приостановлен.</li>
+    <li>Ваша <strong>серия</strong> (дни подряд с записями) в эти дни не прерывается, даже если вы ничего не записываете.</li>
+    <li>Делать записи можно в любое время. Приложение ничего не блокирует.</li>
+  </ul>
+  <div class="note"><p><strong>Обратите внимание:</strong> это время тишины для напоминаний, а не обязательное религиозное время начала и окончания. В случае сомнений следуйте указаниям вашей общины.</p></div>
+
+  <h2 id="standort">Зачем приложению местоположение</h2>
+  <p>Шаббат, праздники и время поста зависят от солнца, а восход и закат – от места. Поэтому при включении приложение запрашивает ваше <strong>приблизительное</strong> местоположение. Без этого разрешения религиозные перерывы включить нельзя.</p>
+  <ul>
+    <li>Сохраняется только последнее местоположение, округлённое примерно до километра.</li>
+    <li>Оно остаётся на вашем устройстве. Для расчёта интернет не нужен.</li>
+    <li>Если вы отзовёте разрешение, приложение отключит религиозные перерывы и сообщит об этом.</li>
+  </ul>
+
+  <h2 id="schabbat">Шаббат</h2>
+  <p>Перерыв начинается в <strong>пятницу за час до заката</strong> и заканчивается в <strong>субботу через час после заката</strong>.</p>
+  <p>Пример: если в оба дня солнце заходит около 20:00, напоминаний не будет с 19:00 пятницы до 21:00 субботы.</p>
+
+  <h2 id="juedisch">Еврейские праздники и посты</h2>
+  <p>Приложение само рассчитывает еврейский календарь на каждый год.</p>
+  <div class="scroll"><table>
+    <tr><th>Дни</th><th>Перерыв</th></tr>
+    <tr><td><strong>Праздники:</strong> Рош ха-Шана, Суккот (первые дни и заключительный праздник с Симхат Тора), Песах (первые и последние дни), Шавуот</td><td rowspan="2">С кануна, за час до заката, и до часа после заката</td></tr>
+    <tr><td><strong>Длинные посты:</strong> Йом Кипур, Тиша бе-Ав</td></tr>
+    <tr><td><strong>Короткие посты:</strong> пост Гедальи, Десятое Тевета, пост Эстер, Семнадцатое Тамуза</td><td rowspan="2">С часа до восхода и до часа после заката</td></tr>
+    <tr><td><strong>Пост первенцев</strong> (Таанит Бехорот), отдельный переключатель</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Диаспора и Израиль:</strong> за пределами Израиля учитываются дополнительные вторые дни праздников. Если на устройстве установлен часовой пояс Израиля, действует более короткий вариант.</li>
+    <li><strong>Пост в Шаббат:</strong> пост Гедальи, Семнадцатое Тамуза и Тиша бе-Ав переносятся на воскресенье, пост Эстер и пост первенцев – на четверг, раньше срока.</li>
+    <li><strong>Високосный год:</strong> пост Эстер приходится на Адар II.</li>
+    <li>Полупраздничные дни (Холь ха-Моэд) перерывом не считаются.</li>
+  </ul>
+
+  <h2 id="islamisch">Исламские перерывы</h2>
+  <p>В <strong>Рамадан</strong> напоминания ежедневно молчат <strong>от рассвета (Фаджр) до заката (Магриб)</strong>. Вечером и ночью приложение напоминает согласно настройкам. Задайте подходящее время, если хотите получать напоминания после разговения.</p>
+  <p>Эти добровольные дни поста можно включить по отдельности:</p>
+  <ul>
+    <li>День Арафа</li>
+    <li>Ашура (9 и 10 мухаррама)</li>
+    <li>Белые дни (13–15 числа каждого месяца)</li>
+    <li>Понедельник и четверг</li>
+  </ul>
+  <p>В Ураза-байрам, Курбан-байрам и три дня после Курбан-байрама перерыв на пост не действует.</p>
+  <p><strong>Начало месяца:</strong> приложение использует календарь Умм аль-Кура. Если в вашей общине месяц начинается на день раньше или позже, поправьте это на один день в пункте «Поправка начала месяца (дни)». Рассветом считается положение солнца на 18 градусов ниже горизонта. В светлые летние ночи приложение использует замещающее значение.</p>
+
+  <div class="warn"><p><strong>Пост и здоровье:</strong> если вы больны, беременны, кормите грудью или принимаете лекарства, поговорите с врачом до начала поста. TrinkRhythmus не может оценить, подходит ли вам пост.</p></div>
+
+  <h2 id="manuell">Ручной перерыв для всех остальных случаев</h2>
+  <p>Для других праздников, постов, поездки или пребывания в больнице укажите в пункте «Ручной перерыв» даты начала и окончания. Он действует круглосуточно во все дни этого периода, включая первый и последний, и не требует местоположения.</p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TrinkRhythmus</div>
+      <p>Локальное Android-приложение для простого учёта питья и мочеиспускания. 100% офлайн, без аккаунта, без облака.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="/ru/">Главная</a></li>
+        <li><a href="/ru/benachrichtigungen.html">Уведомления</a></li>
+        <li><a href="/ru/auszeiten.html">Религиозные перерывы</a></li>
+        <li><a href="/know-how.html" hreflang="de">Полезные знания (на немецком)</a></li>
+        <li><a href="/ru/faq.html">Вопросы</a></li>
+        <li><a href="/handbuch.html" hreflang="de">Руководство (на немецком)</a></li>
+        <li><a href="/ru/downloads.html">Загрузки</a></li>
+        <li><a href="/historie.html" hreflang="de">История версий (на немецком)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Правовая информация</h4>
+      <ul>
+        <li><a href="/impressum.html" hreflang="de">Выходные данные (на немецком)</a></li>
+        <li><a href="/datenschutz.html" hreflang="de">Конфиденциальность (на немецком)</a></li>
+        <li><a href="/nutzungsbedingungen.html" hreflang="de">Условия использования (на немецком)</a></li>
+        <li><a href="/medizinischer-hinweis.html" hreflang="de">Медицинское предупреждение (на немецком)</a></li>
+        <li><a href="mailto:kontakt@trinkrhythmus.com">Контакты</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Мы в соцсетях</h4>
+      <ul>
+        <li><a href="https://instagram.com/trinkrhythmus" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://facebook.com/trinkrhythmus" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://t.me/trinkrhythmus" target="_blank" rel="noopener">Telegram (Deutsch)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_ru" hreflang="ru" target="_blank" rel="noopener">Telegram (Русский)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_en" hreflang="en" target="_blank" rel="noopener">Telegram (English)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TrinkRhythmus · Oleg Borodin
+  </div>
+</footer>
+
+</body>
+</html>

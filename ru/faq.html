@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Частые вопросы – TrinkRhythmus</title>
+<meta name="description" content="Ответы на частые вопросы о TrinkRhythmus: стоимость, уведомления, перерывы, данные и конфиденциальность.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="de" href="https://trinkrhythmus.com/faq">
+<link rel="alternate" hreflang="en" href="https://trinkrhythmus.com/en/faq">
+<link rel="alternate" hreflang="ru" href="https://trinkrhythmus.com/ru/faq">
+<link rel="alternate" hreflang="x-default" href="https://trinkrhythmus.com/en/faq">
+<style>
+  :root{--accent:#0d6e6e;--accent-light:#e6f4f4;--text:#1c1c1c;--muted:#5a5a5a;--border:#e0e0e0;--orange:#d97706;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.7;background:#fafbfc;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+  .logo{font-size:18px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px;}
+  .logo img{height:28px;width:auto;}
+  .logo span{color:var(--text);}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:14px;flex-wrap:wrap;}
+  nav a{color:var(--muted);font-weight:500;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+  nav a.active{color:var(--accent);font-weight:600;}
+
+  main{max-width:900px;margin:0 auto;padding:60px 20px 80px;}
+  h1{font-size:34px;color:var(--accent);margin-bottom:8px;}
+  .subtitle{color:var(--muted);font-size:16px;margin-bottom:48px;}
+
+  .download-section{margin-bottom:48px;}
+  .download-section h2{font-size:18px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--accent-light);}
+
+  .download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .download-card{
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:24px;display:flex;gap:16px;align-items:flex-start;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .download-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06);}
+  .download-icon{
+    width:48px;height:48px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .download-icon.pdf{background:#fde8e8;color:#b91c1c;}
+  .download-icon.doc{background:var(--accent-light);color:var(--accent);}
+  .download-icon.legal{background:#fef3e2;color:var(--orange);}
+  .download-body{flex:1;min-width:0;}
+  .download-title{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px;}
+  .download-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+  .download-btn{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600;
+    transition:background .15s;
+  }
+  .download-btn:hover{background:#0a4f4f;text-decoration:none;}
+
+  .info-box{
+    background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:8px;padding:20px 24px;margin-top:40px;font-size:14px;color:var(--muted);
+  }
+  .info-box strong{color:var(--text);}
+
+  footer{background:#0a2f2f;color:#9fb8b8;padding:48px 20px 80px;font-size:14px;}
+  .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;}
+  .footer-brand{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px;}
+  .footer-inner p{font-size:13px;line-height:1.6;}
+  .footer-col h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600;}
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:10px;}
+  .footer-col a{color:#9fb8b8;font-size:13px;}
+  .footer-col a:hover{color:#fff;text-decoration:none;}
+  .footer-bottom{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid #1e4444;font-size:12px;text-align:center;}
+
+  @media (max-width:700px){
+    .download-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;gap:32px;}
+    nav ul{gap:16px;font-size:13px;}
+    main{padding:40px 20px 60px;}
+    h1{font-size:26px;}
+  }
+
+  h2{font-size:24px;margin:44px 0 12px;color:var(--text);line-height:1.3;}
+  h3{font-size:17px;margin:26px 0 8px;color:var(--accent);}
+  main p,main li{font-size:16px;} main p{margin-bottom:14px;}
+  main ul,main ol{margin:0 0 18px 24px;} main li{margin-bottom:8px;}
+  .toc{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:12px;}
+  .toc ul{margin:6px 0 0 20px;} .toc li{margin-bottom:4px;font-size:15px;}
+  .note{background:var(--accent-light);border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .warn{background:#fdf3e3;border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .note p:last-child,.warn p:last-child{margin-bottom:0;}
+  .scroll{overflow-x:auto;margin-bottom:20px;}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:15px;}
+  th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--accent-light);}
+  details{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px;}
+  summary{font-weight:700;cursor:pointer;font-size:16px;}
+  details p{margin:10px 0 0;color:var(--muted);}
+  h2,h3,details{scroll-margin-top:110px;}
+  @media (max-width:800px){
+    .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px;}
+    .nav nav{overflow-x:auto;}
+    .nav nav ul{flex-wrap:nowrap;white-space:nowrap;gap:18px;padding-bottom:4px;}
+  }
+  /* Sprachumschalter */
+  .lang{display:flex;gap:4px;flex-shrink:0;}
+  .lang a{font-size:13px;font-weight:600;color:var(--muted,#5a5a5a);padding:4px 8px;border-radius:6px;margin:0;}
+  .lang a:hover{color:#0d6e6e;text-decoration:none;}
+  .lang a[aria-current]{background:#e6f4f4;color:#0d6e6e;}
+  @media (max-width:800px){.nav{position:relative;}.lang{position:absolute;top:9px;right:12px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="/ru/" class="logo">
+      <img src="/icon.png" alt="" onerror="this.style.display='none'">
+      Trink<span>Rhythmus</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="/ru/">Главная</a></li>
+        <li><a href="/ru/benachrichtigungen.html">Уведомления</a></li>
+        <li><a href="/ru/auszeiten.html">Перерывы</a></li>
+        <li><a href="/know-how.html" hreflang="de">Полезные знания (DE)</a></li>
+        <li><a href="/ru/faq.html" class="active">Вопросы</a></li>
+        <li><a href="/ru/downloads.html">Загрузки</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Язык"><a href="/faq.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/en/faq.html" hreflang="en" lang="en" title="English">EN</a><a href="/ru/faq.html" hreflang="ru" lang="ru" title="Русский" aria-current="true">RU</a></div>
+  </div>
+</header>
+
+<main>
+  <h1>Частые вопросы</h1>
+  <p class="subtitle">Нажмите на вопрос, чтобы увидеть ответ.</p>
+
+  <h2>Общее</h2>
+  <details><summary>Является ли TrinkRhythmus медицинским изделием?</summary><p>Нет. Приложение предназначено для личного самонаблюдения. Оно не ставит диагнозов, не даёт рекомендаций по лечению и не заменяет консультацию врача.</p></details>
+  <details><summary>Когда приложение появится в Google Play?</summary><p>Выход запланирован на январь 2027 года. Сейчас идёт закрытое тестирование.</p></details>
+  <details><summary>На каких устройствах работает приложение?</summary><p>На устройствах с Android 8.1 и новее. Версии для iPhone нет.</p></details>
+  <details><summary>Какие языки доступны?</summary><p>Немецкий, английский и русский. Юридические тексты доступны только на немецком языке.</p></details>
+  <h2>Стоимость и Plus</h2>
+  <details><summary>Приложение платное?</summary><p>Загрузка и основные функции бесплатны. Дополнительные функции доступны как добровольная разовая покупка «TrinkRhythmus Plus» через Google Play, без подписки.</p></details>
+  <details><summary>Что входит в Plus?</summary><p>PDF-отчёты за любой период и без пометки о бесплатной версии, общий объём каждого напитка за неделю и месяц, до пяти своих напитков, виджет с уровнем, планы напоминаний и автоматическая резервная копия.</p></details>
+  <details><summary>Что всегда остаётся бесплатным?</summary><p>Ввод записей, напоминания, перерывы, а также резервное копирование, восстановление и удаление данных. PDF-отчёт бесплатен за последние 7 дней.</p></details>
+  <h2>Уведомления</h2>
+  <details><summary>Почему не пришло напоминание?</summary><p>Возможно, вы вовремя попили и напоминание было пропущено, дневная цель уже достигнута или действует перерыв. В остальных случаях помогут шаги из раздела <a href="/ru/benachrichtigungen.html#hilfe">Если напоминания не приходят</a>.</p></details>
+  <details><summary>Как пропустить напоминание?</summary><p>Незадолго до него запишите напиток. По умолчанию достаточно 200 мл в течение 15 минут до напоминания. <a href="/ru/benachrichtigungen.html#aussetzen">Все подробности</a></p></details>
+  <details><summary>Почему напоминание пришло, хотя я записал напиток?</summary><p>Объём был слишком мал, запись сделана слишком рано или задним числом. Несколько маленьких записей при этом не суммируются.</p></details>
+  <details><summary>Что происходит после 3 и 5 пропусков подряд?</summary><p>Каждый раз вы получаете поздравление, а после 5 – ещё и трофей. Затем счётчик начинается заново.</p></details>
+  <h2>Религиозные перерывы</h2>
+  <details><summary>Какие есть религиозные перерывы?</summary><p>Шаббат, еврейские праздники и посты, Рамадан и добровольные дни исламского поста. <a href="/ru/auszeiten.html">К обзору</a></p></details>
+  <details><summary>Зачем для этого нужно моё местоположение?</summary><p>Время зависит от положения солнца там, где вы находитесь. Приблизительное местоположение остаётся на вашем устройстве.</p></details>
+  <details><summary>У нас Рамадан начинается на день позже. Что делать?</summary><p>В исламских перерывах установите «Поправка начала месяца (дни)» на +1. Если он начинается раньше, выберите −1.</p></details>
+  <details><summary>Моего праздника нет в списке. Что делать?</summary><p>Используйте «Ручной перерыв» с датами начала и окончания.</p></details>
+  <h2>Данные и конфиденциальность</h2>
+  <details><summary>Где хранятся мои данные?</summary><p>Только на вашем Android-устройстве. Нет ни передачи на сервер, ни облачной синхронизации, ни учётной записи. Только при добровольной покупке Plus данные о покупке обрабатывает Google.</p></details>
+  <details><summary>Какие разрешения нужны приложению?</summary><p>Уведомления и, по желанию, «Будильники и напоминания», чтобы напоминания приходили вовремя, а также приблизительное местоположение – только для религиозных перерывов. Камеру, микрофон, контакты и интернет приложение не использует.</p></details>
+  <details><summary>Как сохранить свои данные?</summary><p>В разделе «Настройки → Данные → Создать резервную копию» вы создаёте файл копии. Загрузить его снова можно через «Восстановить из копии». Делайте копию перед каждой сменой устройства.</p></details>
+  <details><summary>Как удалить всё?</summary><p>Через «Сбросить к заводским настройкам» с включённым переключателем «Также удалить все записи». При удалении приложения всё стирается без остатка. Резервные копии и PDF-файлы вне приложения вы удаляете сами.</p></details>
+  <details><summary>Предсказывает ли приложение, когда мне понадобится в туалет?</summary><p>Нет. Такая оценка опробовалась в тестовых версиях и не входит в публичную. Приложение показывает только то, что вы записали.</p></details>
+
+  <div class="note" style="margin-top:36px"><p>Не нашли свой вопрос? Напишите на <a href="mailto:kontakt@trinkrhythmus.com">kontakt@trinkrhythmus.com</a>.</p></div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TrinkRhythmus</div>
+      <p>Локальное Android-приложение для простого учёта питья и мочеиспускания. 100% офлайн, без аккаунта, без облака.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="/ru/">Главная</a></li>
+        <li><a href="/ru/benachrichtigungen.html">Уведомления</a></li>
+        <li><a href="/ru/auszeiten.html">Религиозные перерывы</a></li>
+        <li><a href="/know-how.html" hreflang="de">Полезные знания (на немецком)</a></li>
+        <li><a href="/ru/faq.html">Вопросы</a></li>
+        <li><a href="/handbuch.html" hreflang="de">Руководство (на немецком)</a></li>
+        <li><a href="/ru/downloads.html">Загрузки</a></li>
+        <li><a href="/historie.html" hreflang="de">История версий (на немецком)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Правовая информация</h4>
+      <ul>
+        <li><a href="/impressum.html" hreflang="de">Выходные данные (на немецком)</a></li>
+        <li><a href="/datenschutz.html" hreflang="de">Конфиденциальность (на немецком)</a></li>
+        <li><a href="/nutzungsbedingungen.html" hreflang="de">Условия использования (на немецком)</a></li>
+        <li><a href="/medizinischer-hinweis.html" hreflang="de">Медицинское предупреждение (на немецком)</a></li>
+        <li><a href="mailto:kontakt@trinkrhythmus.com">Контакты</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Мы в соцсетях</h4>
+      <ul>
+        <li><a href="https://instagram.com/trinkrhythmus" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://facebook.com/trinkrhythmus" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://t.me/trinkrhythmus" target="_blank" rel="noopener">Telegram (Deutsch)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_ru" hreflang="ru" target="_blank" rel="noopener">Telegram (Русский)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_en" hreflang="en" target="_blank" rel="noopener">Telegram (English)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TrinkRhythmus · Oleg Borodin
+  </div>
+</footer>
+
+</body>
+</html>

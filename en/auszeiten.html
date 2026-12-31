@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Religious time-outs – TrinkRhythmus</title>
+<meta name="description" content="Shabbat, Jewish holidays and fast days, Ramadan: how TrinkRhythmus pauses drinking reminders.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="de" href="https://trinkrhythmus.com/auszeiten">
+<link rel="alternate" hreflang="en" href="https://trinkrhythmus.com/en/auszeiten">
+<link rel="alternate" hreflang="ru" href="https://trinkrhythmus.com/ru/auszeiten">
+<link rel="alternate" hreflang="x-default" href="https://trinkrhythmus.com/en/auszeiten">
+<style>
+  :root{--accent:#0d6e6e;--accent-light:#e6f4f4;--text:#1c1c1c;--muted:#5a5a5a;--border:#e0e0e0;--orange:#d97706;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.7;background:#fafbfc;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+  .logo{font-size:18px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px;}
+  .logo img{height:28px;width:auto;}
+  .logo span{color:var(--text);}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:14px;flex-wrap:wrap;}
+  nav a{color:var(--muted);font-weight:500;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+  nav a.active{color:var(--accent);font-weight:600;}
+
+  main{max-width:900px;margin:0 auto;padding:60px 20px 80px;}
+  h1{font-size:34px;color:var(--accent);margin-bottom:8px;}
+  .subtitle{color:var(--muted);font-size:16px;margin-bottom:48px;}
+
+  .download-section{margin-bottom:48px;}
+  .download-section h2{font-size:18px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--accent-light);}
+
+  .download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .download-card{
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:24px;display:flex;gap:16px;align-items:flex-start;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .download-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06);}
+  .download-icon{
+    width:48px;height:48px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .download-icon.pdf{background:#fde8e8;color:#b91c1c;}
+  .download-icon.doc{background:var(--accent-light);color:var(--accent);}
+  .download-icon.legal{background:#fef3e2;color:var(--orange);}
+  .download-body{flex:1;min-width:0;}
+  .download-title{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px;}
+  .download-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+  .download-btn{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600;
+    transition:background .15s;
+  }
+  .download-btn:hover{background:#0a4f4f;text-decoration:none;}
+
+  .info-box{
+    background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:8px;padding:20px 24px;margin-top:40px;font-size:14px;color:var(--muted);
+  }
+  .info-box strong{color:var(--text);}
+
+  footer{background:#0a2f2f;color:#9fb8b8;padding:48px 20px 80px;font-size:14px;}
+  .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;}
+  .footer-brand{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px;}
+  .footer-inner p{font-size:13px;line-height:1.6;}
+  .footer-col h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600;}
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:10px;}
+  .footer-col a{color:#9fb8b8;font-size:13px;}
+  .footer-col a:hover{color:#fff;text-decoration:none;}
+  .footer-bottom{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid #1e4444;font-size:12px;text-align:center;}
+
+  @media (max-width:700px){
+    .download-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;gap:32px;}
+    nav ul{gap:16px;font-size:13px;}
+    main{padding:40px 20px 60px;}
+    h1{font-size:26px;}
+  }
+
+  h2{font-size:24px;margin:44px 0 12px;color:var(--text);line-height:1.3;}
+  h3{font-size:17px;margin:26px 0 8px;color:var(--accent);}
+  main p,main li{font-size:16px;} main p{margin-bottom:14px;}
+  main ul,main ol{margin:0 0 18px 24px;} main li{margin-bottom:8px;}
+  .toc{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:12px;}
+  .toc ul{margin:6px 0 0 20px;} .toc li{margin-bottom:4px;font-size:15px;}
+  .note{background:var(--accent-light);border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .warn{background:#fdf3e3;border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .note p:last-child,.warn p:last-child{margin-bottom:0;}
+  .scroll{overflow-x:auto;margin-bottom:20px;}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:15px;}
+  th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--accent-light);}
+  details{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px;}
+  summary{font-weight:700;cursor:pointer;font-size:16px;}
+  details p{margin:10px 0 0;color:var(--muted);}
+  h2,h3,details{scroll-margin-top:110px;}
+  @media (max-width:800px){
+    .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px;}
+    .nav nav{overflow-x:auto;}
+    .nav nav ul{flex-wrap:nowrap;white-space:nowrap;gap:18px;padding-bottom:4px;}
+  }
+  /* Sprachumschalter */
+  .lang{display:flex;gap:4px;flex-shrink:0;}
+  .lang a{font-size:13px;font-weight:600;color:var(--muted,#5a5a5a);padding:4px 8px;border-radius:6px;margin:0;}
+  .lang a:hover{color:#0d6e6e;text-decoration:none;}
+  .lang a[aria-current]{background:#e6f4f4;color:#0d6e6e;}
+  @media (max-width:800px){.nav{position:relative;}.lang{position:absolute;top:9px;right:12px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="/en/" class="logo">
+      <img src="/icon.png" alt="" onerror="this.style.display='none'">
+      Trink<span>Rhythmus</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="/en/">Home</a></li>
+        <li><a href="/en/benachrichtigungen.html">Notifications</a></li>
+        <li><a href="/en/auszeiten.html" class="active">Time-outs</a></li>
+        <li><a href="/know-how.html" hreflang="de">Know-how (DE)</a></li>
+        <li><a href="/en/faq.html">FAQ</a></li>
+        <li><a href="/en/downloads.html">Downloads</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><a href="/auszeiten.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/en/auszeiten.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ru/auszeiten.html" hreflang="ru" lang="ru" title="Русский">RU</a></div>
+  </div>
+</header>
+
+<main>
+  <h1>Religious time-outs</h1>
+  <p class="subtitle">On Shabbat, holidays and fast days, drinking reminders stay silent if you wish.</p>
+
+  <div class="toc"><strong>On this page</strong><ul>
+    <li><a href="#allgemein">What a time-out does</a></li>
+    <li><a href="#standort">Why the app needs your location</a></li>
+    <li><a href="#schabbat">Shabbat</a></li>
+    <li><a href="#juedisch">Jewish holidays and fast days</a></li>
+    <li><a href="#islamisch">Islamic time-outs</a></li>
+    <li><a href="#manuell">Manual time-out for all other occasions</a></li></ul></div>
+
+  <h2 id="allgemein">What a time-out does</h2>
+  <p>All time-outs are optional and off at first. You will find them under <strong>Settings → Planned Time-outs &amp; Protection</strong>. You can switch on several at once.</p>
+  <ul>
+    <li>During a time-out, <strong>no drinking reminders</strong> appear. Afterwards they continue by themselves.</li>
+    <li>Time-outs take priority over all reminder times and plans.</li>
+    <li>The counter for skipped reminders is paused.</li>
+    <li>Your <strong>streak</strong> (days in a row with entries) is not broken on these days, even if you log nothing.</li>
+    <li>You can still add entries at any time. The app does not block anything.</li>
+  </ul>
+  <div class="note"><p><strong>Please note:</strong> These times are quiet times for reminders. They are not binding religious start and end times. If in doubt, follow what your community specifies.</p></div>
+
+  <h2 id="standort">Why the app needs your location</h2>
+  <p>Shabbat, holidays and fasting times follow the sun. Sunrise and sunset depend on where you are. That is why the app asks for your <strong>approximate</strong> location when you switch them on. Without this permission, the religious time-outs cannot be switched on.</p>
+  <ul>
+    <li>Only the last location is stored, rounded to about one kilometre.</li>
+    <li>It stays on your device. The calculation does not need the internet.</li>
+    <li>If you withdraw the permission, the app switches off the religious time-outs and tells you.</li>
+  </ul>
+
+  <h2 id="schabbat">Shabbat</h2>
+  <p>The time-out begins on <strong>Friday, one hour before sunset</strong>, and ends on <strong>Saturday, one hour after sunset</strong>.</p>
+  <p>Example: if the sun sets at around 20:00 on both days, it is quiet from 19:00 on Friday to 21:00 on Saturday.</p>
+
+  <h2 id="juedisch">Jewish holidays and fast days</h2>
+  <p>The app calculates the Jewish calendar for each year by itself.</p>
+  <div class="scroll"><table>
+    <tr><th>Days</th><th>Time-out</th></tr>
+    <tr><td><strong>Holidays:</strong> Rosh Hashanah, Sukkot (first days and the closing festival with Simchat Torah), Passover (first and last days), Shavuot</td><td rowspan="2">From one hour before sunset on the day before until one hour after sunset</td></tr>
+    <tr><td><strong>Long fast days:</strong> Yom Kippur, Tisha B'Av</td></tr>
+    <tr><td><strong>Shorter fast days:</strong> Fast of Gedaliah, Tenth of Tevet, Fast of Esther, Seventeenth of Tammuz</td><td rowspan="2">From one hour before sunrise until one hour after sunset</td></tr>
+    <tr><td><strong>Fast of the Firstborn</strong> (Taanit Bechorot), separate switch</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Diaspora and Israel:</strong> Outside Israel, the additional second festival days are included. If your device is set to the Israeli time zone, the shorter version applies.</li>
+    <li><strong>Fast day on Shabbat:</strong> The Fast of Gedaliah, the Seventeenth of Tammuz and Tisha B'Av are moved to Sunday; the Fast of Esther and the Fast of the Firstborn are brought forward to Thursday.</li>
+    <li><strong>Leap year:</strong> The Fast of Esther falls in Adar II.</li>
+    <li>The intermediate days (Chol HaMoed) are not a time-out.</li>
+  </ul>
+
+  <h2 id="islamisch">Islamic time-outs</h2>
+  <p>During <strong>Ramadan</strong>, reminders are silent every day from <strong>dawn (Fajr) to sunset (Maghrib)</strong>. In the evening and at night the app reminds you as set. Choose suitable times if you would like to be reminded after breaking the fast.</p>
+  <p>You can switch on these voluntary fast days individually:</p>
+  <ul>
+    <li>Day of Arafah</li>
+    <li>Ashura (9 and 10 Muharram)</li>
+    <li>White days (13–15 of each month)</li>
+    <li>Monday and Thursday</li>
+  </ul>
+  <p>No fasting time-out applies on Eid al-Fitr, on Eid al-Adha or on the three days after Eid al-Adha.</p>
+  <p><strong>Start of the month:</strong> The app uses the Umm al-Qura calendar. If the month starts a day earlier or later in your community, adjust it by one day with “Adjust start of month (days)”. Dawn is taken as the sun being 18 degrees below the horizon. On bright summer nights the app uses a substitute value.</p>
+
+  <div class="warn"><p><strong>Fasting and health:</strong> If you are ill, pregnant, breastfeeding or taking medication, talk to your doctor before fasting. TrinkRhythmus cannot judge whether fasting is suitable for you.</p></div>
+
+  <h2 id="manuell">Manual time-out for all other occasions</h2>
+  <p>For other holidays, fasting periods, a trip or a hospital stay, enter a start and end date under “Manual Time-out”. It applies all day on every day in between, including the start and end days, and does not need your location.</p>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TrinkRhythmus</div>
+      <p>The local Android app for easily logging your drinking habits and urine output. 100% offline, no account, no cloud.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="/en/">Home</a></li>
+        <li><a href="/en/benachrichtigungen.html">Notifications</a></li>
+        <li><a href="/en/auszeiten.html">Religious time-outs</a></li>
+        <li><a href="/know-how.html" hreflang="de">Know-how (in German)</a></li>
+        <li><a href="/en/faq.html">FAQ</a></li>
+        <li><a href="/handbuch.html" hreflang="de">Manual (in German)</a></li>
+        <li><a href="/en/downloads.html">Downloads</a></li>
+        <li><a href="/historie.html" hreflang="de">Version history (in German)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/impressum.html" hreflang="de">Imprint (in German)</a></li>
+        <li><a href="/datenschutz.html" hreflang="de">Privacy (in German)</a></li>
+        <li><a href="/nutzungsbedingungen.html" hreflang="de">Terms of use (in German)</a></li>
+        <li><a href="/medizinischer-hinweis.html" hreflang="de">Medical disclaimer (in German)</a></li>
+        <li><a href="mailto:kontakt@trinkrhythmus.com">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow us</h4>
+      <ul>
+        <li><a href="https://instagram.com/trinkrhythmus" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://facebook.com/trinkrhythmus" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://t.me/trinkrhythmus" target="_blank" rel="noopener">Telegram (Deutsch)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_ru" hreflang="ru" target="_blank" rel="noopener">Telegram (Русский)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_en" hreflang="en" target="_blank" rel="noopener">Telegram (English)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TrinkRhythmus · Oleg Borodin
+  </div>
+</footer>
+
+</body>
+</html>

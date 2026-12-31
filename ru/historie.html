@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Версии и история – TrinkRhythmus</title>
+<link rel="alternate" hreflang="de" href="https://trinkrhythmus.com/historie">
+<link rel="alternate" hreflang="en" href="https://trinkrhythmus.com/en/historie">
+<link rel="alternate" hreflang="ru" href="https://trinkrhythmus.com/ru/historie">
+<link rel="alternate" hreflang="x-default" href="https://trinkrhythmus.com/en/historie">
+<style>
+  :root{--accent:#0d6e6e;--text:#1c1c1c;--muted:#5a5a5a;--border:#e0e0e0;--orange:#d97706;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.7;background:#fafbfc;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;}
+  .logo{font-size:18px;font-weight:700;color:var(--accent);}
+  .logo span{color:var(--text);}
+  nav a{color:var(--muted);font-weight:500;font-size:14px;margin-left:24px;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+  
+  main{max-width:800px;margin:0 auto;padding:60px 20px 80px;}
+  h1{font-size:32px;color:var(--accent);margin-bottom:8px;}
+  .updated{color:var(--muted);font-size:14px;margin-bottom:40px;}
+
+  /* Timeline Styles */
+  .timeline{position:relative;padding-left:30px;margin-top:20px;}
+  .timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--border);}
+  
+  .release{position:relative;margin-bottom:40px;}
+  .release::before{content:'';position:absolute;left:-30px;top:5px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--accent);}
+  .release.latest::before{background:var(--accent);}
+  
+  .release-header{display:flex;align-items:baseline;gap:16px;margin-bottom:12px;}
+  .version{font-size:22px;font-weight:700;color:var(--text);}
+  .version.latest{color:var(--accent);}
+  .date{font-size:14px;color:var(--muted);font-weight:500;background:#eef0f1;padding:2px 10px;border-radius:12px;}
+  
+  .release-content{background:#fff;border:1px solid var(--border);border-radius:10px;padding:24px;}
+  .release-content ul{list-style-type:none;}
+  .release-content li{margin-bottom:10px;position:relative;padding-left:20px;font-size:15px;}
+  .release-content li::before{content:'•';position:absolute;left:0;color:var(--accent);font-weight:bold;font-size:18px;line-height:1.2;}
+  .release-content .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:8px;text-transform:uppercase;letter-spacing:.5px;vertical-align:middle;}
+  .badge.new{background:#e6f4f4;color:var(--accent);}
+  .badge.fix{background:#fdf3e3;color:var(--orange);}
+  .badge.plan{background:#f0f0f0;color:var(--muted);}
+
+  footer{background:#0a2f2f;color:#9fb8b8;padding:32px 20px;text-align:center;font-size:13px;}
+  footer a{color:#9fb8b8;}
+  footer a:hover{color:#fff;}
+  /* Sprachumschalter */
+  .lang{display:flex;gap:4px;flex-shrink:0;}
+  .lang a{font-size:13px;font-weight:600;color:var(--muted,#5a5a5a);padding:4px 8px;border-radius:6px;margin:0;}
+  .lang a:hover{color:#0d6e6e;text-decoration:none;}
+  .lang a[aria-current]{background:#e6f4f4;color:#0d6e6e;}
+  .nav{flex-wrap:wrap;gap:8px 16px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="/ru/" class="logo">Trink<span>Rhythmus</span></a>
+    <nav>
+      <a href="/ru/">Главная</a>
+      <a href="/impressum.html" hreflang="de">Выходные данные (DE)</a>
+      <a href="/datenschutz.html" hreflang="de">Конфиденциальность (DE)</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Язык"><a href="/historie.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/en/historie.html" hreflang="en" lang="en" title="English">EN</a><a href="/ru/historie.html" hreflang="ru" lang="ru" title="Русский" aria-current="true">RU</a></div>
+  </div>
+</header>
+
+<main>
+  <h1>Версии и история</h1>
+  <p class="updated">Здесь собраны все изменения и обновления приложения TrinkRhythmus.</p>
+
+  <div class="timeline">
+    
+    <!-- Version 2.0 (Zukunft / Platzhalter) -->
+    <div class="release">
+      <div class="release-header">
+        <span class="version">v2.0 (запланировано)</span>
+        <span class="date">Скоро</span>
+      </div>
+      <div class="release-content">
+        <ul>
+          <li><span class="badge plan">План</span> Умный водный баланс (алкоголь не засчитывается в цель питья).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Version 1.7.70 bis 1.7.91 Schneur (Aktuell) -->
+    <div class="release latest">
+      <div class="release-header">
+        <span class="version latest">v1.7.70 – v1.7.91 «Schneur» (закрытое тестирование)</span>
+        <span class="date">Декабрь 2026</span>
+      </div>
+      <div class="release-content">
+        <ul>
+          <li><span class="badge new">Новое</span> TrinkRhythmus Plus как добровольная разовая покупка, без подписки.</li>
+          <li><span class="badge new">Новое</span> С Plus: виджет с уровнем, до пяти своих напитков, планы напоминаний, объёмы за неделю и месяц, автоматическая резервная копия, PDF-отчёт за любой период.</li>
+          <li><span class="badge new">Новое</span> Восстановление резервной копии с предварительным просмотром, в том числе при первом запуске.</li>
+          <li><span class="badge fix">Изменено</span> У приложения больше нет разрешения на доступ в интернет.</li>
+          <li><span class="badge fix">Изменено</span> Теперь вы сами решаете в настройках Android, могут ли напоминания приходить минута в минуту.</li>
+          <li><span class="badge fix">Удалено</span> Прогноз следующего похода в туалет, опробованный в тестовых версиях, не входит в публичную версию.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Version 1.7.60 Mendik -->
+    <div class="release">
+      <div class="release-header">
+        <span class="version">v1.7.60 «Mendik»</span>
+        <span class="date">Декабрь 2026</span>
+      </div>
+      <div class="release-content">
+        <ul>
+          <li><span class="badge new">Новое</span> Выбор напитка: все напитки по группам, с сортировкой и избранным.</li>
+          <li><span class="badge new">Новое</span> Фильтр напитков теперь и в списке шкалы времени, записи мочеиспускания можно скрыть.</li>
+          <li><span class="badge new">Новое</span> Отдельные сообщения при двух третях, трёх четвертях и достижении дневной цели.</li>
+          <li><span class="badge new">Новое</span> Показ того, сколько напоминаний подряд было пропущено.</li>
+          <li><span class="badge new">Новое</span> «Сбросить к заводским настройкам», по желанию с полным удалением всех записей.</li>
+          <li><span class="badge new">Новое</span> Запланированные напоминания отображаются на шкале времени как 🔔.</li>
+          <li><span class="badge fix">Изменено</span> Единицы измерения – ml, cl и oz; «l» больше нет.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Version 1.7.50 Dwora -->
+    <div class="release">
+      <div class="release-header">
+        <span class="version">v1.7.50 «Dwora»</span>
+        <span class="date">Декабрь 2026</span>
+      </div>
+      <div class="release-content">
+        <ul>
+          <li><span class="badge new">Новое</span> Время тишины на Шаббат, еврейские праздники и посты по положению солнца (с доступом к местоположению), отдельный переключатель для поста первенцев.</li>
+          <li><span class="badge new">Новое</span> Рамадан: без напоминаний от рассвета до заката; добровольные дни исламского поста выбираются по отдельности.</li>
+          <li><span class="badge new">Новое</span> PDF-отчёт с обзором по дням, сравнением с целью и номерами страниц на выбранном языке.</li>
+          <li><span class="badge new">Новое</span> Новое управление шкалой времени с помощью жестов.</li>
+          <li><span class="badge fix">Исправлено</span> Уведомления отображаются на выбранном языке.</li>
+          <li><span class="badge new">Новое</span> Больше нет автоматического резервного копирования Android: данные переносятся только через «Создать резервную копию» и «Восстановить из копии».</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Version 1.1 -->
+    <div class="release">
+      <div class="release-header">
+        <span class="version">v1.1</span>
+        <span class="date">Декабрь 2026</span>
+      </div>
+      <div class="release-content">
+        <ul>
+          <li><span class="badge new">Новое</span> Наглядность на шкале времени: подробные записи мочеиспускания (объём и цвет) теперь выделяются цветом, чтобы поощрять точный ввод данных.</li>
+          <li><span class="badge new">Новое</span> Добавлен значок приложения (лаунчер).</li>
+          <li><span class="badge new">Новое</span> Добавлено меню настроек с базовой структурой (внешний вид, напитки, цель питья и т. д.).</li>
+          <li><span class="badge new">Новое</span> Выбор напитка в виде сетки из 8 плиток, включая «Прочее» и «Безалкогольный напиток».</li>
+          <li><span class="badge new">Новое</span> Динамическое избранное: долгим нажатием напиток можно вынести в быстрый доступ на экран 1.</li>
+          <li><span class="badge new">Новое</span> Панель ввода мочеиспускания с объёмом и цветом.</li>
+          <li><span class="badge new">Новое</span> На шкале времени вместо кругов – вертикальные столбики (высота = объём).</li>
+          <li><span class="badge fix">Исправлено</span> Исправление шкалы времени: записи теперь можно просматривать, изменять и удалять долгим нажатием на шкалу.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Version 1.0 (MVP) -->
+    <div class="release">
+      <div class="release-header">
+        <span class="version">v1.0 (базовая версия MVP)</span>
+        <span class="date">Декабрь 2026</span>
+      </div>
+      <div class="release-content">
+        <ul>
+          <li><span class="badge new">Новое</span> Учёт питья и мочеиспускания на общей шкале времени.</li>
+          <li><span class="badge new">Новое</span> Два настраиваемых избранных напитка для записи одним касанием.</li>
+          <li><span class="badge new">Новое</span> Подробное окно записи мочеиспускания (объём и цвет).</li>
+          <li><span class="badge new">Новое</span> PDF-отчёт для приёма у врача.</li>
+          <li><span class="badge new">Новое</span> Резервное копирование и восстановление данных.</li>
+          <li><span class="badge new">Новое</span> 100% локальное хранение данных (без облака, без аккаунта).</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 TrinkRhythmus · Oleg Borodin · <a href="/ru/">Главная</a> · <a href="/impressum.html" hreflang="de">Выходные данные (на немецком)</a> · <a href="/datenschutz.html" hreflang="de">Конфиденциальность (на немецком)</a>
+</footer>
+<!-- b1: 10.12.2026 22:30 -->
+</body>
+</html>

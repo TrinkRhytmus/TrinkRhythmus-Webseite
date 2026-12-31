@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Versions & history – TrinkRhythmus</title>
+<link rel="alternate" hreflang="de" href="https://trinkrhythmus.com/historie">
+<link rel="alternate" hreflang="en" href="https://trinkrhythmus.com/en/historie">
+<link rel="alternate" hreflang="ru" href="https://trinkrhythmus.com/ru/historie">
+<link rel="alternate" hreflang="x-default" href="https://trinkrhythmus.com/en/historie">
+<style>
+  :root{--accent:#0d6e6e;--text:#1c1c1c;--muted:#5a5a5a;--border:#e0e0e0;--orange:#d97706;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.7;background:#fafbfc;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;}
+  .logo{font-size:18px;font-weight:700;color:var(--accent);}
+  .logo span{color:var(--text);}
+  nav a{color:var(--muted);font-weight:500;font-size:14px;margin-left:24px;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+  
+  main{max-width:800px;margin:0 auto;padding:60px 20px 80px;}
+  h1{font-size:32px;color:var(--accent);margin-bottom:8px;}
+  .updated{color:var(--muted);font-size:14px;margin-bottom:40px;}
+
+  /* Timeline Styles */
+  .timeline{position:relative;padding-left:30px;margin-top:20px;}
+  .timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--border);}
+  
+  .release{position:relative;margin-bottom:40px;}
+  .release::before{content:'';position:absolute;left:-30px;top:5px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--accent);}
+  .release.latest::before{background:var(--accent);}
+  
+  .release-header{display:flex;align-items:baseline;gap:16px;margin-bottom:12px;}
+  .version{font-size:22px;font-weight:700;color:var(--text);}
+  .version.latest{color:var(--accent);}
+  .date{font-size:14px;color:var(--muted);font-weight:500;background:#eef0f1;padding:2px 10px;border-radius:12px;}
+  
+  .release-content{background:#fff;border:1px solid var(--border);border-radius:10px;padding:24px;}
+  .release-content ul{list-style-type:none;}
+  .release-content li{margin-bottom:10px;position:relative;padding-left:20px;font-size:15px;}
+  .release-content li::before{content:'•';position:absolute;left:0;color:var(--accent);font-weight:bold;font-size:18px;line-height:1.2;}
+  .release-content .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:8px;text-transform:uppercase;letter-spacing:.5px;vertical-align:middle;}
+  .badge.new{background:#e6f4f4;color:var(--accent);}
+  .badge.fix{background:#fdf3e3;color:var(--orange);}
+  .badge.plan{background:#f0f0f0;color:var(--muted);}
+
+  footer{background:#0a2f2f;color:#9fb8b8;padding:32px 20px;text-align:center;font-size:13px;}
+  footer a{color:#9fb8b8;}
+  footer a:hover{color:#fff;}
+  /* Sprachumschalter */
+  .lang{display:flex;gap:4px;flex-shrink:0;}
+  .lang a{font-size:13px;font-weight:600;color:var(--muted,#5a5a5a);padding:4px 8px;border-radius:6px;margin:0;}
+  .lang a:hover{color:#0d6e6e;text-decoration:none;}
+  .lang a[aria-current]{background:#e6f4f4;color:#0d6e6e;}
+  .nav{flex-wrap:wrap;gap:8px 16px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="/en/" class="logo">Trink<span>Rhythmus</span></a>
+    <nav>
+      <a href="/en/">Home</a>
+      <a href="/impressum.html" hreflang="de">Imprint (DE)</a>
+      <a href="/datenschutz.html" hreflang="de">Privacy (DE)</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><a href="/historie.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/en/historie.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ru/historie.html" hreflang="ru" lang="ru" title="Русский">RU</a></div>
+  </div>
+</header>
+
+<main>
+  <h1>Versions & history</h1>
+  <p class="updated">Here you will find all changes and updates to the TrinkRhythmus app.</p>
+
+  <div class="timeline">
+    
+    <!-- Version 2.0 (Zukunft / Platzhalter) -->
+    <div class="release">
+      <div class="release-header">
+        <span class="version">v2.0 (planned)</span>
+        <span class="date">Coming soon</span>
+      </div>
+      <div class="release-content">
+        <ul>
+          <li><span class="badge plan">Planned</span> Smart fluid balance (alcohol does not count towards the drinking goal).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Version 1.7.70 bis 1.7.91 Schneur (Aktuell) -->
+    <div class="release latest">
+      <div class="release-header">
+        <span class="version latest">v1.7.70 to v1.7.91 “Schneur” (in closed testing)</span>
+        <span class="date">December 2026</span>
+      </div>
+      <div class="release-content">
+        <ul>
+          <li><span class="badge new">New</span> TrinkRhythmus Plus as an optional one-time purchase, with no subscription.</li>
+          <li><span class="badge new">New</span> With Plus: widget with fill level, up to five custom drinks, reminder plans, amounts per week and month, automatic backup, PDF report for any period.</li>
+          <li><span class="badge new">New</span> Restoring a backup with a preview, also on first start.</li>
+          <li><span class="badge fix">Changed</span> The app no longer has internet permission.</li>
+          <li><span class="badge fix">Changed</span> You now decide in the Android settings whether reminders may arrive at the exact minute.</li>
+          <li><span class="badge fix">Removed</span> The prediction of the next toilet visit, tried out in test versions, is not part of the public version.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Version 1.7.60 Mendik -->
+    <div class="release">
+      <div class="release-header">
+        <span class="version">v1.7.60 “Mendik”</span>
+        <span class="date">December 2026</span>
+      </div>
+      <div class="release-content">
+        <ul>
+          <li><span class="badge new">New</span> Drink selection with all drinks in groups, sortable, with favourites.</li>
+          <li><span class="badge new">New</span> Drink filter also in the timeline list; urine entries can be hidden.</li>
+          <li><span class="badge new">New</span> Separate messages at two thirds, at three quarters and on reaching the daily goal.</li>
+          <li><span class="badge new">New</span> Shows how many reminders in a row have been skipped.</li>
+          <li><span class="badge new">New</span> “Reset to factory settings”, optionally deleting all entries completely.</li>
+          <li><span class="badge new">New</span> Scheduled reminders appear in the timeline as 🔔.</li>
+          <li><span class="badge fix">Changed</span> Measurement units are ml, cl and oz; “l” has been removed.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Version 1.7.50 Dwora -->
+    <div class="release">
+      <div class="release-header">
+        <span class="version">v1.7.50 “Dwora”</span>
+        <span class="date">December 2026</span>
+      </div>
+      <div class="release-content">
+        <ul>
+          <li><span class="badge new">New</span> Quiet times for Shabbat and for Jewish holidays and fast days based on the position of the sun (with location permission), separate switch for the Fast of the Firstborn.</li>
+          <li><span class="badge new">New</span> Ramadan: no reminders from dawn to sunset; voluntary Islamic fast days can be selected individually.</li>
+          <li><span class="badge new">New</span> PDF report with daily overview, goal comparison and page numbers in the chosen language.</li>
+          <li><span class="badge new">New</span> New gesture control for the timeline.</li>
+          <li><span class="badge fix">Fixed</span> Notifications appear in the chosen language.</li>
+          <li><span class="badge new">New</span> No more automatic Android backup: data is now transferred only via “Back up data” and “Restore data”.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Version 1.1 -->
+    <div class="release">
+      <div class="release-header">
+        <span class="version">v1.1</span>
+        <span class="date">December 2026</span>
+      </div>
+      <div class="release-content">
+        <ul>
+          <li><span class="badge new">New</span> Visual feedback in the timeline: detailed urine entries (amount & colour) are now highlighted in colour to encourage accurate logging.</li>
+          <li><span class="badge new">New</span> App icon (launcher) added.</li>
+          <li><span class="badge new">New</span> Settings menu with basic structure (appearance, drinks, daily goal, etc.) added.</li>
+          <li><span class="badge new">New</span> Drink selection as a grid of 8 tiles, including “Other” and “Soft drink”.</li>
+          <li><span class="badge new">New</span> Dynamic favourites: drinks can be set as quick access on screen 1 with a long press.</li>
+          <li><span class="badge new">New</span> Entry sheet for urine with details of amount and colour.</li>
+          <li><span class="badge new">New</span> Timeline changed from circles to vertical bars (height = amount).</li>
+          <li><span class="badge fix">Fixed</span> Timeline fix: entries can now be viewed, edited and deleted with a long press on the timeline.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Version 1.0 (MVP) -->
+    <div class="release">
+      <div class="release-header">
+        <span class="version">v1.0 (MVP basis)</span>
+        <span class="date">December 2026</span>
+      </div>
+      <div class="release-content">
+        <ul>
+          <li><span class="badge new">New</span> Logging of drinking habits and urine output on a shared timeline.</li>
+          <li><span class="badge new">New</span> Two configurable favourite drinks for one-tap logging.</li>
+          <li><span class="badge new">New</span> Detailed urine dialog (amount and colour).</li>
+          <li><span class="badge new">New</span> PDF report for doctor's appointments.</li>
+          <li><span class="badge new">New</span> Backing up and restoring data.</li>
+          <li><span class="badge new">New</span> 100% local data storage (no cloud, no account).</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 TrinkRhythmus · Oleg Borodin · <a href="/en/">Home</a> · <a href="/impressum.html" hreflang="de">Imprint (in German)</a> · <a href="/datenschutz.html" hreflang="de">Privacy (in German)</a>
+</footer>
+<!-- b1: 10.12.2026 22:30 -->
+</body>
+</html>

@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Downloads – TrinkRhythmus</title>
+<link rel="alternate" hreflang="de" href="https://trinkrhythmus.com/downloads">
+<link rel="alternate" hreflang="en" href="https://trinkrhythmus.com/en/downloads">
+<link rel="alternate" hreflang="ru" href="https://trinkrhythmus.com/ru/downloads">
+<link rel="alternate" hreflang="x-default" href="https://trinkrhythmus.com/en/downloads">
 <style>
   :root{--accent:#0d6e6e;--accent-light:#e6f4f4;--text:#1c1c1c;--muted:#5a5a5a;--border:#e0e0e0;--orange:#d97706;}
   *{box-sizing:border-box;margin:0;padding:0;}
@@ -80,6 +84,12 @@
     .nav nav{overflow-x:auto;}
     .nav nav ul{flex-wrap:nowrap;white-space:nowrap;gap:18px;padding-bottom:4px;}
   }
+  /* Sprachumschalter */
+  .lang{display:flex;gap:4px;flex-shrink:0;}
+  .lang a{font-size:13px;font-weight:600;color:var(--muted,#5a5a5a);padding:4px 8px;border-radius:6px;margin:0;}
+  .lang a:hover{color:#0d6e6e;text-decoration:none;}
+  .lang a[aria-current]{background:#e6f4f4;color:#0d6e6e;}
+  @media (max-width:800px){.nav{position:relative;}.lang{position:absolute;top:9px;right:12px;}}
 </style>
 </head>
 <body>
@@ -100,6 +110,7 @@
         <li><a href="impressum.html">Impressum</a></li>
       </ul>
     </nav>
+    <div class="lang" role="group" aria-label="Sprache"><a href="/downloads.html" hreflang="de" lang="de" title="Deutsch" aria-current="true">DE</a><a href="/en/downloads.html" hreflang="en" lang="en" title="English">EN</a><a href="/ru/downloads.html" hreflang="ru" lang="ru" title="Русский">RU</a></div>
   </div>
 </header>
 
@@ -144,7 +155,7 @@
         <div class="download-icon legal">🔒</div>
         <div class="download-body">
           <div class="download-title">Datenschutzerklärung</div>
-          <div class="download-desc">Vollständige Datenschutzerklärung (Stand: 28. Dezember 2026).</div>
+          <div class="download-desc">Vollständige Datenschutzerklärung (Stand: 31. Dezember 2026).</div>
           <a href="datenschutz.html" class="download-btn" target="_blank">Online lesen</a>
         </div>
       </div>

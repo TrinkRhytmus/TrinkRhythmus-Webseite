@@ -1,2 +1,5 @@
 /download       /downloads  301
 /download.html  /downloads  301
+# Eigene Fehlerseiten je Sprache
+/en/*           /en/404.html  404
+/ru/*           /ru/404.html  404

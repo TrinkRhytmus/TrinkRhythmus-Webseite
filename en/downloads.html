@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Downloads – TrinkRhythmus</title>
+<link rel="alternate" hreflang="de" href="https://trinkrhythmus.com/downloads">
+<link rel="alternate" hreflang="en" href="https://trinkrhythmus.com/en/downloads">
+<link rel="alternate" hreflang="ru" href="https://trinkrhythmus.com/ru/downloads">
+<link rel="alternate" hreflang="x-default" href="https://trinkrhythmus.com/en/downloads">
+<style>
+  :root{--accent:#0d6e6e;--accent-light:#e6f4f4;--text:#1c1c1c;--muted:#5a5a5a;--border:#e0e0e0;--orange:#d97706;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.7;background:#fafbfc;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+  .logo{font-size:18px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px;}
+  .logo img{height:28px;width:auto;}
+  .logo span{color:var(--text);}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:14px;flex-wrap:wrap;}
+  nav a{color:var(--muted);font-weight:500;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+  nav a.active{color:var(--accent);font-weight:600;}
+
+  main{max-width:900px;margin:0 auto;padding:60px 20px 80px;}
+  h1{font-size:34px;color:var(--accent);margin-bottom:8px;}
+  .subtitle{color:var(--muted);font-size:16px;margin-bottom:48px;}
+
+  .download-section{margin-bottom:48px;}
+  .download-section h2{font-size:18px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--accent-light);}
+
+  .download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .download-card{
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:24px;display:flex;gap:16px;align-items:flex-start;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .download-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06);}
+  .download-icon{
+    width:48px;height:48px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .download-icon.pdf{background:#fde8e8;color:#b91c1c;}
+  .download-icon.doc{background:var(--accent-light);color:var(--accent);}
+  .download-icon.legal{background:#fef3e2;color:var(--orange);}
+  .download-body{flex:1;min-width:0;}
+  .download-title{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px;}
+  .download-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+  .download-btn{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600;
+    transition:background .15s;
+  }
+  .download-btn:hover{background:#0a4f4f;text-decoration:none;}
+
+  .info-box{
+    background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:8px;padding:20px 24px;margin-top:40px;font-size:14px;color:var(--muted);
+  }
+  .info-box strong{color:var(--text);}
+
+  footer{background:#0a2f2f;color:#9fb8b8;padding:48px 20px 80px;font-size:14px;}
+  .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;}
+  .footer-brand{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px;}
+  .footer-inner p{font-size:13px;line-height:1.6;}
+  .footer-col h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600;}
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:10px;}
+  .footer-col a{color:#9fb8b8;font-size:13px;}
+  .footer-col a:hover{color:#fff;text-decoration:none;}
+  .footer-bottom{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid #1e4444;font-size:12px;text-align:center;}
+
+  @media (max-width:700px){
+    .download-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;gap:32px;}
+    nav ul{gap:16px;font-size:13px;}
+    main{padding:40px 20px 60px;}
+    h1{font-size:26px;}
+  }
+  @media (max-width:800px){
+    .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px;}
+    .nav nav{overflow-x:auto;}
+    .nav nav ul{flex-wrap:nowrap;white-space:nowrap;gap:18px;padding-bottom:4px;}
+  }
+  /* Sprachumschalter */
+  .lang{display:flex;gap:4px;flex-shrink:0;}
+  .lang a{font-size:13px;font-weight:600;color:var(--muted,#5a5a5a);padding:4px 8px;border-radius:6px;margin:0;}
+  .lang a:hover{color:#0d6e6e;text-decoration:none;}
+  .lang a[aria-current]{background:#e6f4f4;color:#0d6e6e;}
+  @media (max-width:800px){.nav{position:relative;}.lang{position:absolute;top:9px;right:12px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="/en/" class="logo">
+      <img src="/icon.png" alt="TrinkRhythmus icon" onerror="this.style.display='none'">
+      Trink<span>Rhythmus</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="/en/">Home</a></li>
+        <li><a href="/know-how.html" hreflang="de">Know-how (DE)</a></li>
+        <li><a href="/faq.html" hreflang="de">FAQ (DE)</a></li>
+        <li><a href="/en/downloads.html" class="active">Downloads</a></li>
+        <li><a href="/historie.html" hreflang="de">Version history (DE)</a></li>
+        <li><a href="/impressum.html" hreflang="de">Imprint (DE)</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><a href="/downloads.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/en/downloads.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ru/downloads.html" hreflang="ru" lang="ru" title="Русский">RU</a></div>
+  </div>
+</header>
+
+<main>
+  <h1>Downloads</h1>
+  <p class="subtitle">Here you will find the user manual as a PDF and all legal texts to read online. The manual is currently available in German; the legal texts are available in German only.</p>
+
+  <!-- App: nach der Veröffentlichung Text anpassen und Play-Store-Link ergänzen -->
+  <div class="download-section" id="app">
+    <h2>📱 App</h2>
+    <div class="download-grid">
+      <div class="download-card" style="grid-column:1/-1;">
+        <div class="download-icon doc">📱</div>
+        <div class="download-body">
+          <div class="download-title">TrinkRhythmus for Android</div>
+          <div class="download-desc" style="margin-bottom:0;">TrinkRhythmus is expected to be released on the Google Play Store in January 2027. A closed test is currently under way.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Handbuch -->
+  <div class="download-section">
+    <h2>📘 Instructions</h2>
+    <div class="download-grid">
+      <div class="download-card">
+        <div class="download-icon pdf">📖</div>
+        <div class="download-body">
+          <div class="download-title">User manual</div>
+          <div class="download-desc">Step-by-step instructions with pictures for all features. As of version 1.7.91, 29 December 2026. <a href="/handbuch.html" hreflang="de">Read online (in German)</a></div>
+          <a href="/docs/TrinkRhythmusBedienungshandbuch.pdf" class="download-btn" target="_blank">Download PDF (in German)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rechtstexte -->
+  <div class="download-section">
+    <h2>⚖️ Legal</h2>
+    <div class="download-grid">
+      <div class="download-card">
+        <div class="download-icon legal">🔒</div>
+        <div class="download-body">
+          <div class="download-title">Privacy policy</div>
+          <div class="download-desc">Full privacy policy (as of 31 December 2026).</div>
+          <a href="/datenschutz.html" hreflang="de" class="download-btn" target="_blank">Read online (in German)</a>
+        </div>
+      </div>
+      <div class="download-card">
+        <div class="download-icon legal">📄</div>
+        <div class="download-body">
+          <div class="download-title">Imprint</div>
+          <div class="download-desc">Provider and contact details in accordance with Section 5 of the German Digital Services Act (DDG).</div>
+          <a href="/impressum.html" hreflang="de" class="download-btn" target="_blank">Read online (in German)</a>
+        </div>
+      </div>
+      <div class="download-card">
+        <div class="download-icon legal">📜</div>
+        <div class="download-body">
+          <div class="download-title">Terms of use</div>
+          <div class="download-desc">Full terms of use, including Section 11a (backup and changing devices).</div>
+          <a href="/nutzungsbedingungen.html" hreflang="de" class="download-btn" target="_blank">Read online (in German)</a>
+        </div>
+      </div>
+      <div class="download-card">
+        <div class="download-icon legal">⚕️</div>
+        <div class="download-body">
+          <div class="download-title">Medical disclaimer</div>
+          <div class="download-desc">Disclaimer and notice that TrinkRhythmus is not a medical device.</div>
+          <a href="/medizinischer-hinweis.html" hreflang="de" class="download-btn" target="_blank">Read online (in German)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historie -->
+  <div class="download-section">
+    <h2>📅 Versions</h2>
+    <div class="download-grid">
+      <div class="download-card">
+        <div class="download-icon doc">🗂️</div>
+        <div class="download-body">
+          <div class="download-title">Version history</div>
+          <div class="download-desc">An overview of all changes and updates to the TrinkRhythmus app.</div>
+          <a href="/historie.html" hreflang="de" class="download-btn" target="_blank">Read online (in German)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TrinkRhythmus</div>
+      <p>The local Android app for easily logging your drinking habits and urine output. 100% offline, no account, no cloud.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="/en/">Home</a></li>
+        <li><a href="/benachrichtigungen.html" hreflang="de">Notifications (in German)</a></li>
+        <li><a href="/auszeiten.html" hreflang="de">Religious time-outs (in German)</a></li>
+        <li><a href="/know-how.html" hreflang="de">Know-how (in German)</a></li>
+        <li><a href="/faq.html" hreflang="de">FAQ (in German)</a></li>
+        <li><a href="/handbuch.html" hreflang="de">Manual (in German)</a></li>
+        <li><a href="/en/downloads.html">Downloads</a></li>
+        <li><a href="/historie.html" hreflang="de">Version history (in German)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/impressum.html" hreflang="de">Imprint (in German)</a></li>
+        <li><a href="/datenschutz.html" hreflang="de">Privacy (in German)</a></li>
+        <li><a href="/nutzungsbedingungen.html" hreflang="de">Terms of use (in German)</a></li>
+        <li><a href="/medizinischer-hinweis.html" hreflang="de">Medical disclaimer (in German)</a></li>
+        <li><a href="mailto:kontakt@trinkrhythmus.com">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow us</h4>
+      <ul>
+        <li><a href="https://instagram.com/trinkrhythmus" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://facebook.com/trinkrhythmus" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://t.me/trinkrhythmus" target="_blank" rel="noopener">Telegram (Deutsch)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_ru" hreflang="ru" target="_blank" rel="noopener">Telegram (Русский)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_en" hreflang="en" target="_blank" rel="noopener">Telegram (English)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TrinkRhythmus · Oleg Borodin
+  </div>
+</footer>
+
+</body>
+</html>

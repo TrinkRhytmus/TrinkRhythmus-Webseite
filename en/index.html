@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrinkRhythmus – Your drinking rhythm at a glance</title>
+<meta name="description" content="TrinkRhythmus is the local Android app for easily logging your drinking habits and urine output. 100% offline, no account, no cloud.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="de" href="https://trinkrhythmus.com/">
+<link rel="alternate" hreflang="en" href="https://trinkrhythmus.com/en/">
+<link rel="alternate" hreflang="ru" href="https://trinkrhythmus.com/ru/">
+<link rel="alternate" hreflang="x-default" href="https://trinkrhythmus.com/en/">
+<style>
+  :root{
+    --accent:#0d6e6e; --accent-dark:#0a4f4f; --accent-light:#e6f4f4;
+    --orange:#d97706; --text:#1c1c1c; --muted:#5a5a5a;
+    --border:#e0e0e0; --bg:#fafbfc; --water:#1e6091; --coffee:#7c4a1e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--text); line-height:1.6; background:#fff;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(255,255,255,0.95); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{
+    max-width:1100px; margin:0 auto; padding:14px 20px;
+    display:flex; justify-content:space-between; align-items:center; gap:20px;
+  }
+  .logo{
+    font-size:18px;font-weight:700;color:var(--accent);
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo img{height:28px; width:auto;}
+  .logo span{color:var(--text);}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:14px;flex-wrap:wrap;}
+  nav a{color:var(--muted);font-weight:500;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(160deg,#0d6e6e 0%,#0a4f4f 100%);
+    color:#fff; padding:80px 20px 100px; position:relative; overflow:hidden;
+  }
+  .hero-inner{
+    max-width:1100px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+  }
+  .hero h1{font-size:44px;line-height:1.1;font-weight:700;margin-bottom:20px;letter-spacing:-1px;}
+  .hero .claim{font-size:18px;opacity:.92;margin-bottom:32px;line-height:1.5;}
+  .hero .badges{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:32px;font-size:13px;opacity:.9;}
+  .hero .badges span{display:flex;align-items:center;gap:6px;}
+
+  /* Play Store Button im Hero */
+  .play-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background:#fff; color:var(--accent);
+    padding:12px 24px; border-radius:8px; font-weight:600; font-size:15px;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .play-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2);text-decoration:none;}
+  .play-btn svg{width:24px;height:24px;}
+  .cta-hint{font-size:12px;opacity:.7;margin-top:12px;}
+
+  .hero-shot{display:block;width:270px;height:auto;margin:0 auto;border:8px solid #1c1c1c;border-radius:36px;box-shadow:0 20px 60px rgba(0,0,0,.4);}
+
+  /* Sections */
+  section{padding:80px 20px;}
+  .container{max-width:1100px;margin:0 auto;}
+  .section-title{font-size:32px;font-weight:700;color:var(--text);margin-bottom:16px;letter-spacing:-.5px;}
+  .section-sub{font-size:17px;color:var(--muted);margin-bottom:48px;max-width:700px;}
+
+  .features{background:var(--bg);}
+  .feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .feature{background:#fff;border:1px solid var(--border);border-radius:12px;padding:32px;transition:transform .15s, box-shadow .15s;}
+  .feature:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.06);}
+  .feature-icon{font-size:28px;margin-bottom:16px;color:var(--accent);}
+  .feature h3{font-size:19px;font-weight:700;margin-bottom:10px;color:var(--text);}
+  .feature p{color:var(--muted);font-size:15px;}
+
+  .screenshots{background:#fff;}
+  .shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;}
+  .shots figure{flex:0 0 240px;scroll-snap-align:start;}
+  .shots img{display:block;width:100%;height:auto;border-radius:16px;}
+  .shots figcaption{text-align:center;font-size:14px;color:var(--muted);margin-top:10px;font-weight:600;}
+
+  .privacy{
+    background:linear-gradient(160deg,#0d6e6e 0%,#0a4f4f 100%);
+    color:#fff;
+  }
+  .privacy .section-title{color:#fff;}
+  .privacy .section-sub{color:rgba(255,255,255,.85);}
+  .privacy-list{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .privacy-item{
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15);
+    border-radius:10px; padding:24px; display:flex; gap:16px;
+  }
+  .privacy-item .icon{font-size:24px;flex-shrink:0;}
+  .privacy-item strong{display:block;font-size:16px;margin-bottom:6px;}
+  .privacy-item p{font-size:14px;opacity:.85;}
+
+  .faq{background:var(--bg);}
+  .faq-list{max-width:800px;margin:0 auto;}
+  .faq-item{
+    background:#fff; border:1px solid var(--border); border-radius:10px;
+    padding:24px 28px; margin-bottom:12px;
+  }
+  .faq-item h3{font-size:16px;font-weight:700;margin-bottom:8px;color:var(--text);}
+  .faq-item p{color:var(--muted);font-size:15px;}
+
+  .social{background:#fff;text-align:center;}
+  .social .section-sub{margin:0 auto 32px;}
+  .social-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
+  .social-links a{border:1px solid var(--border);border-radius:8px;padding:12px 20px;font-weight:600;font-size:15px;background:var(--bg);}
+  .social-links a:hover{border-color:var(--accent);text-decoration:none;}
+
+  /* Footer */
+  footer{background:#0a2f2f;color:#9fb8b8;padding:48px 20px 80px;font-size:14px;}
+  .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;}
+  .footer-brand{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px;}
+  .footer-inner p{font-size:13px;line-height:1.6;}
+  .footer-col h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600;}
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:10px;}
+  .footer-col a{color:#9fb8b8;font-size:13px;}
+  .footer-col a:hover{color:#fff;text-decoration:none;}
+  .footer-bottom{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid #1e4444;font-size:12px;text-align:center;}
+
+  /* --- Android Download Banner --- */
+  .android-banner {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.1);
+    padding: 12px 20px;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    animation: slideUp 0.4s ease-out;
+  }
+  .android-banner.show {
+    display: flex;
+  }
+  .banner-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 600px;
+    width: 100%;
+  }
+  .banner-icon {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .banner-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  .banner-text strong { font-size: 15px; color: var(--text); }
+  .banner-text span { font-size: 12px; color: var(--muted); }
+  .banner-btn {
+    background: var(--accent);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .banner-btn:hover { background: var(--accent-dark); text-decoration: none; }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  @media (max-width:800px){
+    .hero-inner{grid-template-columns:1fr;gap:40px;text-align:center;}
+    .hero h1{font-size:32px;}
+    .hero .badges{justify-content:center;}
+    .feature-grid,.privacy-list{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;gap:32px;}
+    nav ul{gap:16px;font-size:13px;}
+    section{padding:56px 20px;}
+    .section-title{font-size:26px;}
+    .hero-shot{width:230px;}
+    .banner-text span { display: none; }
+  }
+  @media (max-width:800px){
+    .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px;}
+    .nav nav{overflow-x:auto;}
+    .nav nav ul{flex-wrap:nowrap;white-space:nowrap;gap:18px;padding-bottom:4px;}
+  }
+  /* Sprachumschalter */
+  .lang{display:flex;gap:4px;flex-shrink:0;}
+  .lang a{font-size:13px;font-weight:600;color:var(--muted,#5a5a5a);padding:4px 8px;border-radius:6px;margin:0;}
+  .lang a:hover{color:#0d6e6e;text-decoration:none;}
+  .lang a[aria-current]{background:#e6f4f4;color:#0d6e6e;}
+  @media (max-width:800px){.nav{position:relative;}.lang{position:absolute;top:9px;right:12px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="/en/" class="logo">
+      <img src="/icon.png" alt="TrinkRhythmus icon" onerror="this.style.display='none'">
+      Trink<span>Rhythmus</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="/benachrichtigungen.html" hreflang="de">Notifications (DE)</a></li>
+        <li><a href="/auszeiten.html" hreflang="de">Time-outs (DE)</a></li>
+        <li><a href="/know-how.html" hreflang="de">Know-how (DE)</a></li>
+        <li><a href="/faq.html" hreflang="de">FAQ (DE)</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="/en/downloads.html">Downloads</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><a href="/" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/en/" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ru/" hreflang="ru" lang="ru" title="Русский">RU</a></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Your drinking rhythm at a glance.</h1>
+      <p class="claim">TrinkRhythmus is the local Android app for easily logging your drinking habits and urine output. A shared timeline shows you when you drank – and when you went to the toilet.</p>
+      <div class="badges">
+        <span>🔒 100% local</span>
+        <span>👤 No account</span>
+        <span>☁️ No cloud</span>
+      </div>
+
+      <a href="/en/downloads.html" class="play-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" /></svg>
+        Go to the download page
+      </a>
+      <p class="cta-hint">Coming soon to the Google Play Store.</p>
+    </div>
+    <div>
+      <img class="hero-shot" src="/en/bilder/app-start.webp" width="520" height="1093" alt="Main screen of the TrinkRhythmus app with daily amount, timeline and entry buttons">
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="container">
+    <h2 class="section-title">What TrinkRhythmus can do</h2>
+    <p class="section-sub">Minimum effort, maximum overview. Everything you need for self-observation – without distractions.</p>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <h3>Shared timeline</h3>
+        <p>Drinks and urine on one time axis. Drinks at the top (bar height = amount), toilet visits at the bottom. See at a glance how they relate.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">👆</div>
+        <h3>One-tap logging</h3>
+        <p>Two favourite drinks and one urine button. A single tap is enough – a vibration and the updated timeline confirm it. No dialogs, no confirming.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <h3>100% local</h3>
+        <p>All data stays on your device. No account, no cloud, no transmission. No ads, no tracking, no advertising ID.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📄</div>
+        <h3>PDF report for your doctor</h3>
+        <p>Create a clear report with a daily overview, goal comparison and all entries – to print, share or take to your next doctor's appointment.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔔</div>
+        <h3>Reminders that think along</h3>
+        <p>Fixed times or intervals, just as you like. If you drink in good time, the next reminder is skipped automatically. <a href="/benachrichtigungen.html" hreflang="de">How notifications and skipping work (in German)</a></p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔕</div>
+        <h3>Religious time-outs</h3>
+        <p>If you wish, no reminders on Shabbat, on Jewish holidays and fast days, or during Islamic fasting. The times follow the position of the sun at your location. <a href="/auszeiten.html" hreflang="de">All time-outs at a glance (in German)</a></p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⭐</div>
+        <h3>TrinkRhythmus Plus</h3>
+        <p>Pay once, no subscription: widget with fill level, custom drinks, reminder plans, amounts per week and month, automatic backup and PDF reports for any period.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💡</div>
+        <h3>Know-how</h3>
+        <p>How much should I drink? How do I keep a bladder diary? <a href="/know-how.html" hreflang="de">All about drinking and the terms used in the app (in German)</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screenshots" id="screenshots">
+  <div class="container">
+    <h2 class="section-title">What it looks like</h2>
+    <p class="section-sub">Pictures from the app with sample data, currently shown in German. The app itself is also available in English. Swipe sideways and tap a picture to enlarge it.</p>
+    <div class="shots" tabindex="0" aria-label="Pictures from the app">
+      <figure>
+        <a href="/en/bilder/01-startbildschirm.webp"><img src="/en/bilder/01-startbildschirm.webp" width="720" height="1280" loading="lazy" alt="Main screen with daily amount, daily goal and timeline for drinks and toilet visits"></a>
+        <figcaption>Main screen</figcaption>
+      </figure>
+      <figure>
+        <a href="/en/bilder/02-getraenke.webp"><img src="/en/bilder/02-getraenke.webp" width="720" height="1280" loading="lazy" alt="Drink selection by group with adjustable amounts"></a>
+        <figcaption>Drink selection</figcaption>
+      </figure>
+      <figure>
+        <a href="/en/bilder/03-toilettengang.webp"><img src="/en/bilder/03-toilettengang.webp" width="720" height="1280" loading="lazy" alt="Logging a toilet visit with time, amount and colour"></a>
+        <figcaption>Toilet visit</figcaption>
+      </figure>
+      <figure>
+        <a href="/en/bilder/04-erinnerungen.webp"><img src="/en/bilder/04-erinnerungen.webp" width="720" height="1280" loading="lazy" alt="Settings for drinking reminders and skipping"></a>
+        <figcaption>Reminders</figcaption>
+      </figure>
+      <figure>
+        <a href="/en/bilder/05-auszeiten.webp"><img src="/en/bilder/05-auszeiten.webp" width="720" height="1280" loading="lazy" alt="Time-outs for Shabbat, Jewish holidays and Islamic fasting"></a>
+        <figcaption>Time-outs</figcaption>
+      </figure>
+      <figure>
+        <a href="/en/bilder/06-pdf-bericht.webp"><img src="/en/bilder/06-pdf-bericht.webp" width="720" height="1280" loading="lazy" alt="PDF report with daily overview, sample values"></a>
+        <figcaption>PDF report</figcaption>
+      </figure>
+      <figure>
+        <a href="/en/bilder/07-widget.webp"><img src="/en/bilder/07-widget.webp" width="720" height="1280" loading="lazy" alt="Home screen widget with a jug as fill level"></a>
+        <figcaption>Widget (Plus)</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="privacy" id="privacy">
+  <div class="container">
+    <h2 class="section-title">Your data stays with you.</h2>
+    <p class="section-sub">TrinkRhythmus is deliberately designed as a local app. There is no server that data is sent to. What you enter stays on your device.</p>
+    <div class="privacy-list">
+      <div class="privacy-item">
+        <div class="icon">🔒</div>
+        <div><strong>No cloud</strong><p>All entries are stored only locally, in a database on your device.</p></div>
+      </div>
+      <div class="privacy-item">
+        <div class="icon">🗑️</div>
+        <div><strong>Can be fully deleted</strong><p>You can delete your data completely at any time: in the app via “Reset to factory settings”, or without a trace by uninstalling it.</p></div>
+      </div>
+      <div class="privacy-item">
+        <div class="icon">👤</div>
+        <div><strong>No account</strong><p>No registration, no login, no email address needed. Just open the app and get started.</p></div>
+      </div>
+      <div class="privacy-item">
+        <div class="icon">📵</div>
+        <div><strong>No tracking</strong><p>No ads, no analytics services, no advertising ID. Your entries leave your device only if you export them yourself.</p></div>
+      </div>
+      <div class="privacy-item">
+        <div class="icon">📤</div>
+        <div><strong>Export only when you want it</strong><p>You create PDF reports and backup files yourself – using your device's system functions.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container">
+    <h2 class="section-title">Frequently asked questions</h2>
+    <div class="faq-list" style="margin-top:32px;">
+      <div class="faq-item">
+        <h3>Is TrinkRhythmus a medical device?</h3>
+        <p>No. The app is for personal self-observation and does not replace medical advice, diagnosis or treatment. It does not make diagnoses or give treatment recommendations.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does the app cost anything?</h3>
+        <p>Downloading and the basic features are free. Additional features are available as an optional one-time purchase, “TrinkRhythmus Plus”, via Google Play, with no subscription.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Where is my data stored?</h3>
+        <p>Only locally on your Android device. There is no transmission to servers, no cloud synchronisation and no user account.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What permissions does the app need?</h3>
+        <p>Notifications for the optional drinking reminders. Your approximate location only if you switch on quiet times for Shabbat or religious holidays and fast days – it stays on your device. No camera, microphone or contacts permissions.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I back up my data?</h3>
+        <p>Yes. Under “Settings → Data → Back up data” you create a backup file, and you can load it again later via “Restore data”. If you are changing devices, back up your data first.</p>
+      </div>
+      <p style="text-align:center;margin-top:28px;font-weight:600;"><a href="/faq.html" hreflang="de">All questions and answers (in German)</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="social" id="social">
+  <div class="container">
+    <h2 class="section-title">Stay up to date</h2>
+    <p class="section-sub">News about the app is on Instagram, Facebook and Telegram – on Telegram in German, Russian and English.</p>
+    <div class="social-links">
+      <a href="https://instagram.com/trinkrhythmus" target="_blank" rel="noopener"><span aria-hidden="true">📸</span> Instagram</a>
+      <a href="https://facebook.com/trinkrhythmus" target="_blank" rel="noopener"><span aria-hidden="true">👍</span> Facebook</a>
+      <a href="https://t.me/trinkrhythmus" target="_blank" rel="noopener"><span aria-hidden="true">✈️</span> Telegram (Deutsch)</a>
+      <a href="https://t.me/trinkrhythmus_ru" hreflang="ru" target="_blank" rel="noopener"><span aria-hidden="true">✈️</span> Telegram (Русский)</a>
+      <a href="https://t.me/trinkrhythmus_en" hreflang="en" target="_blank" rel="noopener"><span aria-hidden="true">✈️</span> Telegram (English)</a>
+      <a href="mailto:kontakt@trinkrhythmus.com"><span aria-hidden="true">✉️</span> kontakt@trinkrhythmus.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TrinkRhythmus</div>
+      <p>The local Android app for easily logging your drinking habits and urine output. 100% offline, no account, no cloud.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="/en/">Home</a></li>
+        <li><a href="/benachrichtigungen.html" hreflang="de">Notifications (in German)</a></li>
+        <li><a href="/auszeiten.html" hreflang="de">Religious time-outs (in German)</a></li>
+        <li><a href="/know-how.html" hreflang="de">Know-how (in German)</a></li>
+        <li><a href="/faq.html" hreflang="de">FAQ (in German)</a></li>
+        <li><a href="/handbuch.html" hreflang="de">Manual (in German)</a></li>
+        <li><a href="/en/downloads.html">Downloads</a></li>
+        <li><a href="/historie.html" hreflang="de">Version history (in German)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/impressum.html" hreflang="de">Imprint (in German)</a></li>
+        <li><a href="/datenschutz.html" hreflang="de">Privacy (in German)</a></li>
+        <li><a href="/nutzungsbedingungen.html" hreflang="de">Terms of use (in German)</a></li>
+        <li><a href="/medizinischer-hinweis.html" hreflang="de">Medical disclaimer (in German)</a></li>
+        <li><a href="mailto:kontakt@trinkrhythmus.com">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow us</h4>
+      <ul>
+        <li><a href="https://instagram.com/trinkrhythmus" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://facebook.com/trinkrhythmus" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://t.me/trinkrhythmus" target="_blank" rel="noopener">Telegram (Deutsch)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_ru" hreflang="ru" target="_blank" rel="noopener">Telegram (Русский)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_en" hreflang="en" target="_blank" rel="noopener">Telegram (English)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TrinkRhythmus · Oleg Borodin · <!-- Produktversion = App-Version. Neue App-Version: Nummer übernehmen, Suffix entfernen. Änderung nur an der Webseite: Suffix um 1 erhöhen (-1, -2, …). Immer auch in en/index.html und ru/index.html ändern --><a href="/historie.html" hreflang="de" style="color:inherit">Version 1.7.91-3 “Schneur” (in German)</a>
+  </div>
+</footer>
+
+<!-- Android Download Banner -->
+<div id="android-banner" class="android-banner">
+  <div class="banner-content">
+    <img src="/icon.png" alt="App icon" class="banner-icon" onerror="this.style.display='none'">
+    <div class="banner-text">
+      <strong>TrinkRhythmus</strong>
+      <span>For your Android device</span>
+    </div>
+    <a href="/en/downloads.html" class="banner-btn">Learn more</a>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    var isAndroid = /android/i.test(navigator.userAgent);
+    if (isAndroid) {
+      document.getElementById("android-banner").classList.add("show");
+    }
+  });
+</script>
+
+</body>
+</html>

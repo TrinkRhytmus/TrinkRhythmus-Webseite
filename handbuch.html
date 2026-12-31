@@ -129,6 +129,12 @@
     .note,.warn{padding:3mm 5mm;margin:4mm 0;print-color-adjust:exact;} .plus,th,.cover .band{print-color-adjust:exact;}
     .scroll,.warn,.note{overflow:hidden;}
   }
+  /* Sprachumschalter */
+  .lang{display:flex;gap:4px;flex-shrink:0;}
+  .lang a{font-size:13px;font-weight:600;color:var(--muted,#5a5a5a);padding:4px 8px;border-radius:6px;margin:0;}
+  .lang a:hover{color:#0d6e6e;text-decoration:none;}
+  .lang a[aria-current]{background:#e6f4f4;color:#0d6e6e;}
+  @media (max-width:800px){.nav{position:relative;}.lang{position:absolute;top:9px;right:12px;}}
 </style>
 </head>
 <body>
@@ -149,6 +155,7 @@
         <li><a href="downloads.html">Downloads</a></li>
       </ul>
     </nav>
+    <div class="lang" role="group" aria-label="Sprache"><a href="/handbuch.html" hreflang="de" lang="de" title="Deutsch" aria-current="true">DE</a><a href="/en/" hreflang="en" lang="en" title="English">EN</a><a href="/ru/" hreflang="ru" lang="ru" title="Русский">RU</a></div>
   </div>
 </header>
 

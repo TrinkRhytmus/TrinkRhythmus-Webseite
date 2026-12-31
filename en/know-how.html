@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Know-how – TrinkRhythmus</title>
+<meta name="description" content="About how much to drink, drinking logs and bladder diaries, plus the terms used in TrinkRhythmus.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="de" href="https://trinkrhythmus.com/know-how">
+<link rel="alternate" hreflang="en" href="https://trinkrhythmus.com/en/know-how">
+<link rel="alternate" hreflang="ru" href="https://trinkrhythmus.com/ru/know-how">
+<link rel="alternate" hreflang="x-default" href="https://trinkrhythmus.com/en/know-how">
+<style>
+  :root{--accent:#0d6e6e;--accent-light:#e6f4f4;--text:#1c1c1c;--muted:#5a5a5a;--border:#e0e0e0;--orange:#d97706;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.7;background:#fafbfc;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+  .logo{font-size:18px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px;}
+  .logo img{height:28px;width:auto;}
+  .logo span{color:var(--text);}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:14px;flex-wrap:wrap;}
+  nav a{color:var(--muted);font-weight:500;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+  nav a.active{color:var(--accent);font-weight:600;}
+
+  main{max-width:900px;margin:0 auto;padding:60px 20px 80px;}
+  h1{font-size:34px;color:var(--accent);margin-bottom:8px;}
+  .subtitle{color:var(--muted);font-size:16px;margin-bottom:48px;}
+
+  .download-section{margin-bottom:48px;}
+  .download-section h2{font-size:18px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--accent-light);}
+
+  .download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .download-card{
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:24px;display:flex;gap:16px;align-items:flex-start;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .download-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06);}
+  .download-icon{
+    width:48px;height:48px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .download-icon.pdf{background:#fde8e8;color:#b91c1c;}
+  .download-icon.doc{background:var(--accent-light);color:var(--accent);}
+  .download-icon.legal{background:#fef3e2;color:var(--orange);}
+  .download-body{flex:1;min-width:0;}
+  .download-title{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px;}
+  .download-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+  .download-btn{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600;
+    transition:background .15s;
+  }
+  .download-btn:hover{background:#0a4f4f;text-decoration:none;}
+
+  .info-box{
+    background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:8px;padding:20px 24px;margin-top:40px;font-size:14px;color:var(--muted);
+  }
+  .info-box strong{color:var(--text);}
+
+  footer{background:#0a2f2f;color:#9fb8b8;padding:48px 20px 80px;font-size:14px;}
+  .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;}
+  .footer-brand{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px;}
+  .footer-inner p{font-size:13px;line-height:1.6;}
+  .footer-col h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600;}
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:10px;}
+  .footer-col a{color:#9fb8b8;font-size:13px;}
+  .footer-col a:hover{color:#fff;text-decoration:none;}
+  .footer-bottom{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid #1e4444;font-size:12px;text-align:center;}
+
+  @media (max-width:700px){
+    .download-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;gap:32px;}
+    nav ul{gap:16px;font-size:13px;}
+    main{padding:40px 20px 60px;}
+    h1{font-size:26px;}
+  }
+
+  h2{font-size:24px;margin:44px 0 12px;color:var(--text);line-height:1.3;}
+  h3{font-size:17px;margin:26px 0 8px;color:var(--accent);}
+  main p,main li{font-size:16px;} main p{margin-bottom:14px;}
+  main ul,main ol{margin:0 0 18px 24px;} main li{margin-bottom:8px;}
+  .toc{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:12px;}
+  .toc ul{margin:6px 0 0 20px;} .toc li{margin-bottom:4px;font-size:15px;}
+  .note{background:var(--accent-light);border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .warn{background:#fdf3e3;border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .note p:last-child,.warn p:last-child{margin-bottom:0;}
+  .scroll{overflow-x:auto;margin-bottom:20px;}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:15px;}
+  th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--accent-light);}
+  details{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px;}
+  summary{font-weight:700;cursor:pointer;font-size:16px;}
+  details p{margin:10px 0 0;color:var(--muted);}
+  h2,h3,details{scroll-margin-top:110px;}
+  @media (max-width:800px){
+    .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px;}
+    .nav nav{overflow-x:auto;}
+    .nav nav ul{flex-wrap:nowrap;white-space:nowrap;gap:18px;padding-bottom:4px;}
+  }
+  /* Sprachumschalter */
+  .lang{display:flex;gap:4px;flex-shrink:0;}
+  .lang a{font-size:13px;font-weight:600;color:var(--muted,#5a5a5a);padding:4px 8px;border-radius:6px;margin:0;}
+  .lang a:hover{color:#0d6e6e;text-decoration:none;}
+  .lang a[aria-current]{background:#e6f4f4;color:#0d6e6e;}
+  @media (max-width:800px){.nav{position:relative;}.lang{position:absolute;top:9px;right:12px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="/en/" class="logo">
+      <img src="/icon.png" alt="" onerror="this.style.display='none'">
+      Trink<span>Rhythmus</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="/en/">Home</a></li>
+        <li><a href="/en/benachrichtigungen.html">Notifications</a></li>
+        <li><a href="/en/auszeiten.html">Time-outs</a></li>
+        <li><a href="/en/know-how.html" class="active">Know-how</a></li>
+        <li><a href="/en/faq.html">FAQ</a></li>
+        <li><a href="/en/downloads.html">Downloads</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><a href="/know-how.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/en/know-how.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/ru/know-how.html" hreflang="ru" lang="ru" title="Русский">RU</a></div>
+  </div>
+</header>
+
+<main>
+  <h1>Know-how</h1>
+  <p class="subtitle">Useful facts about drinking, keeping a log and the terms used in the app.</p>
+
+  <div class="toc"><strong>On this page</strong><ul>
+    <li><a href="#menge">How much should I drink?</a></li>
+    <li><a href="#blasentagebuch">What is a bladder diary?</a></li>
+    <li><a href="#fuehren">How to keep one with TrinkRhythmus</a></li>
+    <li><a href="#auswerten">Reading entries correctly</a></li>
+    <li><a href="#arzt">When you need medical advice</a></li>
+    <li><a href="#begriffe">Terms explained briefly</a></li></ul></div>
+
+  <h2 id="menge">How much should I drink?</h2>
+  <p>As a guide for healthy adults, the German Nutrition Society (DGE) gives around <strong>1.5 litres a day</strong>, spread over the day. In hot weather, during sport or with heavy physical work, you may need considerably more. Water and other unsweetened drinks are best.</p>
+  <p>TrinkRhythmus starts with a daily goal of 2,000 ml. This is only a default setting, not a recommendation. You can change it under “Settings → Daily goal”.</p>
+  <div class="warn"><p><strong>Important:</strong> With heart, kidney or liver disease and with some medicines, a different amount may be necessary. In that case, follow what your doctor has specified. Enter that value as your daily goal.</p></div>
+
+  <h2 id="blasentagebuch">What is a bladder diary?</h2>
+  <p>In a bladder diary you record when and how much you drink and when you go to the toilet. It is also called a frequency-volume chart, voiding diary or toilet diary. Doctors often ask for one because nobody can reliably remember such details.</p>
+  <p>Your doctor's practice will tell you how long to keep it. Depending on the practice, this is between two days and two weeks.</p>
+
+  <h2 id="fuehren">How to keep one with TrinkRhythmus</h2>
+  <ol>
+    <li><strong>Ask first:</strong> Check with the practice how many days and which details they need.</li>
+    <li><strong>Carry on as normal:</strong> Drink as you always do, otherwise the log will not show your everyday life.</li>
+    <li><strong>Log it straight away:</strong> One tap is enough. If you forgot something, add it later with the correct time.</li>
+    <li><strong>At night too:</strong> Log toilet visits during the night as well.</li>
+    <li><strong>Take the report with you:</strong> Create a PDF report under “Settings → Data”. The free version covers the last 7 days.</li>
+  </ol>
+  <p><strong>What the app does not record:</strong> how strong the urge to urinate is, unintended urine leakage and the exact measured amount of urine in millilitres. If your doctor needs these details, note them down as well or use the practice's own form.</p>
+
+  <h2 id="auswerten">Reading entries correctly</h2>
+  <ul>
+    <li><strong>Look at several days:</strong> A single day says little.</li>
+    <li><strong>Allow for gaps:</strong> A forgotten entry makes intervals look longer than they were.</li>
+    <li><strong>Not proof:</strong> If a toilet visit soon follows a drink, the drink is not necessarily the cause. Food, medicines, sweating, sleep and habit also play a part.</li>
+  </ul>
+
+  <h2 id="arzt">When you need medical advice</h2>
+  <p>See a doctor if you notice blood in your urine, have pain or burning when urinating, leak urine unintentionally, or if your thirst or toilet visits change noticeably for no apparent reason.</p>
+  <p><strong>Get help immediately</strong> if you cannot urinate despite a strong urge, or if you also have a fever, chills or severe pain in your side.</p>
+
+  <h2 id="begriffe">Terms explained briefly</h2>
+  <div class="scroll"><table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td><strong>Timeline</strong></td><td>Time axis of one day: drinks at the top, toilet visits at the bottom.</td></tr>
+    <tr><td><strong>Daily goal</strong></td><td>The amount you want to drink in one day.</td></tr>
+    <tr><td><strong>Time to toilet</strong></td><td>Time from a drink to the next logged toilet visit. Example: coffee at 9:00, toilet at 10:20, so 1 hour 20 minutes. You can read it from the timeline; the app does not show it as a separate value.</td></tr>
+    <tr><td><strong>Skipping</strong></td><td>You drink in good time and the next reminder does not appear. <a href="/en/benachrichtigungen.html#aussetzen">More about this</a></td></tr>
+    <tr><td><strong>Time-out</strong></td><td>A period without reminders, for example on Shabbat or during Ramadan. <a href="/en/auszeiten.html">More about this</a></td></tr>
+    <tr><td><strong>Streak</strong></td><td>Days in a row with at least one entry. Time-outs do not break it.</td></tr>
+    <tr><td><strong>Micturition</strong></td><td>Medical term for urinating.</td></tr>
+  </table></div>
+
+  <div class="note"><p>This page offers general information and does not replace medical advice. See also the <a href="/medizinischer-hinweis.html" hreflang="de">medical disclaimer (in German)</a>.</p></div>
+  <h3>Sources (in German)</h3>
+  <ul>
+    <li><a href="https://www.hspv.nrw.de/fileadmin/News/PDF-Dateien/DGE_Flyer_Wasser_Trinken.pdf">DGE: <span lang="de">Wasser trinken – fit bleiben</span> (PDF)</a></li>
+    <li><a href="https://www.verbraucherzentrale.de/wissen/lebensmittel/gesund-ernaehren/wie-viel-sollte-man-am-tag-trinken-24202"><span lang="de">Verbraucherzentrale: Wie viel sollte man am Tag trinken?</span></a></li>
+    <li><a href="https://www.apotheken-umschau.de/krankheiten-symptome/nieren-und-harnwegserkrankungen/so-fuehren-sie-ein-toiletten-tagebuch-831023.html"><span lang="de">Apotheken Umschau: So führen Sie ein Toiletten-Tagebuch</span></a></li>
+    <li><a href="https://www.pflege.de/krankheiten/inkontinenz/miktionsprotokoll/"><span lang="de">pflege.de: Miktionsprotokoll und Trinkprotokoll</span></a></li>
+  </ul>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TrinkRhythmus</div>
+      <p>The local Android app for easily logging your drinking habits and urine output. 100% offline, no account, no cloud.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="/en/">Home</a></li>
+        <li><a href="/en/benachrichtigungen.html">Notifications</a></li>
+        <li><a href="/en/auszeiten.html">Religious time-outs</a></li>
+        <li><a href="/en/know-how.html">Know-how</a></li>
+        <li><a href="/en/faq.html">FAQ</a></li>
+        <li><a href="/en/handbuch.html">Manual</a></li>
+        <li><a href="/en/downloads.html">Downloads</a></li>
+        <li><a href="/historie.html" hreflang="de">Version history (in German)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/impressum.html" hreflang="de">Imprint (in German)</a></li>
+        <li><a href="/datenschutz.html" hreflang="de">Privacy (in German)</a></li>
+        <li><a href="/nutzungsbedingungen.html" hreflang="de">Terms of use (in German)</a></li>
+        <li><a href="/medizinischer-hinweis.html" hreflang="de">Medical disclaimer (in German)</a></li>
+        <li><a href="mailto:kontakt@trinkrhythmus.com">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow us</h4>
+      <ul>
+        <li><a href="https://instagram.com/trinkrhythmus" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://facebook.com/trinkrhythmus" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://t.me/trinkrhythmus" target="_blank" rel="noopener">Telegram (Deutsch)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_ru" hreflang="ru" target="_blank" rel="noopener">Telegram (Русский)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_en" hreflang="en" target="_blank" rel="noopener">Telegram (English)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TrinkRhythmus · Oleg Borodin
+  </div>
+</footer>
+
+</body>
+</html>

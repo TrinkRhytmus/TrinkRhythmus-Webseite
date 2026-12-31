@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Руководство пользователя – TrinkRhythmus</title>
+<meta name="description" content="Руководство по приложению TrinkRhythmus: записи, напоминания, перерывы, PDF-отчёт, Plus и резервная копия шаг за шагом.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="de" href="https://trinkrhythmus.com/handbuch">
+<link rel="alternate" hreflang="en" href="https://trinkrhythmus.com/en/handbuch">
+<link rel="alternate" hreflang="ru" href="https://trinkrhythmus.com/ru/handbuch">
+<link rel="alternate" hreflang="x-default" href="https://trinkrhythmus.com/en/handbuch">
+<style>
+  :root{--accent:#0d6e6e;--accent-light:#e6f4f4;--text:#1c1c1c;--muted:#5a5a5a;--border:#e0e0e0;--orange:#d97706;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.7;background:#fafbfc;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+  .logo{font-size:18px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px;}
+  .logo img{height:28px;width:auto;}
+  .logo span{color:var(--text);}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:14px;flex-wrap:wrap;}
+  nav a{color:var(--muted);font-weight:500;}
+  nav a:hover{color:var(--accent);text-decoration:none;}
+  nav a.active{color:var(--accent);font-weight:600;}
+
+  main{max-width:900px;margin:0 auto;padding:60px 20px 80px;}
+  h1{font-size:34px;color:var(--accent);margin-bottom:8px;}
+  .subtitle{color:var(--muted);font-size:16px;margin-bottom:48px;}
+
+  .download-section{margin-bottom:48px;}
+  .download-section h2{font-size:18px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--accent-light);}
+
+  .download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .download-card{
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:24px;display:flex;gap:16px;align-items:flex-start;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .download-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06);}
+  .download-icon{
+    width:48px;height:48px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .download-icon.pdf{background:#fde8e8;color:#b91c1c;}
+  .download-icon.doc{background:var(--accent-light);color:var(--accent);}
+  .download-icon.legal{background:#fef3e2;color:var(--orange);}
+  .download-body{flex:1;min-width:0;}
+  .download-title{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px;}
+  .download-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+  .download-btn{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600;
+    transition:background .15s;
+  }
+  .download-btn:hover{background:#0a4f4f;text-decoration:none;}
+
+  .info-box{
+    background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:8px;padding:20px 24px;margin-top:40px;font-size:14px;color:var(--muted);
+  }
+  .info-box strong{color:var(--text);}
+
+  footer{background:#0a2f2f;color:#9fb8b8;padding:48px 20px 80px;font-size:14px;}
+  .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;}
+  .footer-brand{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px;}
+  .footer-inner p{font-size:13px;line-height:1.6;}
+  .footer-col h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600;}
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:10px;}
+  .footer-col a{color:#9fb8b8;font-size:13px;}
+  .footer-col a:hover{color:#fff;text-decoration:none;}
+  .footer-bottom{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid #1e4444;font-size:12px;text-align:center;}
+
+  @media (max-width:700px){
+    .download-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;gap:32px;}
+    nav ul{gap:16px;font-size:13px;}
+    main{padding:40px 20px 60px;}
+    h1{font-size:26px;}
+  }
+
+  h2{font-size:24px;margin:44px 0 12px;color:var(--text);line-height:1.3;}
+  h3{font-size:17px;margin:26px 0 8px;color:var(--accent);}
+  main p,main li{font-size:16px;} main p{margin-bottom:14px;}
+  main ul,main ol{margin:0 0 18px 24px;} main li{margin-bottom:8px;}
+  .toc{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:12px;}
+  .toc ul{margin:6px 0 0 20px;} .toc li{margin-bottom:4px;font-size:15px;}
+  .note{background:var(--accent-light);border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .warn{background:#fdf3e3;border-radius:10px;padding:18px 22px;margin:20px 0;}
+  .note p:last-child,.warn p:last-child{margin-bottom:0;}
+  .scroll{overflow-x:auto;margin-bottom:20px;}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:15px;}
+  th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--accent-light);}
+  details{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px;}
+  summary{font-weight:700;cursor:pointer;font-size:16px;}
+  details p{margin:10px 0 0;color:var(--muted);}
+  h2,h3,details,.kap{scroll-margin-top:110px;}
+  @media (max-width:800px){
+    .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px;}
+    .nav nav{overflow-x:auto;}
+    .nav nav ul{flex-wrap:nowrap;white-space:nowrap;gap:18px;padding-bottom:4px;}
+  }
+
+  .shot{margin:6px 0 18px;} .shot img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:14px;}
+  .shot figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px;}
+  .shot.right{float:right;clear:right;width:250px;margin:6px 0 18px 28px;} .shot.wide{width:330px;}
+  .kap{clear:both;} .kap::after{content:"";display:block;clear:both;}
+  .plus{display:inline-block;background:#fdf3e3;color:#9a5200;font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;vertical-align:middle;}
+  .cover{display:none;} .seite{display:none;}
+  .toc ol{margin:6px 0 0 24px;} .toc li{margin-bottom:4px;font-size:15px;}
+  main table{overflow-wrap:anywhere;}
+  @media screen and (max-width:700px){.shot.right{float:none;width:min(260px,100%);margin:6px auto 18px;} .shot.wide{width:100%;}}
+  @media print{
+    header,body>footer,.dl{display:none!important;}
+    body{background:#fff;line-height:1.5;} main{max-width:none;padding:0;}
+    main>h1,main>.subtitle{display:none;}
+    .cover{display:block;position:relative;break-after:page;}
+    .cover .band{background:#0d6e6e;color:#fff;border-radius:6mm;padding:22mm 14mm;margin-top:20mm;}
+    .cover h1{display:block;color:#fff;font-size:32pt;margin:0 0 4mm;} .cover .band p{font-size:14pt;margin:0;}
+    .cover img{width:26mm;height:26mm;border-radius:5mm;margin-bottom:8mm;background:#fff;}
+    .cover dl{margin-top:14mm;font-size:11.5pt;} .cover dt{font-weight:700;float:left;width:34mm;clear:left;} .cover dd{margin:0 0 2.5mm 34mm;}
+    .toc{border:0;padding:0;break-after:page;} .toc strong{font-size:20pt;color:#0d6e6e;}
+    .toc ol{margin:6mm 0 0 9mm;} .toc li{font-size:12pt;margin-bottom:3mm;} .toc a{color:#1c1c1c;}
+    .seite{display:inline;float:right;}
+    main p,main li{font-size:11pt;} main p{margin-bottom:3mm;} main li{margin-bottom:1.6mm;} table{font-size:10pt;}
+    h2{font-size:18pt;margin:0 0 4mm;color:#0d6e6e;break-after:avoid;} h3{font-size:12.5pt;margin:5mm 0 2mm;color:#1c1c1c;break-after:avoid;}
+    .kap{margin:0;} .kap:not(.neu){margin-top:12mm;} #ueberblick{margin-top:0;} .neu{break-before:page;} #einstellungen .shot{width:42mm;} #bericht .shot{width:52mm;} main table{margin:0;overflow-wrap:normal;} main td,main th{padding:1.6mm 2.5mm;}
+    .shot.right{width:52mm;margin:1mm 0 5mm 7mm;} .shot.wide{width:70mm;} .shot,.note,.warn,tr,li{break-inside:avoid;}
+    .note,.warn{padding:3mm 5mm;margin:4mm 0;print-color-adjust:exact;} .plus,th,.cover .band{print-color-adjust:exact;}
+    .scroll,.warn,.note{overflow:hidden;}
+  }
+  /* Sprachumschalter */
+  .lang{display:flex;gap:4px;flex-shrink:0;}
+  .lang a{font-size:13px;font-weight:600;color:var(--muted,#5a5a5a);padding:4px 8px;border-radius:6px;margin:0;}
+  .lang a:hover{color:#0d6e6e;text-decoration:none;}
+  .lang a[aria-current]{background:#e6f4f4;color:#0d6e6e;}
+  @media (max-width:800px){.nav{position:relative;}.lang{position:absolute;top:9px;right:12px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="/ru/" class="logo">
+      <img src="/icon.png" alt="" onerror="this.style.display='none'">
+      Trink<span>Rhythmus</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="/ru/">Главная</a></li>
+        <li><a href="/ru/benachrichtigungen.html">Уведомления</a></li>
+        <li><a href="/ru/auszeiten.html">Перерывы</a></li>
+        <li><a href="/ru/know-how.html">Полезные знания</a></li>
+        <li><a href="/ru/faq.html">Вопросы</a></li>
+        <li><a href="/ru/downloads.html">Загрузки</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Язык"><a href="/handbuch.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/en/handbuch.html" hreflang="en" lang="en" title="English">EN</a><a href="/ru/handbuch.html" hreflang="ru" lang="ru" title="Русский" aria-current="true">RU</a></div>
+  </div>
+</header>
+
+<main>
+  <div class="cover"><div class="band"><img src="/icon.png" alt=""><h1>TrinkRhythmus</h1><p>Руководство пользователя</p></div>
+    <dl><dt>Версия</dt><dd>1.7.91 «Schneur»</dd><dt>По состоянию на</dt><dd>29 декабря 2026 г.</dd><dt>Устройства</dt><dd>Android 8.1 или новее</dd><dt>Разработчик</dt><dd>Oleg Borodin</dd><dt>Контакты</dt><dd>kontakt@trinkrhythmus.com</dd><dt>Сайт</dt><dd>trinkrhythmus.com</dd></dl></div>
+  <h1>Руководство пользователя</h1>
+  <p class="subtitle">Для версии 1.7.91 «Schneur». По состоянию на 29 декабря 2026 г. На снимках пока показана немецкая версия приложения.</p>
+  <p class="dl"><a class="download-btn" href="/docs/TrinkRhythmusBedienungshandbuch.pdf">Скачать PDF (на немецком)</a></p>
+  <div class="toc"><strong>Содержание</strong><ol>
+    <li><a href="#ueberblick">Что такое TrinkRhythmus</a><span class="seite" data-k="ueberblick"></span></li>
+    <li><a href="#start">Установка и запуск</a><span class="seite" data-k="start"></span></li>
+    <li><a href="#startbildschirm">Главный экран</a><span class="seite" data-k="startbildschirm"></span></li>
+    <li><a href="#getraenke">Запись напитков</a><span class="seite" data-k="getraenke"></span></li>
+    <li><a href="#toilette">Запись похода в туалет</a><span class="seite" data-k="toilette"></span></li>
+    <li><a href="#bearbeiten">Изменение, удаление и добавление записей задним числом</a><span class="seite" data-k="bearbeiten"></span></li>
+    <li><a href="#ziel">Дневная цель и награды</a><span class="seite" data-k="ziel"></span></li>
+    <li><a href="#erinnerungen">Напоминания</a><span class="seite" data-k="erinnerungen"></span></li>
+    <li><a href="#auszeiten">Перерывы</a><span class="seite" data-k="auszeiten"></span></li>
+    <li><a href="#bericht">PDF-отчёт</a><span class="seite" data-k="bericht"></span></li>
+    <li><a href="#plus">TrinkRhythmus Plus</a><span class="seite" data-k="plus"></span></li>
+    <li><a href="#sichern">Резервная копия и смена телефона</a><span class="seite" data-k="sichern"></span></li>
+    <li><a href="#einstellungen">Обзор всех настроек</a><span class="seite" data-k="einstellungen"></span></li>
+    <li><a href="#hilfe">Решение проблем</a><span class="seite" data-k="hilfe"></span></li>
+  </ol></div>
+  <section class="kap" id="ueberblick">
+  <h2>1. Что такое TrinkRhythmus</h2>
+<p>TrinkRhythmus фиксирует, когда и сколько вы пьёте и когда ходите в туалет. И то и другое видно на общей <strong>шкале времени</strong>.</p>
+<p>Все записи остаются на вашем устройстве. Нет ни аккаунта, ни облака, ни рекламы, ни слежки.</p>
+<div class="warn"><p><strong>Не медицинское изделие:</strong> приложение предназначено для личного самонаблюдения. Оно не ставит диагнозов и не заменяет консультацию врача.</p></div>
+<h3>Бесплатно и Plus</h3>
+<p>Основные функции бесплатны. Функции со знаком <span class="plus">Plus</span> входят в TrinkRhythmus Plus – добровольную разовую покупку без подписки. Подробнее в <a href="#plus">главе 11</a>.</p>
+  </section>
+  <section class="kap" id="start">
+  <h2>2. Установка и запуск</h2>
+<div class="note"><p><strong>Примечание:</strong> до выхода в Google Play (запланирован на январь 2027 года) установить приложение могут только приглашённые тестировщики. Если вы тестировщик, используйте ссылку из приглашения.</p></div>
+<ol>
+<li>Найдите «TrinkRhythmus» в Google Play и нажмите <strong>Установить</strong>. Нужен Android 8.1 или новее.</li>
+<li>Откройте приложение. Сначала появится <strong>«Конфиденциальность и согласие»</strong>. Там можно прочитать политику конфиденциальности и медицинское предупреждение.</li>
+<li>Нажмите <strong>«Согласен»</strong>. Без согласия пользоваться приложением нельзя.</li>
+<li>Выберите <strong>«Начать заново»</strong> или, если вы переходите с другого телефона, <strong>«Восстановить копию»</strong>.</li>
+</ol>
+<p>Язык меняется в разделе <strong>Настройки → Язык</strong>. Доступны немецкий, английский и русский.</p>
+  </section>
+  <section class="kap neu" id="startbildschirm">
+  <h2>3. Главный экран</h2><figure class="shot right"><img src="/ru/bilder/hb-start.webp" width="540" height="1135" alt="Главный экран: объём за день, прогресс, шкала времени и четыре кнопки"><figcaption>Главный экран</figcaption></figure>
+<p>Сверху вниз вы видите:</p>
+<ul>
+<li><strong>Выпито сегодня</strong> и <strong>Мочеиспускание сегодня</strong>. Касание объёма выпитого открывает ваши награды.</li>
+<li><strong>Дневная цель</strong> с полосой прогресса. Проведите по карточке в сторону, чтобы увидеть последние 7 и 30 дней.</li>
+<li><strong>Шкала времени</strong> выбранного дня.</li>
+<li><strong>Два избранных напитка</strong> для быстрой записи, изначально вода и кофе.</li>
+<li><strong>«+ Напиток»</strong> для всех остальных напитков и <strong>«+ Моча»</strong> для похода в туалет.</li>
+</ul>
+<p>Вверху справа находятся «Поделиться», чтобы порекомендовать приложение, настройки и выпитый объём за неделю и месяц <span class="plus">Plus</span></p>
+<h3>Как читать шкалу времени</h3>
+<ul>
+<li><strong>Столбики вверху:</strong> напитки. Чем выше, тем больше объём. Цвет обозначает вид напитка.</li>
+<li><strong>Треугольники внизу:</strong> походы в туалет. Размер показывает объём, цвет – цвет мочи. Без этих данных треугольник средний и серый.</li>
+<li><strong>Колокольчики:</strong> напоминания. Цветной – запланировано, серый – прошло, перечёркнутый – не придёт или не пришло.</li>
+<li><strong>Красная линия:</strong> текущее время.</li>
+</ul>
+<h3>Управление шкалой времени</h3>
+<div class="scroll"><table>
+<tr><th>Жест</th><th>Действие</th></tr>
+<tr><td>Касание</td><td>Открывает список всех записей за день</td></tr>
+<tr><td>Провести одним пальцем</td><td>Переключает день: вправо – к предыдущему. Если вид увеличен, сдвигает его.</td></tr>
+<tr><td>Развести два пальца</td><td>Увеличивает вплоть до трёх часов. «Сбросить» снова показывает весь день.</td></tr>
+<tr><td>Стрелки рядом с датой</td><td>На день назад или вперёд</td></tr>
+<tr><td>Значок фильтра</td><td>Показывает только одну группу напитков, например «Кофе и чай»</td></tr>
+</table></div>
+  </section>
+  <section class="kap neu" id="getraenke">
+  <h2>4. Запись напитков</h2><figure class="shot right"><img src="/ru/bilder/hb-getraenke.webp" width="540" height="1096" alt="Выбор напитка: группы, объёмы и звёздочки избранного"><figcaption>Выбор напитка</figcaption></figure>
+<h3>Одним касанием</h3>
+<p>Нажмите на избранный напиток на главном экране. Он сразу записывается с текущим временем.</p>
+<h3>Из списка</h3>
+<ol>
+<li>Нажмите <strong>«+ Напиток»</strong>.</li>
+<li>При необходимости задайте объём кнопками <strong>−</strong> и <strong>+</strong>. Приложение запомнит его на следующий раз.</li>
+<li>Нажмите на напиток. Он записан, и вы снова на главном экране.</li>
+</ol>
+<p>Вверху можно отсортировать список по группам, по алфавиту, по частоте или по недавнему использованию.</p>
+<h3>Как изменить избранное</h3>
+<p>Нажмите в списке на <strong>звёздочку</strong> напитка и выберите «Как Избранное 1» или «Как Избранное 2».</p>
+<h3>Свои напитки <span class="plus">Plus</span></h3>
+<p>Через «+ Свой напиток» можно создать до пяти напитков с названием, категорией и цветом. Значок карандаша позволяет изменить или удалить их. Старые записи при этом сохраняются.</p>
+  </section>
+  <section class="kap" id="toilette">
+  <h2>5. Запись похода в туалет</h2><figure class="shot right"><img src="/ru/bilder/hb-toilette.webp" width="600" height="824" alt="Окно «Запись мочи»: время, объём и цвет"><figcaption>Указание объёма и цвета</figcaption></figure>
+<ul>
+<li><strong>Короткое касание «+ Моча»:</strong> поход в туалет сразу записывается без дополнительных данных.</li>
+<li><strong>Удерживайте «+ Моча»:</strong> откроется окно, где можно изменить время и, если хотите, выбрать объём и цвет. Затем нажмите «Сохранить».</li>
+</ul>
+<div class="warn"><p>При крови в моче, боли или если необычный цвет сохраняется, обратитесь к врачу. Приложение не оценивает введённые данные.</p></div>
+  </section>
+  <section class="kap" id="bearbeiten">
+  <h2>6. Изменение, удаление и добавление записей задним числом</h2>
+<p>Нажмите на шкалу времени. Откроется список <strong>«Записи»</strong>, новые – сверху.</p>
+<ul>
+<li><strong>Изменить:</strong> нажмите на запись, поправьте дату, время или объём и нажмите «Сохранить».</li>
+<li><strong>Удалить:</strong> нажмите на запись, затем «Удалить». Подтверждение не запрашивается.</li>
+<li><strong>Добавить задним числом:</strong> нажмите на <strong>значок плюса</strong>, выберите напиток или мочу и укажите дату и время. Записи на будущее невозможны.</li>
+<li><strong>Фильтр:</strong> через значок фильтра можно выбрать группу напитков или скрыть записи мочеиспускания.</li>
+</ul>
+<div class="note"><p>Напитки, добавленные задним числом, не отменяют напоминаний.</p></div>
+  </section>
+  <section class="kap" id="ziel">
+  <h2>7. Дневная цель и награды</h2>
+<p>Дневная цель меняется в разделе <strong>Настройки → Цель питья → Дневная цель</strong>. Допустимо от 500 до 5000 мл. По умолчанию задано 2000 мл, это не рекомендация.</p>
+<div class="warn"><p>Если врач назначил определённый объём питья, например из-за болезни сердца или почек, введите его.</p></div>
+<ul>
+<li><strong>Сообщения:</strong> приложение поздравляет вас с двумя третями, тремя четвертями и достижением цели.</li>
+<li><strong>Серия 🔥:</strong> считает дни подряд хотя бы с одной записью. Перерывы её не прерывают.</li>
+<li><strong>Трофеи 🏆:</strong> даются за 3, 7, 14, 30, 60 и 100 дней подряд, а также если вы пять раз подряд опередили напоминание.</li>
+</ul>
+  </section>
+  <section class="kap neu" id="erinnerungen">
+  <h2>8. Напоминания</h2><figure class="shot right"><img src="/ru/bilder/hb-erinnerungen.webp" width="600" height="1052" alt="Настройки интервала, периода активности и пропуска"><figcaption>Настройка напоминаний</figcaption></figure>
+<h3>Включение</h3>
+<ol>
+<li>Откройте <strong>Настройки → Напоминания</strong>.</li>
+<li>Включите <strong>«Включить напоминания»</strong> и разрешите уведомления.</li>
+<li>Если приложение спросит о напоминаниях точно вовремя, нажмите <strong>«Разрешить»</strong> и включите в Android разрешение «Будильники и напоминания». Без него напоминания тоже приходят, но часто с опозданием.</li>
+<li>Выберите <strong>«Фиксированное время»</strong> или <strong>«Интервал»</strong>. Для интервала задайте промежуток от 1 до 12 часов, а также время начала и окончания.</li>
+<li>Нажмите <strong>«Отправить тестовое уведомление»</strong> и проверьте, появится ли оно.</li>
+</ol>
+<h3>Пропуск</h3>
+<p>Если вы попили незадолго до напоминания, оно само отменяется. По умолчанию – не менее 200 мл в течение 15 минут до него. Оба значения меняются в пункте «Автоприостановка напоминаний».</p>
+<p>Учитывается одна отдельная запись с текущим временем. Она отменяет не более одного напоминания. После 3 и 5 пропусков подряд приложение вас поздравляет.</p>
+<h3>Когда напоминаний нет</h3>
+<p>Напоминание не приходит, если вы его опередили, дневная цель достигнута или действует перерыв.</p>
+<h3>Планы <span class="plus">Plus</span></h3>
+<p>Через «+ План» можно создать до шести планов со своим временем, например для будней или выходных. «Применять каждый день» включает план постоянно, например в отпуске.</p>
+<p>Все подробности и примеры: <a href="/ru/benachrichtigungen.html">trinkrhythmus.com/ru/benachrichtigungen.html</a></p>
+  </section>
+  <section class="kap neu" id="auszeiten">
+  <h2>9. Перерывы</h2><figure class="shot right wide"><img src="/ru/bilder/hb-auszeiten.webp" width="640" height="596" alt="Переключатели для Шаббата, еврейских праздников и исламских перерывов"><figcaption>Запланированные перерывы</figcaption></figure>
+<p>Во время перерыва напоминания не приходят, а ваша серия сохраняется. Делать записи по-прежнему можно. Перерывы находятся в разделе <strong>Настройки → Запланированные перерывы</strong>.</p>
+<ul>
+<li><strong>Шаббат:</strong> с пятницы, за час до заката, до субботы, через час после заката.</li>
+<li><strong>Еврейские праздники и посты:</strong> по желанию также пост первенцев (Таанит Бехорот).</li>
+<li><strong>Исламские перерывы:</strong> Рамадан от рассвета до заката, а также добровольные дни поста. Начало месяца можно поправить на один день.</li>
+<li><strong>Ручной перерыв:</strong> свой период с датами начала и окончания, например для поездки.</li>
+</ul>
+<p>Для религиозных перерывов приложению нужно ваше приблизительное местоположение, чтобы рассчитать положение солнца. Оно остаётся на вашем устройстве. Это время тишины для напоминаний, а не обязательное религиозное время.</p>
+<p>Все дни и правила: <a href="/ru/auszeiten.html">trinkrhythmus.com/ru/auszeiten.html</a></p>
+  </section>
+  <section class="kap" id="bericht">
+  <h2>10. PDF-отчёт</h2><figure class="shot right wide"><img src="/ru/bilder/hb-bericht.webp" width="900" height="1156" alt="PDF-отчёт с обзором по дням и записями напитков"><figcaption>Отчёт с примерными значениями</figcaption></figure>
+<ol>
+<li>Откройте <strong>Настройки → Создать PDF-отчет</strong>.</li>
+<li>Выберите период.</li>
+<li>Укажите место сохранения и нажмите «Сохранить».</li>
+</ol>
+<p>Отчёт содержит обзор по каждому дню, сравнение с дневной целью и все записи. Его можно распечатать или взять на приём к врачу.</p>
+<p>Последние 7 дней бесплатны, с пометкой о бесплатной версии. 30 дней, весь период или свой период входят в <span class="plus">Plus</span></p>
+  </section>
+  <section class="kap neu" id="plus">
+  <h2>11. TrinkRhythmus Plus</h2><figure class="shot right wide"><img src="/ru/bilder/hb-widget.webp" width="640" height="487" alt="Виджет: кувшин с уровнем и три кнопки"><figcaption>Виджет</figcaption></figure>
+<p>Plus – разовая покупка через Google Play, без подписки. Она находится в самом верху настроек. Цена показана там до покупки.</p>
+<p>В неё входят:</p>
+<ul>
+<li>виджет для домашнего экрана телефона</li>
+<li>до пяти своих напитков</li>
+<li>планы напоминаний</li>
+<li>общий объём каждого напитка за неделю и месяц</li>
+<li>PDF-отчёт за любой период</li>
+<li>автоматическая резервная копия</li>
+</ul>
+<h3>Настройка виджета</h3>
+<ol>
+<li>Удерживайте палец на свободном месте домашнего экрана телефона и выберите «Виджеты».</li>
+<li>Найдите TrinkRhythmus и перетащите виджет на домашний экран.</li>
+</ol>
+<p>Кувшин наполняется до вашей дневной цели. Тремя кнопками вы записываете два избранных напитка и поход в туалет.</p>
+<h3>Новый телефон</h3>
+<p>Plus привязан к вашему аккаунту Google. На новом устройстве нажмите на странице Plus <strong>«Восстановить покупку»</strong>.</p>
+  </section>
+  <section class="kap neu" id="sichern">
+  <h2>12. Резервная копия и смена телефона</h2>
+<div class="warn"><p><strong>Важно:</strong> ваши записи хранятся только на этом устройстве. Если оно потеряется или вы удалите приложение, без резервной копии они пропадут.</p></div>
+<h3>Копия вручную</h3>
+<p>Нажмите <strong>Настройки → Создать резервную копию</strong> и сохраните файл. Лучше всего хранить его вне телефона.</p>
+<h3>Восстановление</h3>
+<ol>
+<li>Перенесите файл копии на новый телефон.</li>
+<li>При первом запуске выберите <strong>«Восстановить копию»</strong>, позже – <strong>Настройки → Восстановить из копии</strong>.</li>
+<li>Проверьте предварительный просмотр и выберите:</li>
+</ol>
+<ul>
+<li><strong>Заменить:</strong> текущие записи удаляются, настройки берутся из копии.</li>
+<li><strong>Дополнить:</strong> добавятся только недостающие записи, настройки останутся.</li>
+</ul>
+<h3>Автоматическая копия <span class="plus">Plus</span></h3>
+<ul>
+<li><strong>В папку:</strong> раз в день в выбранное время. Хранится не более трёх версий.</li>
+<li><strong>По почте себе:</strong> в нужный день придёт уведомление. Одно касание откроет готовое письмо, останется нажать «Отправить».</li>
+</ul>
+<p>Файл можно защитить паролем. Обязательно запишите его: без пароля никто не сможет открыть копию, даже мы.</p>
+  </section>
+  <section class="kap neu" id="einstellungen">
+  <h2>13. Обзор всех настроек</h2><figure class="shot right"><img src="/ru/bilder/hb-einstellungen.webp" width="540" height="1060" alt="Настройки: язык, тема, единица измерения и формат даты"><figcaption>Настройки</figcaption></figure>
+<p>Настройки открываются через шестерёнку вверху справа.</p>
+<div class="scroll"><table>
+<tr><th>Раздел</th><th>Содержание</th></tr>
+<tr><td>TrinkRhythmus Plus</td><td>Статус и покупка</td></tr>
+<tr><td>Язык</td><td>Немецкий, английский, русский</td></tr>
+<tr><td>Внешний вид</td><td>Тема (Системная, Светлая, Темная, Сепия, OLED), единица измерения (ml, cl, oz), формат даты</td></tr>
+<tr><td>Цель питья</td><td>Дневная цель</td></tr>
+<tr><td>Напоминания</td><td>Напоминания</td></tr>
+<tr><td>Запланированные перерывы</td><td>Религиозные и ручной перерывы</td></tr>
+<tr><td>Данные</td><td>PDF-отчёт, создание копии, восстановление, автоматическая копия, сброс</td></tr>
+<tr><td>Информация</td><td>Версия, выходные данные, конфиденциальность, отзыв согласия, медицинское предупреждение, условия использования</td></tr>
+</table></div>
+<h3>Сбросить или удалить всё</h3>
+<p><strong>«Сбросить к заводским настройкам»</strong> сбрасывает все настройки. С переключателем «Также удалить все записи» удаляются и ваши записи. Сначала сделайте копию: отменить это нельзя. Покупка Plus сохраняется.</p>
+  </section>
+  <section class="kap neu" id="hilfe">
+  <h2>14. Решение проблем</h2>
+<h3>Напоминания не приходят</h3>
+<ol>
+<li>Включён ли пункт «Включить напоминания» и разрешены ли уведомления в настройках Android?</li>
+<li>Не достигнута ли дневная цель и не действует ли перерыв?</li>
+<li>Откройте <strong>Настройки → Напоминания</strong> и в разделе «Надёжность в фоне» нажмите «Разрешить точные будильники», если этот пункт есть.</li>
+<li>Там же нажмите <strong>«Отключить экономию заряда»</strong>. Android покажет список всех приложений. Найдите TrinkRhythmus и отключите для него экономию.</li>
+</ol>
+<h3>Религиозные перерывы не включаются</h3>
+<p>Включите геолокацию на устройстве и разрешите приложению доступ к приблизительному местоположению.</p>
+<h3>Plus пропал после смены телефона</h3>
+<p>Проверьте, что вы вошли в Google Play с тем же аккаунтом Google, и нажмите «Восстановить покупку».</p>
+<h3>Копия не восстанавливается</h3>
+<p>Выберите исходный файл, он заканчивается на <code>.json</code>. Если файл защищён, проверьте пароль. При неудачном восстановлении ваши записи не меняются.</p>
+<h3>Контакты</h3>
+<p>Эл. почта: <a href="mailto:kontakt@trinkrhythmus.com">kontakt@trinkrhythmus.com</a><br>Другие ответы: <a href="/ru/faq.html">trinkrhythmus.com/ru/faq.html</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TrinkRhythmus</div>
+      <p>Локальное Android-приложение для простого учёта питья и мочеиспускания. 100% офлайн, без аккаунта, без облака.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="/ru/">Главная</a></li>
+        <li><a href="/ru/benachrichtigungen.html">Уведомления</a></li>
+        <li><a href="/ru/auszeiten.html">Религиозные перерывы</a></li>
+        <li><a href="/ru/know-how.html">Полезные знания</a></li>
+        <li><a href="/ru/faq.html">Вопросы</a></li>
+        <li><a href="/ru/handbuch.html">Руководство</a></li>
+        <li><a href="/ru/downloads.html">Загрузки</a></li>
+        <li><a href="/historie.html" hreflang="de">История версий (на немецком)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Правовая информация</h4>
+      <ul>
+        <li><a href="/impressum.html" hreflang="de">Выходные данные (на немецком)</a></li>
+        <li><a href="/datenschutz.html" hreflang="de">Конфиденциальность (на немецком)</a></li>
+        <li><a href="/nutzungsbedingungen.html" hreflang="de">Условия использования (на немецком)</a></li>
+        <li><a href="/medizinischer-hinweis.html" hreflang="de">Медицинское предупреждение (на немецком)</a></li>
+        <li><a href="mailto:kontakt@trinkrhythmus.com">Контакты</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Мы в соцсетях</h4>
+      <ul>
+        <li><a href="https://instagram.com/trinkrhythmus" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://facebook.com/trinkrhythmus" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://t.me/trinkrhythmus" target="_blank" rel="noopener">Telegram (Deutsch)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_ru" hreflang="ru" target="_blank" rel="noopener">Telegram (Русский)</a></li>
+        <li><a href="https://t.me/trinkrhythmus_en" hreflang="en" target="_blank" rel="noopener">Telegram (English)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TrinkRhythmus · Oleg Borodin
+  </div>
+</footer>
+
+</body>
+</html>

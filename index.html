@@ -119,7 +119,8 @@
   .social{background:#fff;text-align:center;}
   .social .section-sub{margin:0 auto 32px;}
   .social-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
-  .social-links a{border:1px solid var(--border);border-radius:8px;padding:12px 20px;font-weight:600;font-size:15px;background:var(--bg);}
+  .social-links a{display:inline-flex;align-items:center;gap:10px;min-height:56px;border:1px solid var(--border);border-radius:8px;padding:12px 20px;font-weight:600;font-size:15px;background:#fff;}
+  .social-links img{width:28px;height:28px;display:block;}
   .social-links a:hover{border-color:var(--accent);text-decoration:none;}
 
   /* Footer */
@@ -409,11 +410,11 @@
     <h2 class="section-title">Bleib auf dem Laufenden</h2>
     <p class="section-sub">Neuigkeiten zur App gibt es auf Instagram, Facebook und Telegram – dort auf Deutsch, Russisch und Englisch.</p>
     <div class="social-links">
-      <a href="https://instagram.com/trinkrhythmus" target="_blank" rel="noopener"><span aria-hidden="true">📸</span> Instagram</a>
-      <a href="https://facebook.com/trinkrhythmus" target="_blank" rel="noopener"><span aria-hidden="true">👍</span> Facebook</a>
-      <a href="https://t.me/trinkrhythmus" target="_blank" rel="noopener"><span aria-hidden="true">✈️</span> Telegram (Deutsch)</a>
-      <a href="https://t.me/trinkrhythmus_ru" hreflang="ru" target="_blank" rel="noopener"><span aria-hidden="true">✈️</span> Telegram (Русский)</a>
-      <a href="https://t.me/trinkrhythmus_en" hreflang="en" target="_blank" rel="noopener"><span aria-hidden="true">✈️</span> Telegram (English)</a>
+      <a href="https://instagram.com/trinkrhythmus" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://facebook.com/trinkrhythmus" target="_blank" rel="noopener" title="Facebook"><img src="/logos/facebook.png" alt="Facebook" width="28" height="28"></a>
+      <a href="https://t.me/trinkrhythmus" target="_blank" rel="noopener"><img src="/logos/telegram.svg" alt="" width="28" height="28"> Telegram (Deutsch)</a>
+      <a href="https://t.me/trinkrhythmus_ru" hreflang="ru" target="_blank" rel="noopener"><img src="/logos/telegram.svg" alt="" width="28" height="28"> Telegram (Русский)</a>
+      <a href="https://t.me/trinkrhythmus_en" hreflang="en" target="_blank" rel="noopener"><img src="/logos/telegram.svg" alt="" width="28" height="28"> Telegram (English)</a>
       <a href="mailto:kontakt@trinkrhythmus.com"><span aria-hidden="true">✉️</span> kontakt@trinkrhythmus.com</a>
     </div>
   </div>
@@ -460,7 +461,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    © 2026–2027 TrinkRhythmus · Oleg Borodin · <!-- Produktversion = App-Version. Nach jeder App-Veröffentlichung: neue Nummer ohne Suffix. Wird danach nur die Webseite geändert: Suffix um 1 erhöhen (-1, -2, …), gleich wie im Commit-Namen. Immer auch in en/index.html und ru/index.html ändern --><a href="historie.html" style="color:inherit">Version 1.7.94-5 „Schneur“</a>
+    © 2026–2027 TrinkRhythmus · Oleg Borodin · <!-- Produktversion = App-Version. Nach jeder App-Veröffentlichung: neue Nummer ohne Suffix. Wird danach nur die Webseite geändert: Suffix um 1 erhöhen (-1, -2, …), gleich wie im Commit-Namen. Immer auch in en/index.html und ru/index.html ändern --><a href="historie.html" style="color:inherit">Version 1.7.94-6 „Schneur“</a>
   </div>
 </footer>
 
